@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Привязка капитана{% endblock %}
+{% block scripts %}<link rel="stylesheet" href="{% static 'league/captain.css' %}">{% endblock %}
+{% block content %}
+<header class="page-heading"><span class="eyebrow">ЛИГА / CQC</span><h1>Привязка капитана</h1></header>
+<section class="panel lc-narrow">
+{% if used %}<p>Ссылка уже использована — вы уже капитан команды {{ used }}.</p><a class="button" href="{% url 'league_my' %}">Перейти в кабинет лиги</a>
+{% elif bad %}<p>Ссылка недействительна. Попросите у организатора новую.</p>
+{% elif already %}<p>{{ problem }}</p><a class="button" href="{% url 'league_my' %}">Перейти в кабинет</a>
+{% elif problem %}<p class="notice-warning" role="alert">{{ problem }}</p>
+{% else %}<p>Стать капитаном команды <strong>{{ team_name }}</strong> ({{ tier }})?</p>
+<form method="post">{% csrf_token %}<button class="button" type="submit">Подтвердить</button></form>{% endif %}
+</section>
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

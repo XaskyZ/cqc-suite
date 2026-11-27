@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% block title %}Сообщить о проблеме{% endblock %}{% block content %}
+<header class="page-heading"><span class="eyebrow">ТЕСТ ПЛОЩАДКИ / CQC</span><h1>Что не так?</h1><p>Турнир технический: мы проверяем сайт. Пройдите регистрацию и опишите всё, что сломалось, непонятно или неудобно. Если всё работает, тоже напишите.</p></header>
+<section class="panel"><h2>Что проверить</h2><ol>
+<li>Вход через Telegram.</li>
+<li>Игровой профиль: Game ID и Zone ID, определился ли ник.</li>
+<li>Создание команды или вступление по ссылке капитана.</li>
+<li>Принятие правил.</li>
+<li>Подача команды, когда в составе 5 игроков.</li>
+<li>Оплата взноса 10 ₸ на личной странице и кнопка «Я оплатил».</li></ol></section>
+<section class="panel"><form method="post">{% csrf_token %}
+{% if form.non_field_errors %}<div class="notice notice-error">{{ form.non_field_errors }}</div>{% endif %}
+<div class="field"><label for="{{ form.step.id_for_label }}">{{ form.step.label }}</label>{{ form.step }}{{ form.step.errors }}</div>
+<div class="field"><label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>{{ form.text }}{{ form.text.errors }}</div>
+<button class="button" type="submit">Отправить организаторам</button></form></section>
+{% if mine %}<section class="panel"><h2>Ваши сообщения</h2>{% for item in mine %}<article><p class="muted">{{ item.created_at|date:'d.m.Y H:i' }}{% if item.step %} · {{ item.get_step_display }}{% endif %}{% if item.resolved_at %} · разобрано{% endif %}</p><p class="break-word">{{ item.text|linebreaksbr }}</p></article>{% endfor %}</section>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Команды лиги{% endblock %}
+{% block scripts %}<link rel="stylesheet" href="{% static 'league/league.css' %}?v=20261123-a1">{% endblock %}
+{% block content %}
+<header class="page-heading"><span class="eyebrow">УЧАСТНИКИ / {{ season.name|default:'СЕЗОН' }}</span><h1>Команды лиги</h1><p>Команды по лигам, составы и средние звёзды.</p></header>
+{% for g in groups %}<section class="section"><div class="section-heading"><h2>{{ g.league.get_tier_display }}</h2></div>
+<div class="cards-grid">{% for team in g.teams %}<article class="panel team-card"><div class="team-card-top"><div class="team-monogram" aria-hidden="true">{% if team.logo %}{{ team.badge }}{% else %}{{ team.emoji|default:team.name|slice:':2' }}{% endif %}</div><span class="status">{% if team.avg_stars %}{{ team.avg_stars }} ★{% else %}★ —{% endif %}</span></div><h3>{{ team.name }}</h3>{% if team.captain_name %}<p class="muted">Капитан: {{ team.captain_name }}</p>{% endif %}<ul class="roster-public">{% for p in team.players.all %}<li><span>{{ p.nickname }}</span><span class="muted">{{ p.get_role_display }}{% if p.stars %} · {{ p.stars }} ★{% endif %}</span></li>{% endfor %}</ul></article>
+{% empty %}<p class="muted">В этой лиге пока нет команд.</p>{% endfor %}</div></section>
+{% empty %}<div class="empty-state"><div class="empty-icon" aria-hidden="true">⌁</div><h2>Команд пока нет</h2><p>Сезон ещё не начался.</p></div>{% endfor %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

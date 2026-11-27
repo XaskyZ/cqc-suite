@@ -1,0 +1,24 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Доска составов{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'league/board.css' %}?v=20261123-d2">{% endblock %}
+{% block scripts %}<script src="{% static 'league/board.js' %}?v=20261123-b4" defer></script>{% endblock %}
+{% block content %}
+<header class="page-heading"><span class="eyebrow">CQC / СОСТАВЫ</span><h1>Доска составов</h1>
+<p>Команды сервера и свободные игроки. {% if edit_all %}Вы правите все команды.{% elif can_drag_pool %}Вы правите состав своей команды.{% elif user.is_authenticated %}Менять состав может капитан команды, судья или организатор.{% else %}Капитан меняет состав после <a href="{% url 'login' %}?next={{ request.path|urlencode }}">входа через Discord</a>.{% endif %}</p>
+{% if can_drag_pool %}<p class="muted board-hint">Перетащите игрока в слот команды или обратно в свободные. С телефона: нажмите на игрока, затем на слот.</p>{% endif %}</header>
+{% if me %}<form class="board-nick" data-board-nick aria-labelledby="board-nick-title"><h2 id="board-nick-title">Ваш ник на доске</h2>
+<label><span>Ник</span><input name="nick" value="{{ me.shown_nick }}" maxlength="32" autocomplete="off" spellcheck="false"></label>
+<button class="button button-small" type="submit">Сохранить</button>
+<p class="muted">{% if me.site_nick %}Ник из Discord: {{ me.nick }}. Сотрите поле и сохраните, чтобы вернуть его.{% else %}Сейчас ник из Discord. Новый ник увидят на доске и в боте.{% endif %}</p></form>
+{% elif user.is_authenticated and not edit_all %}<p class="muted board-hint">Вашего профиля нет на доске: бот добавит его, когда вы будете на сервере CQC.</p>{% endif %}
+<form class="board-filters" data-board-filters aria-label="Фильтр свободных игроков" role="search">
+<label><span>Поиск</span><input type="search" name="q" maxlength="50" placeholder="Ник"></label>
+<label><span>Линия</span><select name="lane"><option value="">Любая</option>{% for value, label in lane_choices %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
+<label><span>Ранг от</span><select name="rank"><option value="0">Любой</option><option value="76">Эпик</option><option value="106">Легенда</option><option value="136">Мифический</option><option value="161">Мифическая Честь</option><option value="186">Мифическая Слава</option><option value="236">Бессмертный</option></select></label>
+<label class="board-check"><input type="checkbox" name="fa" value="1"><span>Только фри агенты</span></label>
+</form>
+<p class="board-msg" data-board-msg role="status" aria-live="polite"></p>
+{% csrf_token %}
+<div id="board" data-board data-action="{% url 'league_board_action' %}" data-refresh="{% url 'league_board' %}?partial=1">{% include 'league/partials/board_body.html' %}</div>
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

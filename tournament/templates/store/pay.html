@@ -1,0 +1,18 @@
+{% extends 'store/base.html' %}{% load static %}{% block store_title %}Оплата {{ order.code }}{% endblock %}{% block store_head %}<script src="{% static 'store/checkout.js' %}?v=4" defer></script>{% endblock %}
+{% block store %}<section class="panel pay cqc-panel">
+<h1>Заказ {{ order.code }}</h1>
+<dl class="store-facts"><dt>Код заказа</dt><dd><button type="button" class="cqc-copy" data-copy="{{ order.code }}" aria-label="Скопировать код заказа">{{ order.code }} ⧉</button></dd><dt>Пакет</dt><dd>{{ order.summary }}</dd><dt>Получатель</dt><dd>{{ order.game_id }} ({{ order.zone_id }}){% if order.nickname %} · {{ order.nickname }}{% endif %}</dd><dt>Статус</dt><dd><strong>{{ order.get_status_display }}</strong></dd><dt>К оплате</dt><dd><strong>{{ order.amount_kzt }} ₸</strong> <button type="button" class="cqc-copy" data-copy="{{ order.amount_kzt }}" aria-label="Скопировать сумму">Копировать сумму</button></dd></dl>
+{% if bonus_note %}<div class="notice store-warn"><strong>Только первая покупка.</strong> {{ bonus_note }}</div>{% endif %}
+{% if reject_reason %}<div class="notice notice-error" role="alert"><strong>Прошлая оплата отклонена:</strong> {{ reject_reason }}</div>{% endif %}
+{% if can_pay %}
+<p class="pay-timer">Осталось на оплату: <strong class="cqc-lcd" data-countdown="{{ order.expires_at.isoformat }}" data-remaining-seconds="{{ remaining_seconds }}" data-order-id="{{ order.id }}">до {{ order.expires_at|date:"H:i" }}</strong></p>
+<ol class="cqc-steps pay-steps" aria-label="Шаги оплаты"><li class="cqc-step is-current"><span class="cqc-step-no">01</span><span class="cqc-step-label">Открой Kaspi</span></li><li class="cqc-step"><span class="cqc-step-no">02</span><span class="cqc-step-label">Оплати точную сумму</span></li><li class="cqc-step"><span class="cqc-step-no">03</span><span class="cqc-step-label">Введи номер операции</span></li></ol>
+<ol class="store-steps">{% for step in pay_steps %}<li>{{ step }}</li>{% endfor %}</ol>
+{% if store_settings.kaspi_url %}<p><a class="button store-cta" href="{{ store_settings.kaspi_url }}" target="_blank" rel="noopener">Оплатить в Kaspi</a></p>{% else %}<div class="notice notice-error">Оплата временно недоступна.{% if store_settings.support_contact %} Напишите в поддержку: {{ store_settings.support_contact }}{% endif %}</div>{% endif %}
+<form method="post" class="store-form">{% csrf_token %}<input type="hidden" name="action" value="pay"><label>№ квитанции из чека Kaspi, если под рукой <input name="payment_reference" maxlength="120" autocomplete="off" placeholder="Необязательно"></label><button type="submit" class="button store-cta">Я оплатил</button></form>
+{% endif %}
+{% if own %}<form method="post" class="store-form">{% csrf_token %}<input type="hidden" name="action" value="cancel"><button type="submit" class="button ghost">Отменить заказ</button></form>{% endif %}
+{% if not own %}<p class="muted">Просмотр администратора: отправлять оплату может только владелец заказа.</p>{% endif %}
+{% include "store/_trust.html" %}
+</section>{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

@@ -1,0 +1,31 @@
+{% extends 'arena/console/base.html' %}{% block console %}
+{% if detail %}
+<section class="panel"><div class="c-spread"><div><span class="eyebrow">Объявление</span><h2>{{ detail.first.title }}</h2></div><a class="button button-quiet button-small" href="{% url 'console_announcements' %}">К списку</a></div>
+<p>{{ detail.first.body|linebreaksbr }}</p>
+<p class="c-muted c-small">Ссылка: <span class="c-mono">{{ detail.first.path }}</span> · {{ detail.first.created_at|date:"d.m.Y H:i" }}</p>
+<div class="c-kpis"><div class="c-kpi"><b>{{ detail.stats.total }}</b><span>получателей</span></div><div class="c-kpi"><b>{{ detail.stats.read }}</b><span>прочитано</span></div><div class="c-kpi"><b>{{ detail.stats.sent }}/{{ detail.stats.tg }}</b><span>Telegram отправлено</span></div><div class="c-kpi"><b>{{ detail.stats.stopped }}</b><span>остановлено</span></div></div>
+<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Пользователь</th><th>Прочитано</th><th>Telegram</th></tr></thead><tbody>
+{% for n in detail.items %}<tr><td>{{ n.user.username }}</td><td>{% if n.read_at %}<span class="c-badge is-good">да</span>{% else %}<span class="c-badge">нет</span>{% endif %}</td><td>{% if n.sent_at %}<span class="c-badge is-good">отправлено</span>{% elif n.delivery_stopped_at %}<span class="c-badge is-bad">остановлено</span>{% elif n.telegram_id %}<span class="c-badge is-warn">в очереди</span>{% else %}<span class="c-badge">нет Telegram</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% else %}
+<section class="panel"><span class="eyebrow">Шаблоны</span>
+<div class="c-row">{% for key, t in templates.items %}<a class="button button-quiet button-small" href="?tpl={{ key }}">{{ t.0 }}</a>{% endfor %}</div></section>
+<section class="panel"><h2>Новое объявление</h2>
+<form method="post" class="c-grid">{% csrf_token %}
+<label>Аудитория<select class="c-select" name="audience">{% for k, label in audiences %}<option value="{{ k }}"{% if form.audience == k %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<label>Команда (для аудитории «Одна команда»)<select class="c-select" name="team"><option value="">—</option>{% for t in teams %}<option value="{{ t.pk }}"{% if form.team == t.pk|stringformat:"s" %} selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></label>
+<label>Заголовок<input class="c-input" name="title" maxlength="180" required value="{{ form.title }}"></label>
+<label>Текст<textarea class="c-textarea" name="body" maxlength="2000" rows="4">{{ form.body }}</textarea></label>
+<label>Ссылка (путь на сайте)<input class="c-input" name="path" maxlength="250" value="{{ form.path }}"></label>
+{% if preview %}<input type="hidden" name="token" value="{{ preview.token }}">{% endif %}
+<div class="c-row"><button class="button button-quiet" name="action" value="preview">Проверить</button>{% if preview and preview.count %}<button class="button" name="action" value="send">Отправить ({{ preview.count }})</button>{% endif %}</div>
+</form>
+{% if preview %}<div class="notice"><b>Получателей: {{ preview.count }}</b>{% if preview.users %}<ul class="c-list">{% for u in preview.users %}<li>{{ u.username }}</li>{% endfor %}</ul>{% endif %}</div>{% endif %}
+</section>
+<section class="panel"><h2>История</h2>
+{% if history %}<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Заголовок</th><th>Когда</th><th>Получатели</th><th>Прочитано</th><th>Telegram</th></tr></thead><tbody>
+{% for h in history %}<tr><td><a href="{% url 'console_announcements_detail' h.token %}">{{ h.title }}</a></td><td>{{ h.created|date:"d.m.Y H:i" }}</td><td>{{ h.total }}</td><td>{{ h.read }}</td><td>{{ h.sent }} отпр. / {{ h.stopped }} ост.</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty-state"><p>Объявлений ещё не было.</p></div>{% endif %}</section>
+{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

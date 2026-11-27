@@ -1,0 +1,18 @@
+{% extends 'store/admin/base.html' %}
+{% block admin_actions %}<a class="button button-quiet button-small" href="{% url 'store_admin_catalog' %}">К каталогу</a>{% endblock %}
+{% block admin %}
+<form method="post" class="panel c-stack">{% csrf_token %}
+<h2>{{ form_title }}</h2>
+{{ form.non_field_errors }}
+<div class="c-grid c-grid-2">
+{% for f in form %}<div class="c-stack"><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% if f.help_text %}<span class="c-small c-muted">{{ f.help_text }}</span>{% endif %}{{ f.errors }}</div>{% endfor %}
+</div>
+<div class="c-row"><button class="button" type="submit">Сохранить</button></div>
+</form>
+{% if product and product.pk %}
+<div class="panel c-danger-zone c-stack">
+{% if can_delete %}<form method="post" action="{% url 'store_admin_product_delete' product.pk %}">{% csrf_token %}<button class="button button-quiet" type="submit">Удалить товар</button></form>
+{% else %}<p class="c-muted">Удаление недоступно: нужен суперпользователь, а товар не должен быть в заказах. Снимите его с продажи (галочка «Продаётся»).</p>{% endif %}
+</div>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

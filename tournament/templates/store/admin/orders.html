@@ -1,0 +1,25 @@
+{% extends 'store/admin/base.html' %}
+{% block admin_actions %}<a class="button button-small" href="{% url 'store_admin_manual' %}">Ручная выдача</a><a class="button button-quiet button-small" href="?{{ export_qs }}">CSV</a>{% endblock %}
+{% block admin %}
+<div class="c-kpis">{% for k in kpis %}<a class="c-kpi" href="?status={{ k.value }}"><b>{{ k.count }}</b><span>{{ k.label }}</span></a>{% endfor %}</div>
+<form class="c-toolbar" method="get">
+  <input class="c-input" name="q" value="{{ f.q }}" placeholder="Код, Game ID, ник, номер операции">
+  <select class="c-select" name="status" multiple size="3" aria-label="Статусы">{% for v, l in status_choices %}<option value="{{ v }}"{% if v in statuses %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select class="c-select" name="channel"><option value="">Все каналы</option>{% for v, l in channels %}<option value="{{ v }}"{% if f.channel == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select class="c-select" name="product"><option value="">Все пакеты</option>{% for p in products %}<option value="{{ p.pk }}"{% if f.product == p.pk|stringformat:"s" %} selected{% endif %}>{{ p.display_title }}</option>{% endfor %}</select>
+  <input class="c-input" type="date" name="date_from" value="{{ f.date_from }}" aria-label="С даты">
+  <input class="c-input" type="date" name="date_to" value="{{ f.date_to }}" aria-label="По дату">
+  <select class="c-select" name="sort">{% for v, l in sorts %}<option value="{{ v }}"{% if sort == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <button class="button button-small" type="submit">Применить</button><a class="button button-quiet button-small" href="{% url 'store_admin_orders' %}">Сбросить</a>
+</form>
+{% if page.object_list %}
+<div class="c-table-wrap"><table class="c-table c-cards"><thead><tr><th>Код</th><th>Создан</th><th>Статус</th><th>Пакет</th><th>Игрок</th><th>Сумма</th><th>Канал</th></tr></thead><tbody>
+{% for o in page.object_list %}<tr><td data-label="Код" class="c-code"><a class="c-mono" href="{% url 'store_admin_order' o.pk %}">{{ o.code }}</a></td><td data-label="Создан" class="c-small">{{ o.created_at|date:"d.m.Y H:i" }}</td>
+<td data-label="Статус"><span class="c-badge {% if o.status == 'delivered' %}is-good{% elif o.status == 'review' or o.status == 'paid' or o.status == 'purchasing' %}is-info{% elif o.status == 'awaiting' %}is-warn{% else %}is-bad{% endif %}">{{ o.get_status_display }}</span></td>
+<td data-label="Пакет">{{ o.summary }}</td><td data-label="Игрок" class="c-mono">{{ o.game_id }} ({{ o.zone_id }}){% if o.nickname %}<br><span class="c-muted c-small">{{ o.nickname }}</span>{% endif %}</td><td data-label="Сумма">{{ o.amount_kzt }} ₸</td><td data-label="Канал" class="c-small">{{ o.get_channel_display }}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="c-row c-spread"><span class="c-muted c-small">Стр. {{ page.number }} из {{ page.paginator.num_pages }} · всего {{ page.paginator.count }}</span>
+<span class="c-row">{% if page.has_previous %}<a class="button button-quiet button-small" href="?{{ qs }}&page={{ page.previous_page_number }}">Назад</a>{% endif %}{% if page.has_next %}<a class="button button-quiet button-small" href="?{{ qs }}&page={{ page.next_page_number }}">Вперёд</a>{% endif %}</span></div>
+{% else %}<div class="empty-state">Заказов не найдено.</div>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

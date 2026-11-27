@@ -1,0 +1,23 @@
+{% extends 'store/admin/base.html' %}{% block admin %}
+{% if messages %}<ul class="c-list">{% for m in messages %}<li><span class="c-badge {% if m.tags == 'error' %}is-bad{% else %}is-good{% endif %}">{{ m }}</span></li>{% endfor %}</ul>{% endif %}
+<form method="post" class="c-stack">{% csrf_token %}
+{{ form.non_field_errors }}
+{% for field in form %}{% if field.widget_type == 'checkbox' %}<label>{{ field }} {{ field.label }}</label>{% else %}<label class="c-stack">{{ field.label }}{{ field }}</label>{% endif %}{% for e in field.errors %}<div class="c-badge is-bad">{{ e }}</div>{% endfor %}{% endfor %}
+<div><button class="button" type="submit">Сохранить</button></div></form>
+<section class="c-stack"><h2>Smile One API</h2>
+<p>Автозакупка: <span class="c-badge {{ smileone.css }}">Smile One API: {{ smileone.label }}</span></p>
+{% if request.user.is_superuser %}<form method="post" action="{% url 'store_admin_settings_smileone' %}">{% csrf_token %}<button class="button button-quiet button-small" type="submit">Проверить подключение</button></form>{% endif %}</section>
+{% if request.user.is_superuser %}
+<section class="c-danger-zone c-stack"><h2>Доступ к магазину</h2>
+<p>Сейчас: <span class="c-badge {% if obj.public_enabled %}is-warn{% else %}is-good{% endif %}">{% if obj.public_enabled %}открыт для всех{% else %}закрыт (только персонал){% endif %}</span></p>
+<p class="c-muted">Внимание: после открытия магазин увидят и смогут заказывать все пользователи сайта.</p>
+<form method="post" action="{% url 'store_admin_settings_public' %}" class="c-stack">{% csrf_token %}
+<label><input type="checkbox" name="public_enabled"{% if obj.public_enabled %} checked{% endif %}> Магазин открыт для всех</label>
+<label><input type="checkbox" name="confirm"> Я понимаю последствия и подтверждаю изменение</label>
+<div><button class="button button-small" type="submit">Применить</button></div></form>
+<form method="post" action="{% url 'store_admin_settings_expire' %}">{% csrf_token %}<button class="button button-quiet button-small" type="submit">Истечь просроченные заказы сейчас</button></form>
+</section>
+<section class="c-stack"><h2>Операторы магазина</h2>
+<ul class="c-list">{% for r in staff_users %}<li>{{ r.user.username }} {% if r.user.is_superuser %}<span class="c-badge is-good">суперпользователь · полный доступ</span>{% else %}<form method="post" action="{% url 'store_admin_settings_operator' r.user.pk %}" class="c-row">{% csrf_token %}<span class="c-badge {% if r.operator %}is-good{% else %}is-warn{% endif %}">{% if r.operator %}оператор{% else %}нет доступа{% endif %}</span> <button class="button button-quiet button-small" type="submit">{% if r.operator %}Снять{% else %}Назначить{% endif %}</button></form>{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Лига{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'league/league.css' %}?v=20261123-d2">{% endblock %}
+{% block content %}
+<header class="page-heading"><span class="eyebrow">Лига / {{ season.name|default:'Сезон' }}</span><h1>Таблица лиги</h1><p>1 очко за каждую выигранную карту. Матчи BO2: 2:0 или 1:1.</p></header>
+{% include 'league/partials/stream_banner.html' %}
+{% if not season %}
+<div class="empty-state"><div class="empty-icon" aria-hidden="true">⌁</div><h2>Сезон ещё не начался</h2><p>Как только организаторы откроют сезон, здесь появится таблица.</p></div>
+{% else %}
+{% if season.closed_at %}<div class="notice"><div><strong>{{ season.name }} завершён {{ season.closed_at|date:'d.m.Y' }}</strong>{% if league.champion %}<span>Чемпион {{ league.get_tier_display }}: {{ league.champion.badge }} {{ league.champion.name }}</span>{% endif %}</div></div>{% endif %}
+<nav class="league-tabs cqc-tabs" aria-label="Лиги">{% for t, n in tabs %}<a class="cqc-tab" href="?tier={{ t }}{{ season_q }}" {% if t == tier %}aria-current="page"{% endif %}>Лига {{ t }} <span aria-hidden="true">·</span> <span>{{ n }}</span></a>{% endfor %}</nav>
+{% include 'league/partials/league_body.html' %}
+{% endif %}
+{% if archive %}<section class="section"><div class="section-heading"><h2>Архив сезонов</h2></div><ul class="plain-list">{% for s in archive %}<li><a href="?season={{ s.pk }}">{{ s.name }}</a> · завершён {{ s.closed_at|date:'d.m.Y' }}</li>{% endfor %}</ul>{% if not season.is_active %}<p><a class="link-arrow" href="{% url 'league_home' %}">К текущему сезону ↗</a></p>{% endif %}</section>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

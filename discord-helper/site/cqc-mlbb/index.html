@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CQC — сообщество MLBB Казахстана</title>
+<meta name="description" content="Главное киберспортивное MLBB-сообщество Казахстана: турниры с призовыми, тимейты, алмазы и буст. Все наши площадки — здесь.">
+<meta name="theme-color" content="#0B0E12">
+<link rel="icon" href="/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CQC — сообщество MLBB Казахстана">
+<meta property="og:description" content="Турниры с призовыми, тимейты, алмазы и буст. Discord, TikTok, Telegram, YouTube, Twitch, Instagram.">
+<meta property="og:image" content="https://cqc-mlbb.vercel.app/logo.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0E12; --panel: #151A22; --panel-hi: #1B222D; --line: #262E3A;
+    --ink: #E9EEF4; --muted: #95A1AF; --gold: #E8B341; --gold-hi: #FFD978;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; color: var(--ink); background: var(--bg);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-image:
+      radial-gradient(700px 420px at 50% -80px, rgba(232,179,65,.22), transparent 70%),
+      radial-gradient(500px 400px at 100% 100%, rgba(88,101,242,.10), transparent 70%);
+    background-attachment: fixed;
+    display: flex; justify-content: center; padding: 48px 16px 32px;
+  }
+  main { width: 100%; max-width: 460px; }
+  header { text-align: center; margin-bottom: 28px; }
+  .logo {
+    width: 124px; height: 124px; border-radius: 50%; display: block; margin: 0 auto 18px;
+    background: radial-gradient(circle at 50% 40%, #1E2633, #0F1319);
+    border: 3px solid var(--gold); padding: 10px; object-fit: contain;
+    box-shadow: 0 0 0 6px rgba(232,179,65,.10), 0 12px 40px rgba(232,179,65,.25);
+  }
+  h1 {
+    font-family: Unbounded, Inter, sans-serif; font-weight: 800; font-size: 40px; letter-spacing: 2px;
+    margin: 0; background: linear-gradient(180deg, var(--gold-hi), var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .sub { font-family: Unbounded, Inter, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  .about { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 16px auto 0; max-width: 400px; }
+  .tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  .tag { font-size: 12px; font-weight: 600; color: var(--gold); border: 1px solid rgba(232,179,65,.35); background: rgba(232,179,65,.08); padding: 5px 10px; border-radius: 999px; }
+
+  nav { display: grid; gap: 12px; }
+  a.link {
+    display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px 12px 12px;
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  a.link:hover, a.link:focus-visible { transform: translateY(-2px); background: var(--panel-hi); border-color: var(--edge, var(--brand)); outline: none; }
+  .ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--brand); }
+  .ico i { width: 22px; height: 22px; background: #fff; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+  .txt { flex: 1; min-width: 0; }
+  .txt b { display: block; font-size: 16px; font-weight: 600; }
+  .txt span { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .arr { color: var(--muted); font-size: 20px; transition: transform .15s ease, color .15s ease; }
+  a.link:hover .arr { transform: translateX(3px); color: var(--ink); }
+
+  a.primary { background: linear-gradient(135deg, #2A2414, #1A1C22 60%); border-color: rgba(232,179,65,.5); box-shadow: 0 8px 28px rgba(232,179,65,.12); }
+  a.primary .txt b { color: var(--gold-hi); }
+
+  footer { text-align: center; color: #5E6976; font-size: 12px; margin-top: 28px; }
+  @media (prefers-reduced-motion: reduce) { a.link, .arr { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img class="logo" src="/logo.png" alt="Логотип CQC" width="124" height="124">
+    <h1>CQC</h1>
+    <div class="sub">Close Quarters Combat</div>
+    <p class="about">Главное киберспортивное MLBB-сообщество Казахстана. Участвуй в турнирах с призовыми, покупай дешёвые алмазы, заказывай буст и находи топовых тимейтов!</p>
+    <div class="tags"><span class="tag">🏆 Турниры</span><span class="tag">🎮 Тимейты</span><span class="tag">💎 Алмазы и буст</span></div>
+  </header>
+
+  <nav aria-label="Площадки CQC">
+    <a class="link primary" href="https://discord.gg/Gs9cQMrB4Q" target="_blank" rel="noopener" style="--brand:#5865F2;--icon:url(/icons/discord.svg)">
+      <span class="ico"><i></i></span><span class="txt"><b>Вступить в Discord</b><span>Сервер сообщества · турниры и тимейты</span></span><span class="arr">→</span>
+    </a>
+    <a class="link" href="https://www.tiktok.com/@closequarterscombat_mlbb" target="_blank" rel="noopener" style="--brand:#111;--edge:#FE2C55;--icon:url(/icons/tiktok.svg)">
+      <span class="ico" style="box-shadow:inset 0 0 0 1px #2c2c2c"><i></i></span><span class="txt"><b>TikTok</b><span>@closequarterscombat_mlbb</span></span><span class="arr">→</span>
+    </a>
+    <a class="link" href="https://t.me/cqcnews" target="_blank" rel="noopener" style="--brand:#229ED9;--icon:url(/icons/telegram.svg)">
+      <span class="ico"><i></i></span><span class="txt"><b>Telegram</b><span>@cqcnews · новости</span></span><span class="arr">→</span>
+    </a>
+    <a class="link" href="https://www.youtube.com/channel/UCSIqx8xoylYYmvVMNBB7wrQ" target="_blank" rel="noopener" style="--brand:#FF0033;--icon:url(/icons/youtube.svg)">
+      <span class="ico"><i></i></span><span class="txt"><b>YouTube</b><span>Канал CQC</span></span><span class="arr">→</span>
+    </a>
+    <a class="link" href="https://www.twitch.tv/cqc_mlbb" target="_blank" rel="noopener" style="--brand:#9146FF;--icon:url(/icons/twitch.svg)">
+      <span class="ico"><i></i></span><span class="txt"><b>Twitch</b><span>cqc_mlbb · стримы</span></span><span class="arr">→</span>
+    </a>
+    <a class="link" href="https://www.instagram.com/cqc_mlbb/" target="_blank" rel="noopener" style="--brand:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF);--edge:#DD2A7B;--icon:url(/icons/instagram.svg)">
+      <span class="ico"><i></i></span><span class="txt"><b>Instagram</b><span>@cqc_mlbb</span></span><span class="arr">→</span>
+    </a>
+  </nav>
+
+  <footer>© 2026 CQC · Close Quarters Combat</footer>
+</main>
+</body>
+</html>
+<!-- © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. -->

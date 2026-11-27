@@ -1,0 +1,8 @@
+{% extends 'store/base.html' %}{% load static %}{% block store_title %}Мои аккаунты{% endblock %}{% block store_head %}<link rel="stylesheet" href="{% static 'arena/console.css' %}">{% endblock %}
+{% block store %}<section class="store-accounts"><p><a href="{% url 'store_orders' %}">← Мои заказы</a></p><h1>Мои аккаунты</h1>
+{% for a in accounts %}<div class="store-account"><strong>{{ a.label|default:"Без названия" }}</strong> <span>{{ a.game_id }} ({{ a.zone_id }}){% if a.nickname %} · {{ a.nickname }}{% endif %}</span>
+<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ a.pk }}"><input name="label" value="{{ a.label }}" maxlength="60" aria-label="Название"><button name="action" value="rename">Переименовать</button><button name="action" value="delete">Удалить</button></form></div>
+{% empty %}<p>Сохранённых аккаунтов нет.</p>{% endfor %}
+<h2>Добавить</h2><form method="post">{% csrf_token %}<input type="hidden" name="action" value="add"><input name="game_id" placeholder="Game ID" required inputmode="numeric"><input name="zone_id" placeholder="Zone ID" required inputmode="numeric"><input name="label" placeholder="Название" maxlength="60"><button type="submit">Добавить</button></form>
+</section>{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

@@ -1,0 +1,41 @@
+/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
+.lc-narrow{max-width:520px}
+.lc-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+@media(max-width:800px){.lc-grid{grid-template-columns:1fr}}
+.lc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.lc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.lc-actions form{margin:0}
+.lc-form{margin-top:12px;display:grid;gap:8px}
+.lc-form label{display:flex;gap:8px;align-items:center}
+.lc-form input[type=text],.lc-form input[type=datetime-local]{width:100%}
+.lc-big{font-size:1.4rem;font-weight:700}
+.lc-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+
+/* D2 Match Command Card */
+.lc-command{border-color:var(--cqc-border-strong);background:linear-gradient(180deg,var(--cqc-surface-2),var(--cqc-surface))}
+.lc-command::before{content:"";display:block;height:3px;margin:-1px -1px 12px;background:var(--cqc-accent)}
+.lc-command[data-league=S]::before{background:var(--cqc-league-s)}
+.lc-command[data-league=A]::before{background:var(--cqc-league-a)}
+.lc-command[data-league=B]::before{background:var(--cqc-league-b)}
+.lc-duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;margin:8px 0 6px;font-size:1rem}
+.lc-side{display:flex;align-items:center;gap:12px;min-width:0}
+.lc-side--opp{flex-direction:row-reverse;text-align:right}
+.lc-side-name{min-width:0;overflow-wrap:anywhere;font-weight:700;font-size:1.1rem;line-height:1.15}
+.lc-when{font-family:var(--cqc-font-mono);font-variant-numeric:tabular-nums;font-size:1rem;color:var(--cqc-text);letter-spacing:.04em}
+.lc-status .status{min-height:30px;display:inline-flex;align-items:center}
+.lc-panel{padding:10px;border:1px solid var(--cqc-border);border-radius:var(--cqc-radius);background:rgba(0,0,0,.25)}
+.lc-panel .button{min-height:48px;padding:0 18px;font-weight:700;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.lc-panel .button:active{transform:translateY(2px);box-shadow:none}
+.lc-command details.lc-form{border:1px solid var(--cqc-border);border-radius:var(--cqc-radius-sm);padding:0 12px}
+.lc-command details.lc-form summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.lc-command details.lc-form[open]{padding-bottom:12px}
+.lc-command .lc-form label{min-height:36px}
+@media(max-width:520px){
+  .lc-duel{grid-template-columns:1fr;justify-items:start;gap:6px}
+  .lc-side--opp{flex-direction:row;text-align:left}
+  .lc-panel .button,.lc-actions form{width:100%}
+}
+/* design v2 review: text/number/datetime fields inside the match command card match the dark field style */
+.lc-form input[type=text],.lc-form input[type=number],.lc-form input[type=datetime-local],.lc-form input[type=url],.lc-form textarea,.lc-form select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--cqc-border-strong);border-radius:var(--cqc-radius-sm);background:var(--cqc-bg);color:var(--cqc-text);font:inherit;font-size:14px}
+.lc-form input::placeholder,.lc-form textarea::placeholder{color:var(--cqc-muted)}
+.lc-form input:focus-visible,.lc-form textarea:focus-visible,.lc-form select:focus-visible{outline:2px solid var(--cqc-accent);outline-offset:1px;border-color:transparent}

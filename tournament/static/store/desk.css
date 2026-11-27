@@ -1,0 +1,25 @@
+/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
+.desk-h{margin:20px 0 10px;font-size:18px}
+.desk-list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.desk-card{display:grid;gap:10px}
+.desk-card-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.desk-pkg{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.desk-pkg strong{font-size:22px;letter-spacing:-.02em}
+.desk-fields{display:grid;gap:6px;margin:0}
+.desk-fields div{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.desk-fields dt{color:var(--muted);font-size:12px;text-transform:uppercase}
+.desk-fields dd{margin:0;display:flex;gap:8px;align-items:center}
+.desk-val{font-size:18px;font-variant-numeric:tabular-nums;user-select:all}
+.desk-actions,.desk-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.desk-form{margin:8px 0}
+.desk-batch{margin:14px 0}
+[data-copy].is-copied{color:var(--accent)}
+.desk-hidden{position:fixed;left:-9999px;top:0}
+
+/* W2-2: order card action groups */
+.act-group{margin:.8rem 0 .4rem;font-size:1rem}
+.act-group-more{margin-top:1.4rem;padding-top:.6rem;border-top:1px solid rgba(128,128,128,.3)}
+.act-title{margin:.2rem 0;font-size:.9rem;flex:1 1 100%}
+.act-form{flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.act-form .c-input{flex:1 1 100%;min-width:0}
+.act-form .c-small{flex:1 1 100%;margin:0}

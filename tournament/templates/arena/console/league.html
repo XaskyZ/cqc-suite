@@ -1,0 +1,121 @@
+{% extends 'arena/console/base.html' %}{% load static %}
+{% block scripts %}<script src="{% static 'league/league.js' %}?v=20261119-l2" defer></script>{% endblock %}
+{% block console %}
+{% if not league %}<section class="panel"><p class="c-muted">Сезонов и лиг пока нет.</p></section>{% else %}
+<div class="c-toolbar panel"><strong>{{ season.name }}</strong>
+{% for l in leagues %}<a class="button {% if l.pk != league.pk %}button-quiet {% endif %}button-small" href="?league={{ l.pk }}">{{ l.get_tier_display }}</a>{% endfor %}</div>
+
+<section class="panel" id="season"><h2>Сезон</h2>
+{% if season and not season.closed_at %}{% if request.user.is_staff %}<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="stream"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<input class="c-input" type="url" name="stream_url" maxlength="300" value="{{ season.stream_url }}" placeholder="https://www.tiktok.com/@…/live" aria-label="Ссылка на трансляцию"><button class="button button-small" type="submit">Сохранить трансляцию</button></form>
+<p class="c-small c-muted">Баннер «Смотреть стрим» на главной и в таблице лиги. Пустое поле убирает баннер.</p>
+{% elif season.stream_url %}<p class="c-small">Трансляция: <a href="{{ season.stream_url }}" target="_blank" rel="noopener noreferrer">{{ season.stream_url }}</a></p>{% endif %}{% endif %}
+{% if season.closed_at %}<p class="c-small">Сезон завершён {{ season.closed_at|date:"d.m.Y" }}.{% for l in leagues %}{% if l.champion_id %} Чемпион {{ l.get_tier_display }}: <strong>{{ l.champion.name }}</strong>.{% endif %}{% endfor %}</p>
+{% if next_moves and request.user.is_staff %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="start_season"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<p class="c-small c-muted">Новый сезон: выберите лигу для каждой команды. Составы, капитаны и логотипы переносятся.</p>
+<div class="c-row"><input class="c-input" name="name" required maxlength="100" placeholder="Название, например «Сезон 2»" aria-label="Название сезона"></div>
+<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Команда</th><th>Итог</th><th>Новая лига</th></tr></thead><tbody>
+{% for t in next_moves %}<tr><td>{{ t.team }}</td><td class="c-small">Лига {{ t.tier }}, {{ t.place }} место{% if t.hint %} · {{ t.hint }}{% endif %}</td>
+<td><select class="c-input" name="move_{{ t.team_id }}" aria-label="Лига для {{ t.team }}">{% for tier in tier_choices %}<option value="{{ tier }}" {% if tier == t.tier %}selected{% endif %}>Лига {{ tier }}</option>{% endfor %}<option value="out">Выбывает</option></select></td></tr>{% endfor %}</tbody></table></div>
+<details><summary class="button button-small">Открыть новый сезон</summary><p class="c-small">Создать сезон с этими лигами? Текущий останется в архиве.</p><button class="button button-small" type="submit">Да, открыть</button></details></form>{% endif %}
+{% elif season_state %}
+{% if decider_teams %}<p class="c-small">Ничья по очкам, разнице карт и личным встречам: нужна решающая карта между {% for t in decider_teams %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="decider"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<select class="c-input" name="winner" aria-label="Победитель решающей карты">{% for t in decider_teams %}<option value="{{ t.pk }}">Победил {{ t.name }}</option>{% endfor %}</select>
+<select class="c-input" name="loser" aria-label="Проигравший решающей карты">{% for t in decider_teams %}<option value="{{ t.pk }}" {% if forloop.last %}selected{% endif %}>Проиграл {{ t.name }}</option>{% endfor %}</select>
+<input class="c-input" name="note" maxlength="300" placeholder="Заметка" aria-label="Заметка"><button class="button button-small" type="submit">Записать решающую карту</button></form>{% endif %}
+{% if season_state.can_close %}{% if request.user.is_staff %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="close_season"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<details><summary class="button button-small">Завершить сезон</summary><p class="c-small">Зафиксировать таблицы и чемпионов? Результаты после этого не меняются.</p><button class="button button-small button-danger" type="submit">Да, завершить</button></details></form>
+{% else %}<p class="c-small">Все матчи сыграны. Сезон завершает организатор.</p>{% endif %}
+{% else %}<p class="c-small c-muted">Не сыграно матчей: {{ season_state.unplayed }}{% if season_state.ties %} · ждут решающей карты: {% for tier, teams in season_state.ties.items %}лига {{ tier }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}.</p>{% endif %}
+{% endif %}</section>
+
+<section class="panel" id="queue"><h2>Нужно решение <span class="c-badge {% if queue.count %}is-warn{% else %}is-good{% endif %}">{{ queue.count }}</span></h2>
+{% for m in queue.disputed %}<div class="panel"><div class="c-spread"><strong>Оспорен: {{ m.home.name }} — {{ m.away.name }}</strong><span class="c-small c-muted">тур {{ m.tour }}</span></div>
+<p class="c-small">Заявлено {{ m.score_home }}:{{ m.score_away }}. Причина: {{ m.dispute_reason|default:"не указана" }}{% if m.evidence_url %} · <a href="{{ m.evidence_url }}" target="_blank" rel="noopener noreferrer nofollow">скриншот ↗</a>{% endif %}</p>
+<p class="c-small c-muted">Решение: результат или техническое поражение в строке матча ниже.</p></div>{% endfor %}
+{% for r in queue.reschedules %}<div class="panel"><div class="c-spread"><strong>Перенос: {{ r.match.home.name }} — {{ r.match.away.name }}</strong><span class="c-small c-muted">{{ r.get_status_display }}</span></div>
+<p class="c-small">{{ r.requested_by.name }} просит {{ r.local|date:"d.m H:i" }}{% if r.note %} — {{ r.note }}{% endif %}</p>
+<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="reschedule"><input type="hidden" name="req_id" value="{{ r.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<input class="c-input" type="datetime-local" name="when" value="{{ r.input_value }}" aria-label="Время переноса">
+{% if r.status == 'agreed' or r.no_opp_captain %}{% if r.no_opp_captain %}<span class="c-small c-muted">У соперника нет капитана: можно утвердить без его согласия</span> {% endif %}<button class="button button-small" type="submit" name="decision" value="approve">Утвердить</button>{% else %}<span class="c-small c-muted">Ждём согласия соперника</span>{% endif %}
+<button class="button button-quiet button-small" type="submit" name="decision" value="decline" formnovalidate>Отклонить</button></form></div>{% endfor %}
+{% for r in queue.declined %}<div class="panel"><div class="c-spread"><strong>Отказ в переносе: {{ r.match.home.name }} — {{ r.match.away.name }}</strong><span class="c-small c-muted">просили {{ r.local|date:"d.m H:i" }}</span></div>
+<p class="c-small">Соперник не согласился. Если {{ r.requested_by.name }} не сыграют в назначенное время — техлуз им (2:0 сопернику).</p>
+<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="declined"><input type="hidden" name="req_id" value="{{ r.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<details><summary class="button button-small button-danger">Техлуз {{ r.requested_by.name }}</summary><p class="c-small">Записать {{ r.requested_by.name }} техническое поражение?</p><button class="button button-small button-danger" type="submit" name="decision" value="forfeit">Да, техлуз</button></details>
+<button class="button button-quiet button-small" type="submit" name="decision" value="keep">Играют по расписанию</button></form></div>{% endfor %}
+{% for m in queue.overdue %}<div class="panel"><div class="c-spread"><strong>Просрочен: {{ m.home.name }} — {{ m.away.name }}</strong><span class="c-small c-muted">{{ m.local|date:"d.m H:i" }}</span></div>
+<p class="c-small">Результата нет. Готовность: {{ m.home.name }} — {% if m.ready_home_at %}да{% else %}нет{% endif %}, {{ m.away.name }} — {% if m.ready_away_at %}да{% else %}нет{% endif %}.
+{% if m.both_ready %}Обе команды были готовы — запишите результат или техлуз в строке матча ниже.{% else %}Автотехлуз {{ m.auto_at|date:"d.m H:i" }}, если результат не появится.{% endif %}</p></div>{% endfor %}
+{% for m in queue.soon %}<div class="panel"><strong>Скоро: {{ m.home.name }} — {{ m.away.name }}</strong> <span class="c-small c-muted">{{ m.local|date:"H:i" }} · готовность: хозяева {% if m.ready_home_at %}да{% else %}нет{% endif %}, гости {% if m.ready_away_at %}да{% else %}нет{% endif %}</span></div>{% endfor %}
+{% for m in queue.reported %}<p class="c-small c-muted">Отправлен {{ m.score_home }}:{{ m.score_away }}, {{ m.home.name }} — {{ m.away.name }}: автоподтверждение в {{ m.window_end|date:"d.m H:i" }}.</p>{% endfor %}
+{% if not queue.count and not queue.reported %}<p class="c-muted">Всё спокойно.</p>{% endif %}</section>
+
+<section class="panel" id="schedule"><h2>Расписание</h2>
+<p class="c-small c-muted">{% if has_results or has_events %}В лиге уже есть результаты или действия по матчам, расписание не пересоздаётся.{% else %}Создание заменяет текущие матчи лиги круговым расписанием. После первого результата пересоздать его нельзя.{% endif %}</p>
+{% if not has_results and not has_events %}<form method="post" class="c-toolbar">{% csrf_token %}<input type="hidden" name="action" value="schedule"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<input class="c-input" type="date" name="first_day" required aria-label="Первый день">
+{% for n, label in weekdays %}<label class="c-row c-small"><input type="checkbox" name="weekdays" value="{{ n }}"> {{ label }}</label>{% endfor %}
+<input class="c-input" type="time" name="at" value="20:00" required aria-label="Время">
+<button class="button button-small" type="submit">Создать расписание</button></form>{% endif %}</section>
+
+{% for tour, items in tours %}<section class="panel"><h2>Тур {{ tour }}</h2>
+{% for m in items %}<div class="panel"><div class="c-spread"><strong>{{ m.home.name }} — {{ m.away.name }}</strong>
+<span><span class="c-badge {% if m.is_finished %}is-good{% elif m.status == 'disputed' %}is-warn{% else %}is-info{% endif %}">{{ m.get_status_display }}</span>
+<span class="c-small c-muted">{% if m.local %}{{ m.local|date:"d.m H:i" }}{% else %}время не назначено{% endif %}{% if m.score_home is not None %} · {{ m.score_home }}:{{ m.score_away }}{% endif %}{% if m.evidence_url %} · <a href="{{ m.evidence_url }}" target="_blank" rel="noopener noreferrer nofollow">скриншот ↗</a>{% endif %}</span></span></div>
+{% if m.lobby_games %}<ul class="c-small plain-list">{% for g in m.lobby_games %}<li>Игра {{ forloop.counter }}: {% if g.finished %}{% if g.winner_side %}победила {{ g.winner_side }} сторона{% else %}сыграна{% endif %}, киллы {{ g.blue_kills }}:{{ g.red_kills }}{% else %}лобби: {{ g.status|default:"нет данных" }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+<details><summary class="c-small">Действия</summary>
+{% if m.status == 'scheduled' and m.mlbb_lobby_id %}<p class="c-small"><a href="{% url 'league_lobby_open' m.pk %}">Войти в лобби MLBB (наблюдатель) ↗</a></p>{% endif %}
+{% if m.status == 'scheduled' %}
+<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="time"><input type="hidden" name="match_id" value="{{ m.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<input class="c-input" type="datetime-local" name="when" value="{{ m.input_value }}" aria-label="Время"><button class="button button-quiet button-small" type="submit">Сохранить время</button></form>
+{% endif %}
+<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="result"><input type="hidden" name="match_id" value="{{ m.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<select class="c-input" name="score" aria-label="Счёт (хозяева : гости)"><option value="2:0">2:0</option><option value="1:1">1:1</option><option value="0:2">0:2</option></select>
+<input class="c-input" name="note" maxlength="300" placeholder="Заметка" aria-label="Заметка"><button class="button button-small" type="submit">Записать результат</button></form>
+<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="forfeit"><input type="hidden" name="match_id" value="{{ m.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<select class="c-input" name="winner" aria-label="Победитель"><option value="{{ m.home_id }}">Победил {{ m.home.name }}</option><option value="{{ m.away_id }}">Победил {{ m.away.name }}</option></select>
+<input class="c-input" name="reason" maxlength="500" required placeholder="Причина техпоражения" aria-label="Причина"><details><summary class="button button-quiet button-small">Техпоражение 2:0</summary><p class="c-small">Записать техническое поражение 2:0?</p><button class="button button-small button-danger" type="submit">Да, записать техпоражение</button></details></form>
+<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="double"><input type="hidden" name="match_id" value="{{ m.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<input class="c-input" name="reason" maxlength="500" required placeholder="Причина двойного техпоражения" aria-label="Причина"><details><summary class="button button-quiet button-small">Двойной техлуз (0:2 обеим)</summary><p class="c-small">Записать двойное техническое поражение?</p><button class="button button-small button-danger" type="submit">Да, записать двойной техлуз</button></details></form>
+{% if m.status != 'scheduled' %}<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="reopen"><input type="hidden" name="match_id" value="{{ m.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<input class="c-input" name="reason" maxlength="500" required placeholder="Причина переоткрытия" aria-label="Причина"><details><summary class="button button-quiet button-small">Открыть заново</summary><p class="c-small">Результат матча будет сброшен. Открыть заново?</p><button class="button button-small button-danger" type="submit">Да, открыть заново</button></details></form>{% endif %}
+{% for e in m.recent %}<p class="c-small c-muted">{{ e.created_at|date:"d.m H:i" }} · {{ e.action }}{% if e.actor %} · {{ e.actor.username }}{% endif %}{% if e.note %} · {{ e.note }}{% endif %}</p>{% endfor %}
+</details></div>{% endfor %}</section>{% endfor %}
+
+<section class="panel" id="standings"><h2>Таблица</h2>
+<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Команда</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Очки</th></tr></thead><tbody>
+{% for r in table %}<tr><td>{{ r.team.name }}</td><td>{{ r.played }}</td><td>{{ r.wins }}</td><td>{{ r.draws }}</td><td>{{ r.losses }}</td><td>{{ r.points }}</td></tr>{% endfor %}</tbody></table></div></section>
+
+<section class="panel" id="teams"><h2>Команды и составы</h2>
+<p class="c-small c-muted">Новый Discord ID капитана отвязывает прежний аккаунт и меняет личную ссылку. Перевод в другую лигу — только пока у команды нет матчей.</p>
+{% for t in teams %}<details class="panel"><summary class="c-spread"><strong>{{ t.badge }} {{ t.name }}</strong>
+<span class="c-small">{% if t.captain_id %}<span class="c-badge is-good">капитан привязан</span> {{ t.captain.username }}{% else %}<span class="c-badge is-warn">капитан не привязан</span> {{ t.captain_name }}{% endif %}</span></summary>
+{% if request.user.is_superuser %}<p class="c-small">Личная ссылка капитана: <input class="c-input" readonly value="{{ request.scheme }}://{{ request.get_host }}{% url 'league_claim' t.claim_token %}" data-select-all aria-label="Ссылка {{ t.name }}"></p>{% endif %}
+<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="team"><input type="hidden" name="team_id" value="{{ t.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<input class="c-input" name="captain_name" value="{{ t.captain_name }}" maxlength="100" placeholder="Капитан (ник)" aria-label="Ник капитана">
+<input class="c-input" name="captain_discord_id" value="{{ t.captain_discord_id }}" inputmode="numeric" placeholder="Discord ID капитана" aria-label="Discord ID капитана">
+<input class="c-input c-input-short" name="emoji" value="{{ t.emoji }}" maxlength="16" placeholder="Эмодзи" aria-label="Эмодзи" >
+<button class="button button-quiet button-small" type="submit">Сохранить</button></form>
+<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Ник</th><th>Роль</th><th>Discord ID</th><th>★</th><th></th></tr></thead><tbody>
+{% for p in t.players.all %}<tr><td colspan="5"><form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="player"><input type="hidden" name="team_id" value="{{ t.pk }}"><input type="hidden" name="player_id" value="{{ p.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<input class="c-input" name="nickname" value="{{ p.nickname }}" required maxlength="100" aria-label="Ник">
+<select class="c-input" name="role" aria-label="Роль">{% for v, label in roles %}<option value="{{ v }}" {% if v == p.role %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+<input class="c-input" name="discord_id" value="{{ p.discord_id }}" inputmode="numeric" aria-label="Discord ID">
+<input class="c-input c-input-short" name="stars" value="{{ p.stars|default_if_none:'' }}" inputmode="numeric" aria-label="Звёзды" >
+<button class="button button-quiet button-small" type="submit">Сохранить</button>
+<button class="button button-quiet button-small button-danger" type="submit" name="action" value="player_delete" formnovalidate>Удалить</button></form></td></tr>{% endfor %}
+<tr><td colspan="5"><form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="player"><input type="hidden" name="team_id" value="{{ t.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<input class="c-input" name="nickname" required maxlength="100" placeholder="Новый игрок: ник" aria-label="Ник нового игрока">
+<select class="c-input" name="role" aria-label="Роль">{% for v, label in roles %}<option value="{{ v }}">{{ label }}</option>{% endfor %}</select>
+<input class="c-input" name="discord_id" inputmode="numeric" placeholder="Discord ID" aria-label="Discord ID">
+<input class="c-input c-input-short" name="stars" inputmode="numeric" placeholder="★" aria-label="Звёзды" >
+<button class="button button-small" type="submit">Добавить</button></form></td></tr></tbody></table></div>
+{% if tiers %}<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="move"><input type="hidden" name="team_id" value="{{ t.pk }}"><input type="hidden" name="league_id" value="{{ league.pk }}">
+<select class="c-input" name="tier" aria-label="Лига">{% for l in tiers %}<option value="{{ l.tier }}">{{ l.get_tier_display }}</option>{% endfor %}</select>
+<button class="button button-quiet button-small" type="submit">Перевести в другую лигу</button></form>{% endif %}
+</details>{% endfor %}</section>
+{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

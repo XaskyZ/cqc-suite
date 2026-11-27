@@ -1,0 +1,134 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Кабинет капитана{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{% static 'league/captain.css' %}?v=20261123-d3">{% endblock %}
+{% block scripts %}<script src="{% static 'league/league.js' %}?v=20261119-l2" defer></script>{% endblock %}
+{% block content %}
+{% if no_team %}
+<header class="page-heading"><span class="eyebrow">ЛИГА / CQC</span><h1>Кабинет капитана</h1></header>
+<section class="panel lc-narrow"><h2>Вы пока не капитан команды лиги</h2>
+<p class="muted">Капитаны входят через аккаунт Discord, который состоит на сервере CQC: команда привяжется автоматически. Если вы входите иначе, откройте личную ссылку капитана от организатора.</p></section>
+{% else %}
+<header class="page-heading"><span class="eyebrow">{{ team.league.get_tier_display }} / {{ team.league.season }}</span><h1>{{ team.badge }} {{ team.name }}</h1></header>
+{% if teams|length > 1 %}<form method="get" class="toolbar" data-team-form><label>Команда <select name="team">{% for t in teams %}<option value="{{ t.pk }}" {% if t.pk == team.pk %}selected{% endif %}>{{ t.name }} ({{ t.league.get_tier_display }})</option>{% endfor %}</select></label> <button class="button button-small" type="submit">Показать</button></form>{% endif %}
+<div class="lc-grid" data-no-reveal>
+<div>
+{% if current %}{% with c=current %}<section class="panel cqc-panel lc-command" data-league="{{ team.league.tier }}"><span class="eyebrow cqc-kicker">{% if c.scheduled %}БЛИЖАЙШИЙ МАТЧ{% else %}МАТЧ{% endif %} · ТУР {{ c.m.tour }} · {{ c.opp.name }}{% if c.when %} · {{ c.when|date:'d.m H:i' }}{% endif %}</span>
+<h2 class="lc-duel"><span class="lc-side"><span class="cqc-crest cqc-crest--lg" data-team-name="{{ team.name }}" aria-hidden="true"></span><span class="lc-side-name">{{ team.name }}</span></span><span class="cqc-vs lc-vs">VS</span><span class="lc-side lc-side--opp"><span class="cqc-crest cqc-crest--lg" data-team-name="{{ c.opp.name }}" aria-hidden="true"></span><span class="lc-side-name">{{ c.opp.name }}</span></span></h2>
+<p class="muted lc-when">{% if c.when %}{{ c.when|date:'d.m.Y · H:i' }}{% else %}Время уточняется{% endif %} · BO2{% if c.opp.captain_name %} · капитан соперника: {{ c.opp.captain_name }}{% endif %}</p>
+<div class="lc-chips lc-status">
+<span class="status {% if c.ready_me %}status-confirmed{% else %}status-pending{% endif %}">Мы: {% if c.ready_me %}готовы{% else %}не подтвердили{% endif %}</span>
+<span class="status {% if c.ready_opp %}status-confirmed{% else %}status-pending{% endif %}">Соперник: {% if c.ready_opp %}готов{% else %}не подтвердил{% endif %}</span>
+{% if c.lineup %}<span class="status status-confirmed">Состав выбран</span>{% endif %}
+{% if c.reported_by_me %}<span class="status status-review">Ждём соперника: подтвердит или оспорит до {{ c.window_end|date:'H:i' }}</span>{% endif %}
+{% if c.disputed %}<span class="status status-rejected">Спор у судьи</span>{% endif %}
+{% if c.req and c.req_mine %}<span class="status status-review">Наш запрос на перенос{% if c.req_when_text %} на {{ c.req_when_text }}{% endif %}: {{ c.req.get_status_display }}</span>{% endif %}
+</div>
+
+{% if c.reported_by_opp %}
+<div class="notice"><div><strong>Соперник отправил результат: {{ c.my_score }}:{{ c.opp_score }} (мы : соперник)</strong>{% if c.m.evidence_url %}<span><a href="{{ c.m.evidence_url }}" target="_blank" rel="noopener noreferrer nofollow">Скриншот соперника ↗</a></span>{% endif %}
+<span>{% if c.dispute_open %}Оспорить можно ещё {{ c.left_minutes }} мин., затем результат подтвердится автоматически.{% else %}Время на спор вышло, результат подтвердит судья.{% endif %}</span></div></div>
+<div class="lc-actions"><form method="post" action="{% url 'league_match_action' c.m.pk 'accept' %}">{% csrf_token %}<button class="button" type="submit">Подтвердить</button></form></div>
+{% if c.dispute_open %}<form class="lc-form" method="post" action="{% url 'league_match_action' c.m.pk 'dispute' %}">{% csrf_token %}<input type="text" name="reason" placeholder="Причина спора" required><button class="button button-quiet button-danger" type="submit">Оспорить</button></form>{% endif %}
+{% endif %}
+
+{% if c.req_incoming %}
+<div class="notice"><div><strong>Соперник просит перенос на {{ c.req_when|date:'d.m.Y · H:i' }}</strong>{% if c.req.note %}<span>{{ c.req.note }}</span>{% endif %}</div></div>
+<div class="lc-actions"><form method="post" action="{% url 'league_reschedule_answer' c.req.pk 'agree' %}">{% csrf_token %}<button class="button" type="submit">Согласиться</button></form>
+<form method="post" action="{% url 'league_reschedule_answer' c.req.pk 'decline' %}">{% csrf_token %}<button class="button button-quiet" type="submit">Отказаться</button></form></div>
+{% endif %}
+
+{% if c.scheduled %}
+<div class="lc-actions lc-panel">
+<form method="post" action="{% url 'league_match_action' c.m.pk 'lobby' %}">{% csrf_token %}<button class="button button-quiet" type="submit">{% if c.m.mlbb_lobby_id %}Новое лобби MLBB{% else %}Создать лобби MLBB{% endif %}</button></form>
+{% if c.m.mlbb_lobby_id %}<a class="button" href="{% url 'league_lobby_open' c.m.pk %}">Войти в лобби ↗</a>{% endif %}
+{% if not c.ready_me %}{% if c.ready_open %}<form method="post" action="{% url 'league_match_action' c.m.pk 'ready' %}">{% csrf_token %}<button class="button" type="submit">Подтвердить готовность</button></form>{% else %}<p class="muted">Готовность откроется {{ c.ready_opens|date:'d.m в H:i' }} — за 4 часа до матча.</p>{% endif %}{% endif %}
+</div>
+<details class="lc-form"><summary>Состав на матч (ровно 5)</summary>
+<form method="post" action="{% url 'league_match_action' c.m.pk 'lineup' %}" class="lc-form">{% csrf_token %}
+{% for p in players %}<label><input type="checkbox" name="players" value="{{ p.pk }}" {% if p.pk in c.lineup %}checked{% endif %}> {{ p.nickname }} · {{ p.get_role_display }}</label>{% endfor %}
+<button class="button button-small" type="submit">Сохранить состав</button></form></details>
+{% if c.can_report %}<details class="lc-form"><summary>Отправить результат</summary>
+<form method="post" action="{% url 'league_match_action' c.m.pk 'report' %}" class="lc-form">{% csrf_token %}
+<label><input type="radio" name="outcome" value="win" required> Мы выиграли 2:0</label>
+<label><input type="radio" name="outcome" value="draw"> Ничья 1:1</label>
+<input type="url" name="evidence_url" required maxlength="1000" placeholder="Ссылка на скриншот результата (https://…)" aria-label="Ссылка на скриншот результата">
+{% if c.report_blocked %}<p class="microcopy">Перед отправкой подтвердите готовность и выберите состав на матч (5 игроков).</p>{% endif %}
+<p class="microcopy">Проигравшая команда результат не отправляет. Скриншот увидят соперник и судья.</p>
+<button class="button button-small" type="submit">Отправить результат</button></form></details>{% else %}<p class="muted">Отправить результат можно после начала матча ({{ c.when|date:'d.m H:i' }}).</p>{% endif %}
+{% if not c.req %}<details class="lc-form"><summary>Попросить перенос</summary>
+<form method="post" action="{% url 'league_match_action' c.m.pk 'reschedule' %}" class="lc-form">{% csrf_token %}
+<label class="microcopy">{{ tz_caption }}<input type="datetime-local" name="proposed_at" required></label><input type="text" name="note" maxlength="300" placeholder="Причина (необязательно)">
+<button class="button button-small" type="submit">Отправить запрос</button></form></details>{% endif %}
+{% endif %}
+</section>{% endwith %}
+{% if second %}{% with c=second %}<section class="panel cqc-panel lc-command" data-league="{{ team.league.tier }}"><span class="eyebrow cqc-kicker">{% if c.scheduled %}БЛИЖАЙШИЙ МАТЧ{% else %}МАТЧ{% endif %} · ТУР {{ c.m.tour }} · {{ c.opp.name }}{% if c.when %} · {{ c.when|date:'d.m H:i' }}{% endif %}</span>
+<h2 class="lc-duel"><span class="lc-side"><span class="cqc-crest cqc-crest--lg" data-team-name="{{ team.name }}" aria-hidden="true"></span><span class="lc-side-name">{{ team.name }}</span></span><span class="cqc-vs lc-vs">VS</span><span class="lc-side lc-side--opp"><span class="cqc-crest cqc-crest--lg" data-team-name="{{ c.opp.name }}" aria-hidden="true"></span><span class="lc-side-name">{{ c.opp.name }}</span></span></h2>
+<p class="muted lc-when">{% if c.when %}{{ c.when|date:'d.m.Y · H:i' }}{% else %}Время уточняется{% endif %} · BO2{% if c.opp.captain_name %} · капитан соперника: {{ c.opp.captain_name }}{% endif %}</p>
+<div class="lc-chips lc-status">
+<span class="status {% if c.ready_me %}status-confirmed{% else %}status-pending{% endif %}">Мы: {% if c.ready_me %}готовы{% else %}не подтвердили{% endif %}</span>
+<span class="status {% if c.ready_opp %}status-confirmed{% else %}status-pending{% endif %}">Соперник: {% if c.ready_opp %}готов{% else %}не подтвердил{% endif %}</span>
+{% if c.lineup %}<span class="status status-confirmed">Состав выбран</span>{% endif %}
+{% if c.reported_by_me %}<span class="status status-review">Ждём соперника: подтвердит или оспорит до {{ c.window_end|date:'H:i' }}</span>{% endif %}
+{% if c.disputed %}<span class="status status-rejected">Спор у судьи</span>{% endif %}
+{% if c.req and c.req_mine %}<span class="status status-review">Наш запрос на перенос{% if c.req_when_text %} на {{ c.req_when_text }}{% endif %}: {{ c.req.get_status_display }}</span>{% endif %}
+</div>
+
+{% if c.reported_by_opp %}
+<div class="notice"><div><strong>Соперник отправил результат: {{ c.my_score }}:{{ c.opp_score }} (мы : соперник)</strong>{% if c.m.evidence_url %}<span><a href="{{ c.m.evidence_url }}" target="_blank" rel="noopener noreferrer nofollow">Скриншот соперника ↗</a></span>{% endif %}
+<span>{% if c.dispute_open %}Оспорить можно ещё {{ c.left_minutes }} мин., затем результат подтвердится автоматически.{% else %}Время на спор вышло, результат подтвердит судья.{% endif %}</span></div></div>
+<div class="lc-actions"><form method="post" action="{% url 'league_match_action' c.m.pk 'accept' %}">{% csrf_token %}<button class="button" type="submit">Подтвердить</button></form></div>
+{% if c.dispute_open %}<form class="lc-form" method="post" action="{% url 'league_match_action' c.m.pk 'dispute' %}">{% csrf_token %}<input type="text" name="reason" placeholder="Причина спора" required><button class="button button-quiet button-danger" type="submit">Оспорить</button></form>{% endif %}
+{% endif %}
+
+{% if c.req_incoming %}
+<div class="notice"><div><strong>Соперник просит перенос на {{ c.req_when|date:'d.m.Y · H:i' }}</strong>{% if c.req.note %}<span>{{ c.req.note }}</span>{% endif %}</div></div>
+<div class="lc-actions"><form method="post" action="{% url 'league_reschedule_answer' c.req.pk 'agree' %}">{% csrf_token %}<button class="button" type="submit">Согласиться</button></form>
+<form method="post" action="{% url 'league_reschedule_answer' c.req.pk 'decline' %}">{% csrf_token %}<button class="button button-quiet" type="submit">Отказаться</button></form></div>
+{% endif %}
+
+{% if c.scheduled %}
+<div class="lc-actions lc-panel">
+<form method="post" action="{% url 'league_match_action' c.m.pk 'lobby' %}">{% csrf_token %}<button class="button button-quiet" type="submit">{% if c.m.mlbb_lobby_id %}Новое лобби MLBB{% else %}Создать лобби MLBB{% endif %}</button></form>
+{% if c.m.mlbb_lobby_id %}<a class="button" href="{% url 'league_lobby_open' c.m.pk %}">Войти в лобби ↗</a>{% endif %}
+{% if not c.ready_me %}{% if c.ready_open %}<form method="post" action="{% url 'league_match_action' c.m.pk 'ready' %}">{% csrf_token %}<button class="button" type="submit">Подтвердить готовность</button></form>{% else %}<p class="muted">Готовность откроется {{ c.ready_opens|date:'d.m в H:i' }} — за 4 часа до матча.</p>{% endif %}{% endif %}
+</div>
+<details class="lc-form"><summary>Состав на матч (ровно 5)</summary>
+<form method="post" action="{% url 'league_match_action' c.m.pk 'lineup' %}" class="lc-form">{% csrf_token %}
+{% for p in players %}<label><input type="checkbox" name="players" value="{{ p.pk }}" {% if p.pk in c.lineup %}checked{% endif %}> {{ p.nickname }} · {{ p.get_role_display }}</label>{% endfor %}
+<button class="button button-small" type="submit">Сохранить состав</button></form></details>
+{% if c.can_report %}<details class="lc-form"><summary>Отправить результат</summary>
+<form method="post" action="{% url 'league_match_action' c.m.pk 'report' %}" class="lc-form">{% csrf_token %}
+<label><input type="radio" name="outcome" value="win" required> Мы выиграли 2:0</label>
+<label><input type="radio" name="outcome" value="draw"> Ничья 1:1</label>
+<input type="url" name="evidence_url" required maxlength="1000" placeholder="Ссылка на скриншот результата (https://…)" aria-label="Ссылка на скриншот результата">
+{% if c.report_blocked %}<p class="microcopy">Перед отправкой подтвердите готовность и выберите состав на матч (5 игроков).</p>{% endif %}
+<p class="microcopy">Проигравшая команда результат не отправляет. Скриншот увидят соперник и судья.</p>
+<button class="button button-small" type="submit">Отправить результат</button></form></details>{% else %}<p class="muted">Отправить результат можно после начала матча ({{ c.when|date:'d.m H:i' }}).</p>{% endif %}
+{% if not c.req %}<details class="lc-form"><summary>Попросить перенос</summary>
+<form method="post" action="{% url 'league_match_action' c.m.pk 'reschedule' %}" class="lc-form">{% csrf_token %}
+<label class="microcopy">{{ tz_caption }}<input type="datetime-local" name="proposed_at" required></label><input type="text" name="note" maxlength="300" placeholder="Причина (необязательно)">
+<button class="button button-small" type="submit">Отправить запрос</button></form></details>{% endif %}
+{% endif %}
+</section>{% endwith %}{% endif %}
+{% else %}<section class="panel"><h2>Ближайших матчей нет</h2><p class="muted">Все матчи сыграны или расписание ещё не создано.</p></section>{% endif %}
+
+<section class="panel"><h2>Напоминания</h2><ul class="lc-list muted">
+<li>За сутки: капитану и игрокам основы придёт соперник и время.</li>
+<li>За 2 часа: «Подтвердите готовность».</li>
+<li>За 15 минут: всем 5 игрокам состава — заходите в лобби.</li>
+<li>Если готовности нет, за 30 минут до матча сигнал получит судья.</li></ul></section>
+</div>
+<aside>
+<div data-no-reveal>
+<section class="panel"><h2>Таблица</h2>
+{% if place %}<p class="lc-big">{{ place }} место из {{ rows_count }}</p><p>Очки: <strong>{{ mine.points }}</strong></p>
+{% if target %}<p class="muted">До {{ target.name }}: {{ target.gap }}</p>{% endif %}{% if resting %}<p class="muted">Отдыхает в этом туре</p>{% endif %}{% else %}<p class="muted">Пока нет данных.</p>{% endif %}</section>
+<section class="panel"><h2>Наши матчи</h2><ul class="lc-list">
+{% for c in cards %}<li>Тур {{ c.m.tour }} · {{ c.opp.name }} · {% if c.m.is_finished or c.m.status == 'reported' %}{{ c.my_score }}:{{ c.opp_score }}{% else %}{% if c.when %}{{ c.when|date:'d.m H:i' }}{% else %}—{% endif %}{% endif %} <span class="muted">{% if c.result_line %}{{ c.result_line }}{% else %}{{ c.m.get_status_display }}{% endif %}</span></li>{% endfor %}
+</ul></section>
+</div>
+</aside>
+</div>
+{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

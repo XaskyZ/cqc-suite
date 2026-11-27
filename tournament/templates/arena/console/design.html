@@ -1,0 +1,5 @@
+{% extends 'arena/console/base.html' %}{% block console %}
+<section class="panel"><p class="c-muted">Четыре варианта нового дизайна. Это демо-страницы с примерными данными: кнопки в них ничего не меняют на сайте. Откройте на телефоне и на компьютере и выберите стиль.</p></section>
+{% for m in mockups %}<section class="panel"><div class="c-spread"><div><h2>{{ m.title }}</h2><p class="c-muted">{{ m.about }}</p></div><a class="button button-small" href="{% url 'console_design_show' m.slug %}" target="_blank" rel="noopener">Открыть</a></div></section>{% endfor %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

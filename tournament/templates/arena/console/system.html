@@ -1,0 +1,31 @@
+{% extends 'arena/console/base.html' %}
+{% block console %}
+<div class="c-kpis">
+<div class="c-kpi"><span class="c-muted c-small">Режим</span><strong>{% if demo_mode %}DEMO{% else %}Боевой{% endif %}</strong><span class="c-small c-muted">{% if demo_mode %}демо-база без реальных платежей{% else %}рабочая база{% endif %}; переключается только перезапуском с TOURNAMENT_DEMO_MODE</span></div>
+<div class="c-kpi"><span class="c-muted c-small">БД</span><strong>{{ db.vendor }}</strong><span class="c-small c-muted">{% if db.latency_ms is not None %}SELECT 1: {{ db.latency_ms }} мс{% else %}нет ответа{% endif %}</span></div>
+<div class="c-kpi"><span class="c-muted c-small">Миграции</span><strong>{% if unapplied is None %}?{% else %}{{ unapplied|length }}{% endif %}</strong><span class="c-small c-muted">не применено</span></div>
+<div class="c-kpi"><span class="c-muted c-small">Очередь кассира</span><strong>{{ outbox_pending }}</strong><span class="c-small c-muted">ошибок {{ outbox_failed }} · старейшая {{ outbox_oldest }}</span></div>
+<div class="c-kpi"><span class="c-muted c-small">Уведомления</span><strong>{{ notes_pending }}</strong><span class="c-small c-muted">отправлено {{ notes_sent }} · остановлено {{ notes_stopped }}</span></div>
+<div class="c-kpi"><span class="c-muted c-small">Telegram</span><strong>{% if telegram_configured %}настроен{% else %}не настроен{% endif %}</strong><span class="c-small c-muted">вебхук: {% if webhook %}{{ webhook }}{% else %}нет{% endif %}</span></div>
+<div class="c-kpi"><span class="c-muted c-small">Лимиты запросов</span><strong>{{ rate_limits }}</strong><span class="c-small c-muted">устарело {{ rate_limits_expired }}</span></div>
+<div class="c-kpi"><span class="c-muted c-small">Сессии</span><strong>{{ sessions }}</strong></div>
+</div>
+{% if unapplied %}<div class="notice">Не применены миграции: {{ unapplied|join:", " }}</div>{% endif %}
+<div class="c-grid c-grid-2">
+<section class="panel"><span class="eyebrow">Окружение</span>
+<ul class="c-list"><li>Django {{ django_version }} · Python {{ python_version }}</li>
+<li>Время сервера: <span class="c-mono">{{ server_time }}</span></li>
+<li>Время турнира ({{ tz_name }}): <span class="c-mono">{{ tz_time }}</span></li></ul></section>
+<section class="panel"><span class="eyebrow">Конфигурация</span>
+<div class="c-table-wrap"><table class="c-table"><tbody>{% for k, v in config %}<tr><td class="c-mono">{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% if is_superuser %}
+<section class="panel c-danger-zone"><span class="eyebrow">Обслуживание</span>
+<div class="c-row">
+<form method="post" action="{% url 'console_system_deliver_outbox' %}">{% csrf_token %}<button class="button button-small" type="submit">Доставить очередь кассира</button><p class="c-muted c-small">Досылает неотправленные сообщения в Telegram.</p></form>
+<form method="post" action="{% url 'console_system_purge_limits' %}">{% csrf_token %}<button class="button button-small" type="submit">Очистить устаревшие лимиты</button><p class="c-muted c-small">Удаляет только истёкшие служебные записи; игроков, деньги и составы не трогает.</p></form>
+<form method="post" action="{% url 'console_system_clear_sessions' %}">{% csrf_token %}<button class="button button-small" type="submit">Очистить истёкшие сессии</button><p class="c-muted c-small">Удаляет только истёкшие сессии; игроков, деньги и составы не трогает.</p></form>
+</div></section>
+{% else %}<p class="c-muted c-small">Обслуживание доступно только суперпользователю.</p>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

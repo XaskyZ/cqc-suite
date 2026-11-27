@@ -1,0 +1,16 @@
+{% extends 'store/admin/base.html' %}{% block admin_actions %}<a class="button button-quiet button-small" href="{% url 'store_admin_customers' %}">Все клиенты</a>{% endblock %}{% block admin %}
+<div class="c-kpis"><div class="c-kpi is-good"><b>{{ ltv }} ₸</b><span>Выдано (LTV)</span></div><div class="c-kpi"><b>{{ orders|length }}</b><span>Заказов</span></div><div class="c-kpi"><b>{{ customer.username }}</b><span>{{ tg|default:"без Telegram" }}</span></div></div>
+<h2>Заказы</h2>
+{% if orders %}<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Код</th><th>Товар</th><th>Сумма</th><th>Статус</th><th>Создан</th></tr></thead><tbody>
+{% for o in orders %}<tr><td><a class="c-mono" href="/store/admin/orders/{{ o.pk }}/">{{ o.code }}</a></td><td>{{ o.summary }}</td><td>{{ o.amount_kzt }} ₸</td><td><span class="c-badge">{{ o.get_status_display }}</span></td><td>{{ o.created_at|date:"d.m.Y H:i" }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="c-muted">Заказов нет.</p>{% endif %}
+<h2>Кошелёк: {{ wallet }} ₸</h2>
+{% if coupons %}<p class="c-small">Скидки: {% for c in coupons %}<span class="c-badge is-good">{{ c.percent }}%</span> {% endfor %}</p>{% endif %}
+{% if request.user.is_superuser %}<form method="post" action="{% url 'store_admin_customer_wallet' customer.pk %}" class="c-row">{% csrf_token %}<select name="kind" class="c-input">{% for v, l in kinds %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select><input class="c-input" name="amount" type="number" min="1" placeholder="Сумма, ₸ (положительная)" required><input class="c-input" name="note" placeholder="Причина (например: 1 место топа, ноябрь)" required><button class="button button-small" type="submit" name="direction" value="credit">Начислить</button><button class="button button-quiet button-small" type="submit" name="direction" value="debit">Списать</button></form>{% endif %}
+{% if wallet_entries %}<ul class="c-list">{% for e in wallet_entries %}<li><b>{% if e.amount_kzt > 0 %}+{% endif %}{{ e.amount_kzt }} ₸</b> · {{ e.get_kind_display }}{% if e.order %} · <span class="c-mono">{{ e.order.code }}</span>{% endif %} <span class="c-muted c-small">{{ e.created_at|date:"d.m.Y H:i" }}{% if e.actor %} · {{ e.actor.username }}{% endif %}</span>{% if e.note %}<div class="c-small">{{ e.note }}</div>{% endif %}</li>{% endfor %}</ul>{% else %}<p class="c-muted">Операций нет.</p>{% endif %}
+<h2>Сохранённые аккаунты</h2>
+{% if accounts %}<ul class="c-list">{% for a in accounts %}<li><span class="c-mono">{{ a.game_id }} ({{ a.zone_id }})</span> {{ a.nickname }} <span class="c-muted">{{ a.label }}</span></li>{% endfor %}</ul>{% else %}<p class="c-muted">Нет.</p>{% endif %}
+<h2>Заметки из событий</h2>
+{% if notes %}<ul class="c-list">{% for e in notes %}<li><span class="c-mono">{{ e.order.code }}</span> <span class="c-muted c-small">{{ e.created_at|date:"d.m.Y H:i" }}{% if e.actor %} · {{ e.actor.username }}{% endif %}</span><div>{{ e.note }}</div></li>{% endfor %}</ul>{% else %}<p class="c-muted">Нет.</p>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

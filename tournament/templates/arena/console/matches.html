@@ -1,0 +1,99 @@
+{% extends 'arena/console/base.html' %}
+{% block console %}
+{% if not has_bracket %}
+<section class="panel" id="builder"><h2>Конструктор сетки</h2>
+<p class="c-small c-muted">Отметьте команды, которые играют, выберите жеребьёвку и нажмите кнопку. Чек-ин отмеченным командам ставится сам. Мест: {{ tournament.max_teams }}. Пока матчи не начаты, сетку можно сбросить и собрать заново.</p>
+<form method="post" class="c-toolbar">{% csrf_token %}<input type="hidden" name="action" value="limit">
+<label class="c-small" for="max-teams">Лимит команд</label>
+<select class="c-input" id="max-teams" name="max_teams">{% for n in limit_choices %}<option value="{{ n }}"{% if n == tournament.max_teams %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+<button class="button button-quiet button-small" type="submit">Сохранить лимит</button></form>
+<form method="post">{% csrf_token %}<input type="hidden" name="action" value="build">
+<div class="c-table-wrap"><table class="c-table"><thead><tr><th>В сетку</th><th>Команда</th><th>Статус</th><th>Состав</th><th>Взносы</th><th>Посев</th><th></th></tr></thead><tbody>
+{% for row in builder %}<tr><td>{% if row.ready %}<input type="checkbox" name="teams" value="{{ row.team.pk }}" checked aria-label="Взять {{ row.team.name }} в сетку">{% else %}—{% endif %}</td>
+<td><a href="{% url 'console_teams_detail' row.team.pk %}">{{ row.team.name }}</a></td>
+<td><span class="c-badge {% if row.ready %}is-good{% elif row.can_admit %}is-warn{% else %}is-info{% endif %}">{{ row.team.get_status_display }}</span>{% if row.note %} <span class="c-small c-muted">{{ row.note }}</span>{% endif %}</td>
+<td>{{ row.main }} из {{ tournament.roster_size }}</td><td>{{ row.paid }} из {{ row.due }}</td>
+<td>{% if row.ready %}<input class="c-input" type="number" name="seed_{{ row.team.pk }}" min="1" max="64" value="{{ forloop.counter }}" aria-label="Номер посева {{ row.team.name }}">{% else %}—{% endif %}</td>
+<td>{% if row.can_admit %}<button class="button button-quiet button-small" type="submit" name="admit" value="{{ row.team.pk }}" formnovalidate>Взносы получены, допустить</button>{% elif row.can_take %}<button class="button button-quiet button-small" type="submit" name="take" value="{{ row.team.pk }}" formnovalidate title="Игнорирует срок регистрации и время старта; взносы будут подтверждены">Принять вне регистрации</button>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="7">Команд пока нет.</td></tr>{% endfor %}</tbody></table></div>
+<div class="c-row"><label class="c-row c-small"><input type="radio" name="order" value="random" checked> Случайная жеребьёвка</label>
+<label class="c-row c-small"><input type="radio" name="order" value="manual"> По номерам посева (1 играет с последним, 2 с предпоследним)</label></div>
+<div class="c-row"><button class="button" type="submit">Сформировать сетку</button><a class="button button-quiet button-small" href="{% url 'bracket' %}">Как сетку видят участники ↗</a></div></form></section>
+{% else %}
+{% if tree %}<section class="panel" id="tree"><h2>Схема сетки</h2>{% include 'arena/partials/bracket_tree.html' %}</section>{% endif %}
+{% if rounds %}
+<form method="post" class="c-toolbar panel">{% csrf_token %}<input type="hidden" name="action" value="bulk">
+<select name="round" class="c-input" aria-label="Раунд">{% for r in rounds %}<option value="{{ r.value }}">{{ r.label }}</option>{% endfor %}</select>
+<input class="c-input" type="datetime-local" name="start" required aria-label="Начало">
+<input class="c-input" type="number" name="interval" min="0" max="1440" value="30" required aria-label="Интервал, мин">
+<button class="button button-small" type="submit">Назначить время раунду</button></form>
+{% endif %}
+{% if rounds %}
+<form method="post" class="c-toolbar panel">{% csrf_token %}<input type="hidden" name="action" value="lobby_round">
+<select name="round" class="c-input" aria-label="Раунд">{% for r in rounds %}<option value="{{ r.value }}">{{ r.label }}</option>{% endfor %}</select>
+<input class="c-input" name="lobby_details" maxlength="2000" required placeholder="Лобби для всего раунда" aria-label="Лобби раунда">
+<button class="button button-small" type="submit">Сохранить лобби раунда и уведомить капитанов</button></form>
+{% endif %}
+<section class="panel" id="reports"><h2>Обращения <span class="c-badge is-info">{{ reports|length }}</span></h2>
+{% for r in reports %}<div class="panel">
+<div class="c-spread"><strong class="c-mono">{{ r.match.key }}</strong><span class="c-small c-muted">{{ r.get_kind_display }} · {{ r.team.name }}</span></div>
+<p>{{ r.message|linebreaksbr }}</p>
+{% if r.reported_score_a is not None %}<p class="c-small">Заявленный счёт: {{ r.reported_score_a }}:{{ r.reported_score_b }}</p>{% endif %}
+{% if r.evidence_url %}<p class="c-small"><a href="{{ r.evidence_url }}" rel="noopener noreferrer" target="_blank">Доказательство</a></p>{% endif %}
+<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="report"><input type="hidden" name="report_id" value="{{ r.pk }}"><input type="hidden" name="revision" value="{{ r.rev }}">
+<input class="c-input" name="reason" maxlength="1000" required placeholder="Решение судьи" aria-label="Решение">
+<select name="decision" class="c-input" aria-label="Итог"><option value="resolve">Рассмотрено</option><option value="reject">Отклонить</option>{% if r.can_accept %}<option value="accept">Принять счёт и записать результат</option>{% endif %}</select>
+<button class="button button-small" type="submit">Применить</button></form>
+</div>{% empty %}<p class="c-muted">Нет необработанных обращений.</p>{% endfor %}</section>
+{% for title, items in sections %}
+<h2>{{ title }} <span class="c-badge is-info">{{ items|length }}</span></h2>
+{% if items %}<div class="c-grid c-grid-2">
+{% for m in items %}<div class="panel">
+<div class="c-spread"><strong class="c-mono">{{ m.key }}</strong><span class="c-small c-muted">{{ m.label }} · BO{{ m.best_of }}</span></div>
+<p>{{ m.team_a_label|default:"—" }} <span class="c-muted">vs</span> {{ m.team_b_label|default:"—" }}</p>
+<p class="c-small c-muted">{% if m.local_time %}{{ m.local_time|date:"d.m H:i" }}{% else %}Время не назначено{% endif %}{% if m.team_a_id and m.team_b_id and not m.completed_at %} · готовность: A {% if m.ready_a_at %}да{% else %}нет{% endif %}, B {% if m.ready_b_at %}да{% else %}нет{% endif %}{% endif %}</p>
+{% if m.completed_at %}<p>Счёт {{ m.score_a|default:"—" }}:{{ m.score_b|default:"—" }} · победитель: <strong>{{ m.winner_label|default:"—" }}</strong></p>{% endif %}
+{% if m.pending_reports %}<p class="c-small"><a href="#reports">Есть обращения: {{ m.pending_reports }}</a></p>{% endif %}
+<div class="c-row"><a class="button button-quiet button-small" href="{% url 'match_detail' m.pk %}">Матч</a><a class="button button-quiet button-small" href="{% url 'match_edit' m.pk %}">Изменить</a></div>
+{% if m.playable %}
+<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="result"><input type="hidden" name="match_id" value="{{ m.pk }}"><input type="hidden" name="revision" value="{{ m.rev }}">
+<input class="c-input" type="number" name="score_a" min="0" required aria-label="Счёт A"><input class="c-input" type="number" name="score_b" min="0" required aria-label="Счёт B">
+{% if m.pending_reports %}<label class="c-row c-small"><input type="checkbox" name="force" value="on"> всё равно записать</label>{% endif %}
+<button class="button button-small" type="submit">Записать результат</button></form>
+{% if not m.started_at %}<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="lobby"><input type="hidden" name="match_id" value="{{ m.pk }}">
+<input class="c-input" name="lobby_details" maxlength="2000" value="{{ m.lobby_details }}" placeholder="Лобби" aria-label="Лобби">
+<button class="button button-quiet button-small" type="submit">Сохранить лобби и уведомить капитанов</button></form>{% endif %}
+<form method="post" action="{% url 'match_lobby_create' m.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="button button-quiet button-small" type="submit">Создать лобби MLBB</button></form>
+{% if m.can_start %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="start"><input type="hidden" name="match_id" value="{{ m.pk }}"><button class="button button-quiet button-small" type="submit">Начать матч</button></form>{% endif %}
+{% endif %}
+</div>{% endfor %}</div>
+{% else %}<p class="c-muted">Пусто.</p>{% endif %}
+{% endfor %}
+<section class="panel" id="substitute"><h2>Замена команды</h2>
+<p class="c-small c-muted">Без ограничений: новая команда встаёт на место старой во всех матчах сетки, в любом раунде, вместе с уже записанными результатами.</p>
+{% if bracket_teams and outside_teams %}<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="substitute">
+<select name="old_team" class="c-input" aria-label="Кого заменить">{% for t in bracket_teams %}<option value="{{ t.pk }}">{{ t.name }}</option>{% endfor %}</select>
+<select name="new_team" class="c-input" aria-label="Кем заменить">{% for t in outside_teams %}<option value="{{ t.pk }}">{{ t.name }} ({{ t.get_status_display }})</option>{% endfor %}</select>
+<input class="c-input" name="reason" maxlength="900" placeholder="Комментарий (необязательно)" aria-label="Комментарий">
+<button class="button button-small" type="submit">Заменить</button></form>
+{% else %}<p class="c-small c-muted">Нет команд вне сетки, которыми можно заменить.</p>{% endif %}</section>
+<section class="panel" id="danger"><h2>Опасная зона</h2>
+{% if slots and spare_teams %}<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="replace">
+<select name="slot" class="c-input" aria-label="Заменяемая команда">{% for s in slots %}<option value="{{ s.value }}">{{ s.label }}</option>{% endfor %}</select>
+<select name="new_team" class="c-input" aria-label="Новая команда">{% for t in spare_teams %}<option value="{{ t.pk }}">{{ t.name }}</option>{% endfor %}</select>
+<input class="c-input" name="reason" maxlength="1000" required placeholder="Причина замены" aria-label="Причина">
+<button class="button button-quiet button-small" type="submit">Заменить команду</button></form>
+{% else %}<p class="c-small c-muted">Замена команды: нет подходящих матчей первого раунда или свободных допущенных команд.</p>{% endif %}
+{% if reset_blockers %}<p class="c-small c-muted">Сброс сетки недоступен: {{ reset_blockers|join:" " }}</p>
+{% else %}<form method="post" class="c-row">{% csrf_token %}<input type="hidden" name="action" value="reset">
+<input class="c-input" name="reason" maxlength="1000" required placeholder="Причина сброса" aria-label="Причина сброса">
+<label class="c-row c-small"><input type="checkbox" name="confirm" value="on" required> Удалить сетку и провести жеребьёвку заново</label>
+<button class="button button-small" type="submit">Сбросить сетку</button></form>{% endif %}</section>
+{% endif %}
+<section class="panel" id="lobby-test"><h2>Проверка лобби MLBB</h2>
+<p class="c-small c-muted">Пробное лобби через официальный инструмент турниров MLBB: без матча и без уведомлений командам. Открывайте с телефона, на котором установлена игра.</p>
+{% if lobby_test %}<p>Тестовое лобби: {{ lobby_test.text }}.</p>{% endif %}
+<div class="c-row"><form method="post">{% csrf_token %}<input type="hidden" name="action" value="lobby_test"><button class="button button-small" type="submit">{% if lobby_test %}Создать новое тестовое лобби{% else %}Создать тестовое лобби{% endif %}</button></form>
+{% if lobby_test.joinable %}<a class="button button-quiet button-small" href="{% url 'console_matches_lobby_test' %}">Войти в тестовое лобби ↗</a>{% endif %}</div>{% if lobby_test.joinable %}<p class="c-small">Ссылка для второго организатора (откройте с его телефона, нужен вход на сайт с правами организатора):</p><input class="c-input" readonly value="{{ lobby_test.share }}" aria-label="Ссылка на тестовое лобби для второго организатора">{% endif %}</section>
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

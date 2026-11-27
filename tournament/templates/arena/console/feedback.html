@@ -1,0 +1,8 @@
+{% extends 'arena/console/base.html' %}{% block console %}
+<section class="panel"><p class="c-muted">Сообщения от участников со страницы «Сообщить о проблеме». Не разобрано: {{ open_count }}.</p></section>
+{% for item in items %}<section class="panel"><div class="c-spread"><div><span class="eyebrow">{{ item.created_at|date:'d.m.Y H:i' }}{% if item.step %} · {{ item.get_step_display }}{% endif %}</span><h3>{% if item.user.telegram_identity.username %}@{{ item.user.telegram_identity.username }}{% else %}{{ item.user.username }}{% endif %} {% if item.resolved_at %}<span class="c-badge is-good">разобрано</span>{% else %}<span class="c-badge is-warn">новое</span>{% endif %}</h3></div>
+<form method="post" action="{% url 'console_feedback_resolve' item.pk %}">{% csrf_token %}<input type="hidden" name="op" value="{% if item.resolved_at %}reopen{% else %}resolve{% endif %}"><button class="button button-quiet button-small">{% if item.resolved_at %}Вернуть в новые{% else %}Отметить разобранным{% endif %}</button></form></div>
+<p class="break-word">{{ item.text|linebreaksbr }}</p><p class="c-muted c-small">{{ item.device }}</p></section>
+{% empty %}<section class="panel"><div class="empty-state"><p>Сообщений пока нет.</p></div></section>{% endfor %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

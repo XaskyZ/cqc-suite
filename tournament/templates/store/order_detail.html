@@ -1,0 +1,22 @@
+{% extends 'store/base.html' %}{% load static %}{% block store_title %}Заказ {{ order.code }}{% endblock %}{% block store_head %}<link rel="stylesheet" href="{% static 'arena/console.css' %}">{% endblock %}
+{% block store %}<section class="store-order"><p><a href="{% url 'store_orders' %}">← Мои заказы</a></p>
+<h1>{{ order.code }} <span class="c-badge {{ order.badge }}">{{ order.get_status_display }}</span></h1>
+{% if next_step %}<p class="notice store-next"><strong>Что дальше:</strong> {{ next_step }}</p>{% endif %}
+<dl class="store-receipt"><dt>Пакет</dt><dd>{{ order.summary }}</dd>
+<dt>Сумма</dt><dd>{{ order.amount_kzt }} ₸</dd>
+<dt>Получатель</dt><dd>{{ order.game_id }} ({{ order.zone_id }}){% if order.nickname %} · {{ order.nickname }}{% endif %}</dd>
+{% if order.payment_reference %}<dt>№ квитанции</dt><dd>{{ order.payment_reference }}</dd>{% endif %}
+<dt>Создан</dt><dd>{{ order.created_at|date:"d.m.Y H:i" }}</dd></dl>
+{% if bonus_note %}<p class="store-hint">{{ bonus_note }}</p>{% endif %}
+<ol class="store-timeline">{% for r in rows %}<li{% if r.done %} class="is-done"{% endif %}{% if r.current %} aria-current="step"{% endif %}><strong>{{ r.title }}</strong>{% if r.at %} <time>{{ r.at|date:"d.m H:i" }}</time>{% endif %}</li>{% endfor %}
+{% if side_status %}<li class="is-done is-side" aria-current="step"><strong>{{ order.get_status_display }}</strong>{% if side_at %} <time>{{ side_at|date:"d.m H:i" }}</time>{% endif %}</li>{% endif %}</ol>
+{% for n in notes %}<p class="notice"><strong>{{ n.title }}:</strong> {{ n.note }}</p>{% endfor %}
+{% if late_form %}<form method="post" action="{% url 'store_order_late_payment' order.id %}" class="store-form"><p><strong>Уже оплатили?</strong> Укажите № квитанции из чека Kaspi — оператор проверит.</p>{% csrf_token %}<label>№ квитанции <input name="payment_reference" maxlength="120" required autocomplete="off"></label><button type="submit" class="button">Отправить оператору</button></form>{% endif %}
+<div class="store-actions">
+{% if can_pay %}<a class="button" href="{{ pay_url }}">Оплатить</a>{% endif %}
+{% if can_cancel %}<form method="post" action="{% url 'store_order_cancel' order.id %}">{% csrf_token %}<button type="submit" class="button ghost">Отменить заказ</button></form>{% endif %}
+{% if repeat_ok %}<form method="post" action="{% url 'store_order_repeat' order.id %}">{% csrf_token %}<button type="submit" class="button ghost">Повторить заказ</button></form>{% endif %}
+</div>
+{% if store_settings.support_contact %}<p>Поддержка: {{ store_settings.support_contact }}</p>{% endif %}
+</section>{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

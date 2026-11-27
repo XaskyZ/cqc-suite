@@ -1,0 +1,37 @@
+{% extends 'store/admin/base.html' %}{% load store_coins %}{% load static %}{% block store_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'store/desk.css' %}?v=2">{% endblock %}
+{% block admin_actions %}<a class="button button-quiet button-small" href="{% url 'store_admin_orders' %}">К списку</a>{% endblock %}
+{% block admin %}
+<div class="c-grid c-grid-2">
+<div class="panel"><span class="eyebrow">{{ order.code }}</span>
+<p><span class="c-badge">{{ order.get_status_display }}</span> {% if order.manual %}<span class="c-badge is-info">ручная выдача</span>{% endif %}</p>
+<ul class="c-list">
+<li>Пакет: {{ order.summary }}</li>{% if order.discount_kzt or order.wallet_kzt %}<li>Сумма {{ order.subtotal }} ₸{% if order.discount_kzt %} · скидка {{ order.discount_kzt }} ₸{% endif %}{% if order.wallet_kzt %} · с кошелька {{ order.wallet_kzt }} ₸{% endif %} · Kaspi {{ order.amount_kzt }} ₸</li>{% endif %}
+<li>Сумма: {{ order.amount_kzt }} ₸ ({{ order.unit_price_kzt }} ₸ за шт.)</li>
+<li>Канал: {{ order.get_channel_display }}</li>
+<li>Game ID / Zone: <span class="c-mono">{{ order.game_id }} ({{ order.zone_id }})</span></li>
+<li>Ник: {{ order.nickname|default:"—" }}</li>
+<li>Клиент: {% if order.user %}{{ order.user.username }}{% else %}—{% endif %}</li>
+<li>Создан: {{ order.created_at|date:"d.m.Y H:i" }}{% if order.expires_at %} · оплатить до {{ order.expires_at|date:"d.m.Y H:i" }}{% endif %}</li>
+<li>Номер операции Kaspi: <span class="c-mono">{{ order.payment_reference|default:"—" }}</span></li>
+<li>Оплата подтверждена: {% if order.payment_confirmed_at %}{{ order.payment_confirmed_at|date:"d.m.Y H:i" }} ({{ order.payment_confirmed_by.username }}){% else %}—{% endif %}</li>
+<li>Smile One: <span class="c-mono">{{ order.supplier_reference|default:"—" }}</span>{% if order.supplier_cost_coins is not None %} · себестоимость {{ order.supplier_cost_coins|coins }} Smile Coins{{ order.supplier_cost_coins|coins_kzt:coin_rate }}{% endif %}</li>
+<li>Закуплен: {% if order.purchased_at %}{{ order.purchased_at|date:"d.m.Y H:i" }} ({{ order.purchased_by.username }}){% else %}—{% endif %}</li>
+<li>Выдан: {% if order.delivered_at %}{{ order.delivered_at|date:"d.m.Y H:i" }} ({{ order.delivered_by.username }}){% else %}—{% endif %}</li>
+{% if order.customer_note %}<li>Комментарий клиента: {{ order.customer_note }}</li>{% endif %}
+{% if order.staff_note %}<li>Заметка: {{ order.staff_note }}</li>{% endif %}
+</ul>
+<a class="button button-small" href="{{ supplier_url }}" target="_blank" rel="noopener">Закупить на Smile One</a> <a class="button button-quiet button-small" href="{% url 'store_admin_purchasing' %}">Стол закупки</a></div>
+<div class="panel"><span class="eyebrow">ДЕЙСТВИЯ</span>
+<h3 class="act-group">Основные действия</h3>
+{% for a in actions %}{% if a.main %}{% include 'store/admin/_order_action.html' %}{% endif %}{% endfor %}
+<h3 class="act-group act-group-more">Дополнительно</h3>
+{% for a in actions %}{% if not a.main %}{% include 'store/admin/_order_action.html' %}{% endif %}{% endfor %}
+{% if not actions %}<p class="c-muted">Из статуса «{{ order.get_status_display }}» действий нет.</p>{% endif %}
+<hr><h4 class="act-title">Заметка персонала</h4><form method="post" action="{% url 'store_admin_order_note' order.pk %}">{% csrf_token %}<textarea class="c-textarea" name="note" rows="2" placeholder="Комментарий персонала" required></textarea><button class="button button-quiet button-small" type="submit">Добавить комментарий</button></form></div>
+</div>
+<div class="panel"><span class="eyebrow">ЖУРНАЛ</span>
+<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Время</th><th>Кто</th><th>Действие</th><th>Статус</th><th>Комментарий</th></tr></thead><tbody>
+{% for e in events %}<tr><td class="c-small">{{ e.created_at|date:"d.m.Y H:i:s" }}</td><td>{{ e.actor.username|default:"система" }}</td><td>{{ e.action }}</td><td class="c-small">{% if e.from_status != e.to_status %}{{ e.from_status|default:"—" }} → {{ e.to_status }}{% else %}{{ e.to_status }}{% endif %}</td><td>{{ e.note }}</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

@@ -1,0 +1,21 @@
+{% extends 'store/admin/base.html' %}{% load store_coins %}{% block admin %}
+<nav class="c-row" aria-label="Период">{% for key, title in periods %}<a class="button {% if key != period %}button-quiet {% endif %}button-small" href="?period={{ key }}">{{ title }}</a>{% endfor %}</nav>
+<div class="c-kpis">
+<div class="c-kpi is-good"><b>{{ revenue }} ₸</b><span>Выручка (выдано)</span></div>
+<div class="c-kpi"><b>{{ delivered_count }}</b><span>Выдано заказов</span></div>
+<div class="c-kpi"><b>{{ avg_check }} ₸</b><span>Средний чек</span></div>
+<div class="c-kpi">{% if margin is None %}<b>—</b><span>Маржа: {{ margin_hint }} (заказов с закупкой {{ margin_orders }})</span>{% else %}<b>{{ margin }} ₸</b><span>Маржа{% if margin_pct is not None %} ({{ margin_pct }}%){% endif %}, заказов {{ margin_orders }}, курс {{ coin_rate|coins4 }} ₸ за 1 SC</span>{% endif %}</div>
+<div class="c-kpi"><b>{{ cost_coins|coins }} SC</b><span>Закупка по выданным заказам{{ cost_coins|coins_kzt:coin_rate }}</span></div>
+<div class="c-kpi"><b>{{ refunded_amount }} ₸</b><span>Возвраты (потери закупки {{ refund_loss|coins }} SC{{ refund_loss|coins_kzt:coin_rate }})</span></div>
+<div class="c-kpi"><b>{{ supplier_balance|coins }} SC</b><span>Баланс магазина (Smile One), Smile Coins{{ supplier_balance|coins_kzt:coin_rate }}</span></div>
+<div class="c-kpi"><b>{% if avg_minutes is None %}-{% else %}{{ avg_minutes }} мин{% endif %}</b><span>Оплата до выдачи</span></div>
+</div>
+<div class="c-grid">
+<section class="panel c-stack"><h2>Воронка</h2><ul class="c-list">{% for r in funnel %}<li><div class="c-spread"><span>{{ r.label }}</span><b>{{ r.value }} ({{ r.pct }}%)</b></div><div class="c-progress c-w-{{ r.w }}"><i></i></div></li>{% endfor %}</ul></section>
+<section class="panel c-stack"><h2>Заказы по статусам</h2>{% if status_rows %}<ul class="c-list">{% for r in status_rows %}<li><div class="c-spread"><span>{{ r.label }}</span><b>{{ r.value }}</b></div><div class="c-progress c-w-{{ r.w }}"><i></i></div></li>{% endfor %}</ul>{% else %}<p class="empty-state">Нет заказов.</p>{% endif %}</section>
+<section class="panel c-stack"><h2>Топ товаров</h2>{% if products %}<ul class="c-list">{% for r in products %}<li><div class="c-spread"><span>{{ r.label }}</span><b>{{ r.value }} шт · {{ r.amount }} ₸</b></div><div class="c-progress c-w-{{ r.w }}"><i></i></div></li>{% endfor %}</ul>{% else %}<p class="empty-state">Нет данных.</p>{% endif %}</section>
+<section class="panel c-stack"><h2>Выручка по каналам</h2>{% if channels %}<ul class="c-list">{% for r in channels %}<li><div class="c-spread"><span>{{ r.label }}</span><b>{{ r.value }} ₸</b></div><div class="c-progress c-w-{{ r.w }}"><i></i></div></li>{% endfor %}</ul>{% else %}<p class="empty-state">Нет данных.</p>{% endif %}</section>
+</div>
+<section class="panel c-stack"><h2>Выручка по дням (14 дней)</h2><ul class="c-list">{% for r in daily %}<li><div class="c-spread"><span class="c-mono">{{ r.label }}</span><b>{{ r.value }} ₸</b></div><div class="c-progress c-w-{{ r.w }}"><i></i></div></li>{% endfor %}</ul></section>
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

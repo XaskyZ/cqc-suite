@@ -1,0 +1,6 @@
+{% if store_settings.delivery_eta_text or store_settings.refund_policy or store_settings.support_contact %}<section class="store-trust" aria-label="Гарантии"><ul>
+{% if store_settings.delivery_eta_text %}<li><b>Срок выдачи</b><span>{{ store_settings.delivery_eta_text }}</span></li>{% endif %}
+{% if store_settings.refund_policy %}<li><b>Возврат</b><span>{{ store_settings.refund_policy|linebreaksbr }}</span></li>{% endif %}
+{% if store_settings.support_contact %}<li><b>Поддержка</b><span>{{ store_settings.support_contact }}</span></li>{% endif %}
+</ul></section>{% endif %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

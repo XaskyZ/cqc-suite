@@ -1,0 +1,17 @@
+{% extends 'store/admin/base.html' %}{% load store_coins %}{% load static %}{% block store_head %}{{ block.super }}<link rel="stylesheet" href="{% static 'store/desk.css' %}?v=1">{% endblock %}
+{% block admin_actions %}<a class="button button-quiet button-small" href="{% url 'store_admin_purchasing' %}">К закупке</a>{% endblock %}
+{% block admin %}
+{% if messages %}{% for m in messages %}<div class="notice"><div><strong>{{ m }}</strong></div></div>{% endfor %}{% endif %}
+{% if low_balance %}<div class="notice notice-draft"><div><strong>Ручного баланса может не хватить</strong><span>Очередь ≈ {{ queued_cost|coins }} Smile Coins, ручной баланс {{ balance|coins }} Smile Coins. Закупка не блокируется.{% if queued_missing %} У {{ queued_missing }} заказов в очереди не задана себестоимость.{% endif %} <a href="{% url 'store_admin_ledger' %}">Пополнить</a></span></div></div>{% elif queued_missing %}<div class="notice"><div><strong>У {{ queued_missing }} заказов в очереди не задана себестоимость</strong><span>Стоимость очереди посчитать нельзя. Закупка не блокируется.</span></div></div>{% endif %}
+{% if negative_balance %}<div class="notice"><div><strong>Ручной баланс отрицательный</strong><span>Внесите пополнение в журнал, чтобы учёт сошёлся. Закупка не блокируется.</span></div></div>{% endif %}
+<div class="c-kpis"><div class="c-kpi{% if low_balance or negative_balance %} is-bad{% else %} is-good{% endif %}"><b>{{ balance|coins }} SC</b><span>Ручной учёт: пополнения минус закупки, ведётся в нашей базе{{ balance|coins_kzt:coin_rate }}</span></div><div class="c-kpi"><b>{{ queued_cost|coins }} SC</b><span>Стоимость очереди, Smile Coins{{ queued_cost|coins_kzt:coin_rate }}</span></div>{% if smileone_on %}<div class="c-kpi"><b>{% if smileone_balance %}{{ smileone_balance }} SC{% else %}—{% endif %}</b><span>Smile One API (живой)</span></div>{% endif %}</div>
+<section class="panel"><span class="eyebrow">ДОБАВИТЬ ЗАПИСЬ</span>
+<form method="post" class="desk-form">{% csrf_token %}
+<select class="c-input" name="kind"><option value="topup">Пополнение</option>{% if can_adjust %}<option value="adjust">Корректировка (±)</option>{% endif %}</select>
+<input class="c-input" name="amount_coins" inputmode="decimal" placeholder="Сумма, Smile Coins (например 12.5)" required>
+<input class="c-input" name="note" placeholder="Комментарий" maxlength="300">
+<button class="button button-small">Добавить</button></form></section>
+<form method="get" class="desk-form"><select class="c-input" name="kind"><option value="">Все записи</option>{% for v, l in kinds %}<option value="{{ v }}"{% if v == kind %} selected{% endif %}>{{ l }}</option>{% endfor %}</select><button class="button button-quiet button-small">Фильтр</button></form>
+{% if rows %}<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Дата</th><th>Тип</th><th>Сумма, SC</th><th>Заказ</th><th>Комментарий</th><th>Кто</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.created_at|date:"d.m.Y H:i" }}</td><td>{{ r.get_kind_display }}</td><td>{{ r.amount_coins|coins }}</td><td>{{ r.order.code|default:"—" }}</td><td>{{ r.note }}</td><td>{{ r.actor|default:"авто (API)" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><h2>Записей нет</h2></div>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

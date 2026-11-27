@@ -1,0 +1,53 @@
+{% extends 'arena/console/base.html' %}
+{% block console_actions %}{% if payment %}<a class="button button-quiet button-small" href="{% url 'console_payments' %}">К списку</a>{% else %}<a class="button button-quiet button-small" href="{% url 'console_payments_export' %}?{{ querystring }}">Экспорт CSV</a>{% endif %}{% endblock %}
+{% block console %}
+{% if payment %}
+<div class="c-grid c-grid-2">
+<div class="panel"><span class="eyebrow">Платёж {{ payment.code }}</span>
+<ul class="c-list">
+<li>Игрок: <strong>{{ payment.participant.nickname }}</strong></li>
+<li>Команда: {{ payment.participant.team.name }}</li>
+<li>Сумма: {{ payment.amount }} ₸</li>
+<li>Статус: <span class="c-badge {% if payment.status == 'confirmed' %}is-good{% elif payment.status == 'rejected' %}is-bad{% elif payment.status == 'review' %}is-warn{% else %}is-info{% endif %}">{{ payment.get_status_display }}</span>{% if aging == 'bad' %} <span class="c-badge is-bad">ждёт &gt; 2 ч</span>{% elif aging == 'warn' %} <span class="c-badge is-warn">ждёт &gt; 30 мин</span>{% endif %}</li>
+<li>Банковская операция: <span class="c-mono">{{ payment.bank_reference|default:"—" }}</span></li>
+<li>Отправлена: {{ payment.submitted_at|default:"—" }}</li>
+<li>Проверена: {{ payment.reviewed_at|default:"—" }}{% if payment.reviewed_by %} ({{ payment.reviewed_by.username }}){% endif %}</li>
+{% if payment.rejection_reason %}<li>Причина отказа: {{ payment.rejection_reason }}</li>{% endif %}
+</ul>
+<div class="c-row">{% if payment.status == 'review' %}<form method="post" action="{% url 'console_payments_approve' payment.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="button button-small" type="submit">Подтвердить взнос</button></form>{% endif %}<a class="button button-quiet button-small" href="{% url 'review_payment' payment.pk %}">{% if payment.status == 'review' %}Отклонить или указать номер операции{% else %}Открыть проверку{% endif %}</a></div></div>
+<div class="panel"><span class="eyebrow">История проверки</span>
+{% if audits %}<ul class="c-list">{% for a in audits %}<li><span class="c-mono">{{ a.created_at|date:"d.m.Y H:i" }}</span> {{ a.from_status }} → {{ a.to_status }}{% if a.actor_user %} · {{ a.actor_user.username }}{% elif a.actor_telegram %} · Telegram{% endif %}{% if a.reason %} · {{ a.reason }}{% endif %}</li>{% endfor %}</ul>{% else %}<p class="c-muted">История пуста.</p>{% endif %}
+<span class="eyebrow">Уведомления</span>
+{% if notifications %}<ul class="c-list">{% for n in notifications %}<li>{{ n.get_kind_display }} · {{ n.created_at|date:"d.m.Y H:i" }} · {% if n.sent_at %}отправлено{% else %}в очереди{% endif %} · попыток: {{ n.attempts }}</li>{% endfor %}</ul>{% else %}<p class="c-muted">Нет уведомлений.</p>{% endif %}
+</div></div>
+{% else %}
+<div class="c-kpis">
+{% for s in statuses %}<div class="c-kpi"><span class="c-small c-muted">{{ s.label }}</span><strong>{{ s.count }}</strong></div>{% endfor %}
+<div class="c-kpi"><span class="c-small c-muted">Подтверждено</span><strong>{{ confirmed_sum }} ₸</strong></div>
+<div class="c-kpi"><span class="c-small c-muted">Ожидается</span><strong>{{ expected }} ₸</strong></div>
+<div class="c-kpi"><span class="c-small c-muted">Не оплачено</span><strong>{{ outstanding }} ₸</strong></div>
+</div>
+{% if review_count %}<form method="post" action="{% url 'console_payments_approve_all' %}" class="c-toolbar">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+<button class="button button-small" type="submit">Подтвердить всех на проверке ({{ review_count }})</button>
+<span class="c-small c-muted">Подтверждает все взносы со статусом «На проверке» и сразу допускает команды, у которых оплачены все игроки. Номер операции не нужен.</span></form>{% endif %}
+<form method="get" class="c-toolbar">
+<select name="status" class="c-input"><option value="">Все статусы</option>{% for v, l in status_choices %}<option value="{{ v }}"{% if f.status == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<input class="c-input" name="team" placeholder="Команда" value="{{ f.team }}">
+<input class="c-input" name="q" placeholder="Ник / операция" value="{{ f.q }}">
+<input class="c-input" type="date" name="from" value="{{ f.from }}">
+<input class="c-input" type="date" name="to" value="{{ f.to }}">
+<select name="sort" class="c-input"><option value="new"{% if f.sort == 'new' %} selected{% endif %}>Сначала новые</option><option value="old"{% if f.sort == 'old' %} selected{% endif %}>Сначала старые</option><option value="team"{% if f.sort == 'team' %} selected{% endif %}>По команде</option><option value="status"{% if f.sort == 'status' %} selected{% endif %}>По статусу</option></select>
+<button class="button button-small" type="submit">Применить</button>
+</form>
+{% if page.object_list %}
+<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Код</th><th>Игрок</th><th>Команда</th><th>Сумма</th><th>Статус</th><th>Операция</th><th>Отправлена</th><th></th></tr></thead><tbody>
+{% for p in page.object_list %}<tr><td class="c-mono">{{ p.code }}</td><td>{{ p.participant.nickname }}</td><td>{{ p.participant.team.name }}</td><td>{{ p.amount }} ₸</td>
+<td><span class="c-badge {% if p.status == 'confirmed' %}is-good{% elif p.status == 'rejected' %}is-bad{% elif p.status == 'review' %}is-warn{% else %}is-info{% endif %}">{{ p.get_status_display }}</span>{% if p.aging == 'bad' %} <span class="c-badge is-bad">&gt; 2 ч</span>{% elif p.aging == 'warn' %} <span class="c-badge is-warn">&gt; 30 мин</span>{% endif %}</td>
+<td class="c-mono">{{ p.bank_reference|default:"—" }}</td><td>{{ p.submitted_at|date:"d.m H:i"|default:"—" }}</td>
+<td><div class="c-row">{% if p.status == 'review' %}<form method="post" action="{% url 'console_payments_approve' p.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><button class="button button-small" type="submit">Подтвердить</button></form>{% endif %}<a class="button button-quiet button-small" href="{% url 'console_payments_detail' p.pk %}">Подробнее</a></div></td></tr>{% endfor %}
+</tbody></table></div>
+<div class="c-pager">{% if page.has_previous %}<a class="button button-quiet button-small" href="?{{ querystring }}&amp;page={{ page.previous_page_number }}">Назад</a>{% endif %}<span class="c-small c-muted">Стр. {{ page.number }} из {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="button button-quiet button-small" href="?{{ querystring }}&amp;page={{ page.next_page_number }}">Далее</a>{% endif %}</div>
+{% else %}<div class="empty-state"><p>Платежей по фильтру нет.</p></div>{% endif %}
+{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

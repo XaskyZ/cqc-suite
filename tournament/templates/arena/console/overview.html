@@ -1,0 +1,32 @@
+{% extends 'arena/console/base.html' %}{% block console %}
+{% if not t %}<div class="empty-state">Турнир не создан.</div>{% else %}
+<div class="c-kpis">
+<div class="c-kpi"><b>{{ teams.draft }}</b><span>Черновики</span></div>
+<div class="c-kpi{% if teams.pending %} is-warn{% endif %}"><b>{{ teams.pending }}</b><span>Ожидают проверки</span></div>
+<div class="c-kpi is-good"><b>{{ teams.confirmed }} / {{ t.max_teams }}</b><span>Допущено</span></div>
+<div class="c-kpi"><b>{{ teams.rejected }}</b><span>Отклонено</span></div>
+<div class="c-kpi"><b>{{ checked_in }}</b><span>Чек-ин</span></div>
+<div class="c-kpi"><b>{{ players }}</b><span>Игроков</span></div>
+<div class="c-kpi{% if in_review %} is-warn{% endif %}"><b>{{ in_review }}</b><span>Оплат на проверке</span></div>
+<div class="c-kpi"><b>{{ paid_sum }}</b><span>Подтверждено, ₸</span></div>
+<div class="c-kpi"><b>{{ played }} / {{ total }}</b><span>Матчи сыграны</span></div>
+<div class="c-kpi{% if reports %} is-warn{% endif %}"><b>{{ reports }}</b><span>Обращения</span></div>
+<div class="c-kpi{% if disputes %} is-warn{% endif %}"><b>{{ disputes }}</b><span>Споры аккаунтов</span></div>
+</div>
+<div class="c-grid c-grid-2">
+<section class="panel"><span class="eyebrow">Требует внимания</span>
+{% if attention %}<ul class="c-list">{% for a in attention %}<li><a href="{{ a.url }}">{{ a.text }}</a></li>{% endfor %}</ul>{% else %}<p class="c-muted">Всё спокойно.</p>{% endif %}</section>
+<section class="panel"><span class="eyebrow">Ключевые даты</span>
+<ul class="c-list">{% for e in timeline %}<li class="c-spread"><span>{{ e.title }}{% if e.at %} <span class="c-small c-muted">{{ e.at|date:"d.m.Y H:i" }}</span>{% endif %}</span><span class="c-badge is-info">{{ e.left }}</span></li>{% endfor %}</ul>
+<p class="c-small c-muted">Этап: {{ life.current }}</p>
+<div class="c-progress c-w-{{ life.percent }}"><i></i></div>
+<div class="c-row">{% for s in life.steps %}<span class="c-badge{% if s.current %} is-good{% elif s.done %} is-info{% endif %}">{{ s.title }}</span>{% endfor %}</div></section>
+</div>
+<div class="c-grid c-grid-2">
+<section class="panel"><span class="eyebrow">Ближайшие матчи</span>
+{% if upcoming %}<ul class="c-list">{% for m in upcoming %}<li class="c-spread"><a href="{% url 'match_detail' m.id %}">{{ m.team_a_label|default:"—" }} vs {{ m.team_b_label|default:"—" }}</a><span class="c-small c-muted">{% if m.scheduled_at %}{{ m.scheduled_at|date:"d.m H:i" }}{% else %}без времени{% endif %} · <a href="{% url 'match_edit' m.id %}">правка</a></span></li>{% endfor %}</ul>{% else %}<p class="c-muted">Нет ближайших матчей.</p>{% endif %}</section>
+<section class="panel"><span class="eyebrow">Последние результаты</span>
+{% if last %}<ul class="c-list">{% for m in last %}<li class="c-spread"><a href="{% url 'match_detail' m.id %}">{{ m.team_a_label|default:"—" }} {{ m.score_a|default_if_none:"" }}:{{ m.score_b|default_if_none:"" }} {{ m.team_b_label|default:"—" }}</a><span class="c-small c-muted">{{ m.winner_label|default:"" }}</span></li>{% endfor %}</ul>{% else %}<p class="c-muted">Результатов пока нет.</p>{% endif %}</section>
+</div>
+{% endif %}{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

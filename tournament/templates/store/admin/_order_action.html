@@ -1,0 +1,9 @@
+<form method="post" action="{% url 'store_admin_order_action' order.pk %}" class="c-row act-form">{% csrf_token %}<input type="hidden" name="to" value="{{ a.to }}">
+<h4 class="act-title">{{ a.heading }}</h4>
+{% if a.pay %}<input class="c-input" name="payment_reference" placeholder="Номер операции Kaspi">{% endif %}
+{% if a.unpaid %}<input class="c-input" name="unpaid_reason" placeholder="Или причина «Без оплаты» (попадёт в журнал)"><p class="c-small c-muted">Без номера Kaspi — укажите причину, она попадёт в журнал.</p>{% endif %}
+{% if a.sup %}<input class="c-input" name="supplier_reference" placeholder="Номер заказа Smile One">{% endif %}
+{% if a.cost %}<input class="c-input" name="supplier_cost_coins" inputmode="decimal" placeholder="Себестоимость, Smile Coins">{% endif %}
+<input class="c-input" name="note" placeholder="{% if a.reason %}Причина (обязательно){% else %}Комментарий{% endif %}"{% if a.reason %} required{% endif %}>
+<button class="button button-small{% if a.danger %} button-danger{% endif %}" type="submit">{{ a.label }}</button></form>
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

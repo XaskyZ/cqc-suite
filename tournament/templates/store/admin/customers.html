@@ -1,0 +1,9 @@
+{% extends 'store/admin/base.html' %}{% block admin %}
+<form method="get" class="c-toolbar"><label>Поиск<input class="c-input" name="q" value="{{ q }}" placeholder="логин или @telegram"></label><button class="button button-small" type="submit">Найти</button></form>
+{% if rows %}<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Логин</th><th>Telegram</th><th>Заказов</th><th>Выдано на, ₸</th><th>Последний заказ</th><th>Аккаунтов</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a href="{% url 'store_admin_customer' r.user.pk %}">{{ r.user.username }}</a></td><td>{{ r.tg|default:"—" }}</td><td>{{ r.user.orders_count }}</td><td>{{ r.user.delivered_sum|default:0 }}</td><td>{{ r.user.last_order|date:"d.m.Y H:i"|default:"—" }}</td><td>{{ r.user.accounts_count }}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="c-pager">{% if page.has_previous %}<a class="button button-quiet button-small" href="?q={{ q|urlencode }}&amp;page={{ page.previous_page_number }}">Назад</a>{% endif %}<span class="c-muted c-small">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="button button-quiet button-small" href="?q={{ q|urlencode }}&amp;page={{ page.next_page_number }}">Далее</a>{% endif %}</div>
+{% else %}<div class="empty-state"><h2>Клиентов нет</h2></div>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

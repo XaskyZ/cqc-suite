@@ -1,0 +1,26 @@
+{% extends 'arena/console/base.html' %}
+{% block console_actions %}<a class="button button-quiet button-small" href="?{{ export_qs }}">CSV</a>{% endblock %}
+{% block console %}
+<form method="get" class="c-toolbar">
+<select name="type" class="c-select" aria-label="Тип"><option value="">Все типы</option>{% for k, v in types %}<option value="{{ k }}"{% if f.type == k %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+<input name="actor" class="c-input" placeholder="Кто (логин)" value="{{ f.actor }}">
+<input type="date" name="date_from" class="c-input" aria-label="С" value="{{ f.date_from }}">
+<input type="date" name="date_to" class="c-input" aria-label="По" value="{{ f.date_to }}">
+<input name="q" class="c-input" placeholder="Поиск" value="{{ f.q }}">
+<button class="button button-small" type="submit">Применить</button>
+</form>
+<p class="c-muted c-small">Записей: {{ total }} · время: {{ tz_name }}</p>
+{% if entries %}
+<div class="c-table-wrap"><table class="c-table">
+<thead><tr><th>Время</th><th>Тип</th><th>Кто</th><th>Объект</th><th>Описание</th></tr></thead>
+<tbody>{% for e in entries %}<tr>
+<td class="c-mono">{{ e.time|date:"d.m.Y H:i:s" }}</td>
+<td><span class="c-badge is-{{ e.badge }}">{{ e.type_title }}</span></td>
+<td>{{ e.actor }}</td>
+<td><a href="{{ e.url }}">{{ e.object }}</a></td>
+<td class="c-small">{{ e.summary }}</td>
+</tr>{% endfor %}</tbody></table></div>
+<div class="c-row">{% if has_prev %}<a class="button button-quiet button-small" href="?{{ base_qs }}page={{ page|add:'-1' }}">← Назад</a>{% endif %}<span class="c-muted c-small">Страница {{ page }}</span>{% if has_next %}<a class="button button-quiet button-small" href="?{{ base_qs }}page={{ page|add:'1' }}">Далее →</a>{% endif %}</div>
+{% else %}<div class="empty-state">Записей нет.</div>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

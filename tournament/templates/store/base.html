@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% load static %}{% block title %}{% block store_title %}Магазин{% endblock %} · CQC Store{% endblock %}{% block scripts %}{% block store_head %}{% endblock %}{% endblock %}{% block styles %}<link rel="stylesheet" href="{% static 'store/store.css' %}?v=7">{% endblock %}{% block content %}<div class="store">
+{% if store_closed_preview %}<div class="notice notice-draft"><span class="status-dot"></span><div><strong>Закрытый просмотр</strong><span>Магазин виден только администраторам. Реальные продажи не открыты.</span></div><span class="notice-tag">ADMIN ONLY</span></div>{% endif %}
+<nav class="store-nav cqc-scroll" aria-label="Магазин"><a href="{% url 'store_home' %}">Каталог</a><a href="{% url 'store_orders' %}">Мои заказы</a>{% if store_team %}<a href="{% url 'store_admin' %}" class="store-nav-admin">Управление магазином</a>{% endif %}</nav>
+{% block store %}{% endblock %}
+</div>{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

@@ -1,0 +1,39 @@
+{% extends 'store/admin/base.html' %}{% block admin %}
+{% if messages %}<div class="notice">{% for m in messages %}<p>{{ m }}</p>{% endfor %}</div>{% endif %}
+<div class="c-kpis">
+<div class="c-kpi is-warn"><b>{{ kpi.review_count }}</b><span>На проверке</span></div>
+<div class="c-kpi"><b>{{ kpi.review_sum }} ₸</b><span>Сумма на проверке</span></div>
+<div class="c-kpi is-good"><b>{{ kpi.today }} ₸</b><span>Подтверждено сегодня</span></div>
+<div class="c-kpi"><b>{{ kpi.d7 }} ₸</b><span>За 7 дней</span></div>
+<div class="c-kpi"><b>{{ kpi.d30 }} ₸</b><span>За 30 дней</span></div>
+</div>
+<section class="panel c-stack"><h2>Очередь проверки</h2>
+{% if queue %}<div class="c-table-wrap"><table class="c-table c-cards"><thead><tr><th>Заказ</th><th>Клиент</th><th>Сумма</th><th>Время платежа</th><th>№ квитанции</th><th>Решение</th></tr></thead><tbody>
+{% for row in queue %}<tr><td data-label="Заказ" class="c-code"><b>{{ row.order.code }}</b><div class="c-small c-muted">{{ row.order.product }} x{{ row.order.quantity }}</div></td>
+<td data-label="Клиент">{{ row.order.user|default:"гость" }}<div class="c-mono c-muted">{{ row.order.game_id }} ({{ row.order.zone_id }})</div></td>
+<td data-label="Сумма"><b>{{ row.order.amount_kzt }} ₸</b></td>
+<td data-label="Время платежа">{{ row.window }} <span class="c-badge is-{{ row.tone }}">{{ row.label }}</span>{% if row.same %}<div class="c-small">⚠️ Та же сумма рядом: {% for o in row.same %}{{ o.code }} ({{ o.payment_submitted_at|time:"H:i" }}){% if not forloop.last %}, {% endif %}{% endfor %}</div>{% endif %}</td>
+<td data-label="№ квитанции" class="c-mono c-id">{{ row.order.payment_reference|default:"—" }}</td>
+<td data-label="Решение" class="c-actions"><form method="post" action="{% url 'store_admin_payment_decide' row.order.id %}" class="c-stack">{% csrf_token %}
+<input type="hidden" name="submitted_at" value="{{ row.stamp }}">
+<input class="c-input" name="payment_reference" value="{{ row.order.payment_reference }}" aria-label="Номер операции">
+<input class="c-input" name="reason" placeholder="Причина (для отклонения)" aria-label="Причина">
+<div class="c-row"><button class="button button-small" name="decision" value="approve">Подтвердить</button><button class="button button-quiet button-small" name="decision" value="reject">Отклонить</button></div>
+</form></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty-state">Нет оплат на проверке.</p>{% endif %}</section>
+<section class="panel c-stack"><h2>История решений</h2>
+<form method="get" class="c-toolbar">
+<label>Решение<select class="c-select" name="result"><option value="">Все</option><option value="paid"{% if result == 'paid' %} selected{% endif %}>Подтверждены</option><option value="rejected"{% if result == 'rejected' %} selected{% endif %}>Отклонены</option></select></label>
+<label>Заказ / админ<input class="c-input" name="q" value="{{ q }}"></label>
+<label>С<input class="c-input" type="date" name="from" value="{{ date_from }}"></label>
+<label>По<input class="c-input" type="date" name="to" value="{{ date_to }}"></label>
+<button class="button button-small">Применить</button>
+<a class="button button-quiet button-small" href="?{{ query }}{% if query %}&amp;{% endif %}export=csv">CSV</a>
+</form>
+{% if history %}<div class="c-table-wrap"><table class="c-table c-cards"><thead><tr><th>Время</th><th>Заказ</th><th>Сумма</th><th>Решение</th><th>Админ</th><th>Причина</th></tr></thead><tbody>
+{% for e in history %}<tr><td data-label="Время">{{ e.created_at|date:"d.m.Y H:i" }}</td><td data-label="Заказ" class="c-code">{{ e.order.code }}</td><td data-label="Сумма">{{ e.order.amount_kzt }} ₸</td>
+<td data-label="Решение">{% if e.to_status == 'paid' %}<span class="c-badge is-good">Подтверждена</span>{% else %}<span class="c-badge is-bad">Отклонена</span>{% endif %}</td>
+<td data-label="Админ">{{ e.actor|default:"-" }}</td><td data-label="Причина">{{ e.note }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty-state">Решений пока нет.</p>{% endif %}</section>
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

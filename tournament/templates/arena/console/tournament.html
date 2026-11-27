@@ -1,0 +1,39 @@
+{% extends 'arena/console/base.html' %}{% block console %}
+{% if not t %}<div class="empty-state">Турнир не создан.</div>{% else %}
+<div class="c-grid c-grid-2">
+<section class="panel"><span class="eyebrow">Статус</span>
+<div class="c-row">
+<span class="c-badge {% if t.registration_open %}is-good{% else %}is-warn{% endif %}">Регистрация: {% if t.registration_open %}открыта{% else %}закрыта{% endif %}</span>
+<span class="c-badge {% if t.terms_confirmed %}is-good{% else %}is-warn{% endif %}">Условия: {% if t.terms_confirmed %}подтверждены{% else %}не подтверждены{% endif %}</span>
+<span class="c-badge {% if t.rules.strip %}is-good{% else %}is-bad{% endif %}">Правила: {% if t.rules.strip %}есть{% else %}пусто{% endif %}</span>
+</div>
+<p class="c-small"><a href="{% url 'rules' %}">Публичная страница правил</a></p>
+{% if reg_errors %}<p class="c-small c-muted">Что мешает регистрации:</p><ul class="c-list">{% for e in reg_errors %}<li class="c-small">{{ e }}</li>{% endfor %}</ul>{% endif %}
+</section>
+<section class="panel"><span class="eyebrow">Быстрые действия</span>
+<div class="c-row">
+{% if t.registration_open %}<form method="post" action="{% url 'console_tournament_action' %}">{% csrf_token %}<input type="hidden" name="action" value="close_registration"><button class="button button-small button-danger" type="submit">Закрыть регистрацию</button></form>
+{% else %}<form method="post" action="{% url 'console_tournament_action' %}">{% csrf_token %}<input type="hidden" name="action" value="open_registration"><button class="button button-small" type="submit">Открыть регистрацию</button></form>{% endif %}
+</div>
+{% if t.terms_confirmed %}
+{% if not teams_submitted %}<form method="post" action="{% url 'console_tournament_action' %}">{% csrf_token %}<input type="hidden" name="action" value="unconfirm_terms"><button class="button button-quiet button-small" type="submit">Снять подтверждение условий</button></form>
+{% else %}<p class="c-small c-muted">Подтверждение условий нельзя снять: есть поданные команды.</p>{% endif %}
+{% else %}
+<form method="post" action="{% url 'console_tournament_action' %}">{% csrf_token %}<input type="hidden" name="action" value="confirm_terms">
+<label class="c-small"><input type="checkbox" name="confirm" value="1"> Правила, сроки, состав и призы согласованы</label>
+<button class="button button-small" type="submit">Подтвердить условия</button></form>
+{% endif %}
+</section>
+</div>
+<form method="post" class="panel">{% csrf_token %}
+<span class="eyebrow">Настройки турнира</span>
+{% if form.non_field_errors %}<div class="notice">{{ form.non_field_errors }}</div>{% endif %}
+<div class="c-grid c-grid-2">
+{% for field in form %}
+<label class="c-small">{{ field.label }}<br>{{ field }}{% if field.errors %}<span class="c-small">{{ field.errors }}</span>{% endif %}</label>
+{% endfor %}
+</div>
+<p><button class="button" type="submit">Сохранить</button></p>
+</form>
+{% endif %}{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

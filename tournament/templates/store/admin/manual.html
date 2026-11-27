@@ -1,0 +1,23 @@
+{% extends 'store/admin/base.html' %}
+{% block admin_actions %}<a class="button button-quiet button-small" href="{% url 'store_admin_orders' %}">К заказам</a>{% endblock %}
+{% block admin %}
+<form class="panel" method="post">{% csrf_token %}
+<span class="eyebrow">РУЧНАЯ ВЫДАЧА</span>
+<div class="c-grid c-grid-2">
+<label>Пакет<select class="c-select" name="product" required>{% for p in products %}<option value="{{ p.pk }}"{% if f.product == p.pk|stringformat:"s" %} selected{% endif %}>{{ p.display_title }} · {{ p.price_kzt }} ₸</option>{% endfor %}</select></label>
+<label>Количество<input class="c-input" name="quantity" inputmode="numeric" value="{{ f.quantity|default:'1' }}" required></label>
+<label>Game ID<input class="c-input" name="game_id" value="{{ f.game_id }}" required></label>
+<label>Zone ID<input class="c-input" name="zone_id" value="{{ f.zone_id }}" required></label>
+<label>Ник<input class="c-input" name="nickname" value="{{ f.nickname }}"></label>
+<label>Пользователь сайта (username)<input class="c-input" name="username" value="{{ f.username }}"></label>
+</div>
+<label>Причина (приз, компенсация…)<input class="c-input" name="reason" value="{{ f.reason }}" required></label>
+<label class="c-row"><input type="checkbox" name="no_payment" value="1"{% if f.no_payment %} checked{% endif %}> Без оплаты (сразу «Оплачен»; причина попадёт в журнал)</label>
+{% if is_super %}<label class="c-row"><input type="checkbox" name="already_issued" value="1"{% if f.already_issued %} checked{% endif %}> Уже выдано (статус «Выдан», включает «без оплаты»)</label>{% endif %}<p class="c-muted">Без отметки заказ попадёт в обычную очередь оплаты.</p>
+<div class="c-grid c-grid-2"><label>Номер заказа Smile One<input class="c-input" name="supplier_reference" value="{{ f.supplier_reference }}"></label>
+<label>Себестоимость, Smile Coins<input class="c-input" name="supplier_cost_coins" inputmode="decimal" value="{{ f.supplier_cost_coins }}"></label>
+<label>Заметка о выдаче<input class="c-input" name="issue_note" value="{{ f.issue_note }}"></label></div>
+<button class="button" type="submit">Создать заказ</button>
+</form>
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

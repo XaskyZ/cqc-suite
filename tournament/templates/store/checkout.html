@@ -1,0 +1,35 @@
+{% extends 'store/base.html' %}{% load static %}{% block store_title %}Оформление{% endblock %}{% block store_head %}<script src="{% static 'store/checkout.js' %}?v=4" defer></script>{% endblock %}
+{% block store %}<section class="panel checkout cqc-panel">
+<h1>Оформление заказа</h1>
+<p><strong>{{ product.display_title }}</strong>{% if product.bonus %} ({{ product.base }} + {{ product.bonus }} бонус){% endif %} · {{ product.price_kzt }} ₸{% if product.tag %} <span class="shop-tag store-tag-inline">{{ product.tag }}</span>{% endif %}</p>
+{% if product.detail %}<p class="store-hint">{{ product.detail|linebreaksbr }}</p>{% endif %}
+{% if open_order %}<div class="notice store-warn" role="status">У вас уже есть неоплаченный заказ {{ open_order.code }}. <a href="{% url 'store_order_pay' order_id=open_order.id %}">Перейти к оплате</a></div>{% endif %}
+{% if bonus_note %}<div class="notice store-warn"><strong>Только первая покупка.</strong> {{ bonus_note }}</div>{% endif %}
+{% if error %}<div class="notice notice-error" role="alert">{{ error }}</div>{% endif %}
+{% if confirm %}
+<h2>Шаг 2. Проверьте получателя</h2>
+<dl class="store-receipt"><dt>Game ID</dt><dd>{{ game_id }}</dd><dt>Zone ID</dt><dd>{{ zone_id }}</dd><dt>Ник</dt><dd>{% if nickname %}<strong>{{ nickname }}</strong>{% else %}{{ nick_unchecked }}{% endif %}</dd><dt>Количество</dt><dd>{{ quantity }}</dd><dt>Сумма пакетов</dt><dd>{{ subtotal }} ₸</dd>{% if discount %}<dt class="is-discount">{{ coupon_label }}</dt><dd class="is-discount">−{{ discount }} ₸</dd>{% endif %}<dt>Итого к оплате</dt><dd><strong>{{ total }} ₸</strong></dd></dl>
+<p class="store-hint">Алмазы уйдут на этот аккаунт. После выдачи изменить получателя нельзя.</p>
+<form method="post" data-checkout data-price="{{ product.price_kzt }}" data-diamonds="{% if product.kind == 'passes' %}{% else %}{{ product.total_diamonds }}{% endif %}" data-kind="{{ product.kind }}">{% csrf_token %}
+<input type="hidden" name="product" value="{{ product.code }}"><input type="hidden" name="step" value="create"><input type="hidden" name="token" value="{{ token }}">
+<input type="hidden" name="game_id" value="{{ game_id }}"><input type="hidden" name="zone_id" value="{{ zone_id }}"><input type="hidden" name="quantity" value="{{ quantity }}">{% if save_account %}<input type="hidden" name="save_account" value="1">{% endif %}
+<label class="store-check"><input type="checkbox" name="confirmed" value="1" required> Данные верны{% if bonus_note %}, условие первой покупки понятно{% endif %}</label>
+<button type="submit" class="button store-cta">Создать заказ</button> <a href="{% url 'store_checkout' %}?product={{ product.code }}&amp;game_id={{ game_id|urlencode }}&amp;zone_id={{ zone_id|urlencode }}&amp;quantity={{ quantity }}">Назад, изменить данные</a>
+</form>
+{% else %}
+<h2>Шаг 1. Количество и аккаунт</h2>
+<form method="post" data-checkout data-price="{{ product.price_kzt }}" data-diamonds="{% if product.kind == 'passes' %}{% else %}{{ product.total_diamonds }}{% endif %}" data-kind="{{ product.kind }}">{% csrf_token %}
+<input type="hidden" name="product" value="{{ product.code }}">
+<label>Количество{% if product.max_qty > 1 %} (до {{ product.max_qty }} в одном заказе){% endif %} <select name="quantity">{% for n in qty_range %}<option value="{{ n }}"{% if n|stringformat:"s" == quantity|stringformat:"s" %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+{% if accounts %}<label>Сохранённый аккаунт <select data-account-picker><option value="">— ввести вручную —</option>{% for a in accounts %}<option value="{{ a.game_id }}|{{ a.zone_id }}">{{ a.game_id }} ({{ a.zone_id }}){% if a.nickname %} · {{ a.nickname }}{% endif %}</option>{% endfor %}</select></label>{% endif %}
+<label>Game ID <input name="game_id" value="{{ game_id }}" inputmode="numeric" autocomplete="off" required data-game-id placeholder="123456789"></label>
+<label>Zone ID <input name="zone_id" value="{{ zone_id }}" inputmode="numeric" autocomplete="off" required data-zone-id placeholder="1234"></label>
+<p class="store-hint">{{ id_help }} Можно вставить всё целиком: 123456789 (1234).</p>
+<label class="store-check"><input type="checkbox" name="save_account" value="1"{% if save_account %} checked{% endif %}> Сохранить аккаунт</label>
+<p class="store-live" data-live-total aria-live="polite"></p>
+<button type="submit" class="button store-cta">Далее</button>
+</form>
+{% endif %}
+{% include "store/_trust.html" %}
+</section>{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

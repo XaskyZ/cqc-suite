@@ -1,0 +1,16 @@
+{% extends 'store/admin/base.html' %}{% block admin_actions %}<a class="button button-quiet button-small" href="?export=csv{% if query %}&amp;{{ query }}{% endif %}">CSV</a>{% endblock %}{% block admin %}
+<form method="get" class="c-toolbar">
+<label>Код заказа<input class="c-input" name="code" value="{{ f.code }}" placeholder="CQC-00001"></label>
+<label>Действие<select class="c-select" name="action"><option value="">Все</option>{% for a in actions %}<option value="{{ a }}"{% if a == f.action %} selected{% endif %}>{{ a }}</option>{% endfor %}</select></label>
+<label>Кто<input class="c-input" name="actor" value="{{ f.actor }}"></label>
+<label>Статус «в»<select class="c-select" name="to_status"><option value="">Все</option>{% for v, l in statuses %}<option value="{{ v }}"{% if v == f.to_status %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></label>
+<label>С<input class="c-input" type="date" name="date_from" value="{{ f.date_from }}"></label>
+<label>По<input class="c-input" type="date" name="date_to" value="{{ f.date_to }}"></label>
+<button class="button button-small" type="submit">Фильтр</button></form>
+{% if page.object_list %}<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Время</th><th>Заказ</th><th>Действие</th><th>Статус</th><th>Кто</th><th>Заметка</th></tr></thead><tbody>
+{% for e in page.object_list %}<tr><td>{{ e.created_at|date:"d.m.Y H:i:s" }}</td><td><a class="c-mono" href="/store/admin/orders/{{ e.order_id }}/">{{ e.order.code }}</a></td><td>{{ e.action }}</td><td>{% if e.from_status or e.to_status %}{{ e.from_status|default:"—" }} → {{ e.to_status|default:"—" }}{% endif %}</td><td>{{ e.actor.username|default:"система" }}</td><td>{{ e.note }}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="c-pager">{% if page.has_previous %}<a class="button button-quiet button-small" href="?{{ query }}&amp;page={{ page.previous_page_number }}">Назад</a>{% endif %}<span class="c-muted c-small">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="button button-quiet button-small" href="?{{ query }}&amp;page={{ page.next_page_number }}">Далее</a>{% endif %}</div>
+{% else %}<div class="empty-state"><h2>Событий нет</h2></div>{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

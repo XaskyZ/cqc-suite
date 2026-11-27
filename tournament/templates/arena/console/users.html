@@ -1,0 +1,50 @@
+{% extends 'arena/console/base.html' %}{% block console %}
+{% if target %}
+<section class="panel"><div class="c-spread"><div><span class="eyebrow">Пользователь</span><h2>{{ target.username }}</h2></div><a class="button button-quiet button-small" href="{% url 'console_users' %}">К списку</a></div>
+<div class="c-row">
+{% if target.is_superuser %}<span class="c-badge is-info">суперпользователь</span>{% endif %}
+{% if target.is_staff %}<span class="c-badge is-info">организатор</span>{% endif %}
+{% if is_store_operator %}<span class="c-badge is-info">оператор магазина</span>{% endif %}
+{% if is_match_manager %}<span class="c-badge is-info">менеджер матчей</span>{% endif %}
+{% if target.is_active %}<span class="c-badge is-good">активен</span>{% else %}<span class="c-badge is-bad">отключён</span>{% endif %}
+{% if target.telegram_identity %}<span class="c-badge">Telegram {% if target.telegram_identity.username %}@{{ target.telegram_identity.username }}{% else %}{{ target.telegram_identity.first_name }}{% endif %}</span>{% endif %}
+</div>
+<p class="c-muted c-small">Регистрация: {{ target.date_joined|date:"d.m.Y H:i" }} · Последний вход: {{ target.last_login|date:"d.m.Y H:i"|default:"—" }} · Уведомлений: {{ notifications_count }}</p>
+</section>
+<section class="panel"><h3>Команды (капитан)</h3>
+{% for t in teams %}<p>{{ t.name }} <span class="c-badge">{{ t.get_status_display }}</span></p>{% empty %}<p class="c-muted">Нет.</p>{% endfor %}
+<h3>Участие</h3>
+{% for p in participations %}<p>{{ p.team.name }} · {{ p.nickname }} {% if not p.active %}<span class="c-badge is-warn">выбыл</span>{% endif %}</p>{% empty %}<p class="c-muted">Нет.</p>{% endfor %}
+<h3>Согласие с правилами</h3>
+{% for a in acceptances %}<p class="c-small">{% if a.is_current %}Текущая редакция{% else %}Прежняя редакция{% endif %} <span class="c-mono" title="{{ a.version }}">{{ a.short }}</span> · SHA-256 <span class="c-mono">{{ a.version }}</span> · {{ a.accepted_at|date:"d.m.Y H:i" }}</p>{% empty %}<p class="c-muted">Нет.</p>{% endfor %}
+</section>
+{% if request.user.is_superuser %}
+<section class="panel c-danger-zone"><h3>Управление доступом</h3>
+{% if is_self %}<p class="c-muted">Свои права и статус менять нельзя.</p>{% else %}
+<form method="post" action="{% url 'console_users_action' target.pk %}" class="c-row">{% csrf_token %}
+{% if target.is_staff %}<button class="button button-danger button-small" name="op" value="revoke_staff">Снять права организатора</button>{% else %}<button class="button button-small" name="op" value="grant_staff">Назначить организатором</button>{% endif %}
+{% if target.is_superuser %}<button class="button button-danger button-small" name="op" value="revoke_super">Снять полные права</button>{% else %}<button class="button button-small" name="op" value="grant_super">Дать полные права (владелец)</button>{% endif %}
+{% if is_match_manager %}<button class="button button-danger button-small" name="op" value="revoke_matches">Снять менеджера матчей</button>{% else %}<button class="button button-small" name="op" value="grant_matches" title="Счёт, техпоражения, старт матча, лобби и обращения — без платежей, команд и пользователей">Сделать менеджером матчей</button>{% endif %}
+{% if is_store_operator %}<button class="button button-danger button-small" name="op" value="revoke_store">Снять доступ к магазину</button>{% else %}<button class="button button-small" name="op" value="grant_store">Дать управление магазином</button>{% endif %}
+{% if target.is_active %}<button class="button button-danger button-small" name="op" value="deactivate">Отключить аккаунт</button>{% else %}<button class="button button-small" name="op" value="activate">Включить аккаунт</button>{% endif %}
+</form>{% endif %}</section>
+{% endif %}
+{% else %}
+<section class="panel">
+<form method="get" class="c-toolbar">
+<input class="c-input" name="q" placeholder="Логин или Telegram" value="{{ get.q }}">
+{% for f in filters %}<select class="c-select" name="{{ f.name }}" aria-label="{{ f.name }}"><option value="">{{ f.name }}: все</option><option value="1"{% if f.value == "1" %} selected{% endif %}>{{ f.name }}: да</option><option value="0"{% if f.value == "0" %} selected{% endif %}>{{ f.name }}: нет</option></select>{% endfor %}
+<button class="button button-small">Найти</button>
+</form>
+{% if page.object_list %}<div class="c-table-wrap"><table class="c-table c-cards"><thead><tr><th>Логин</th><th>Telegram</th><th>Роли</th><th>Команды</th><th>Последний вход</th><th>Регистрация</th></tr></thead><tbody>
+{% for u in page.object_list %}<tr><td data-label="Логин" class="c-login"><a href="{% url 'console_users_detail' u.pk %}">{{ u.username }}</a></td>
+<td data-label="Telegram">{% if u.telegram_identity %}{% if u.telegram_identity.username %}@{{ u.telegram_identity.username }}{% else %}{{ u.telegram_identity.first_name }}{% endif %}{% else %}—{% endif %}</td>
+<td data-label="Роли">{% if u.is_superuser %}<span class="c-badge is-info">superuser</span> {% endif %}{% if u.is_staff %}<span class="c-badge is-info">staff</span> {% endif %}{% if u.is_captain %}<span class="c-badge">капитан</span> {% endif %}{% if u.is_participant %}<span class="c-badge">игрок</span> {% endif %}{% if not u.is_active %}<span class="c-badge is-bad">отключён</span>{% endif %}</td>
+<td data-label="Команды">{{ u.team_count }}</td><td data-label="Последний вход">{{ u.last_login|date:"d.m.Y H:i"|default:"—" }}</td><td data-label="Регистрация">{{ u.date_joined|date:"d.m.Y" }}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="c-row c-small">{% if page.has_previous %}<a class="button button-quiet button-small" href="?{{ query }}&page={{ page.previous_page_number }}">Назад</a>{% endif %}<span class="c-muted">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="button button-quiet button-small" href="?{{ query }}&page={{ page.next_page_number }}">Вперёд</a>{% endif %}</div>
+{% else %}<div class="empty-state"><p>Никого не найдено.</p></div>{% endif %}
+</section>
+{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

@@ -1,0 +1,64 @@
+/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
+.league-tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.league-tabs a{padding:8px 14px;border:1px solid var(--line-2);border-radius:2px;color:var(--muted);text-decoration:none;font-family:var(--fm)}
+.league-tabs a span{opacity:.7}
+.league-tabs a[aria-current=page]{color:var(--accent);border-color:rgba(196,240,110,.5)}
+.league-info{margin:0 0 12px}
+.league-table-wrap{overflow-x:auto;padding:0}
+.league-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.league-table th,.league-table td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.league-table th{font-family:var(--fm);font-size:10.5px;letter-spacing:.1em;color:var(--muted);font-weight:400}
+.league-table .l{text-align:left}
+.league-table .pts{color:var(--accent);font-weight:700}
+.league-table tr.zone-up td:first-child{box-shadow:inset 3px 0 var(--accent)}
+.league-table tr.zone-playoff td:first-child{box-shadow:inset 3px 0 var(--amber)}
+.form i{display:inline-block;width:8px;height:8px;margin:0 1px;background:var(--line-2)}
+.form .f-w{background:var(--accent)}.form .f-l{background:var(--danger)}.form .f-d{background:var(--amber)}
+.league-legend{list-style:none;display:flex;gap:18px;flex-wrap:wrap;padding:0;margin:12px 0;color:var(--muted);font-size:13px}
+.zone-dot{display:inline-block;width:8px;height:8px;margin-right:6px;background:var(--accent)}
+.zone-dot.zone-playoff{background:var(--amber)}
+.league-tour{margin-bottom:12px}
+.league-tour header{display:flex;justify-content:space-between;align-items:center}
+.league-tour h3{margin:0}
+.league-tour ul{list-style:none;padding:0;margin:10px 0}
+.league-tour li{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding:6px 0}
+.league-tour li span:last-child{text-align:right}
+.league-tour li b{font-family:var(--fm);color:var(--accent)}
+.league-tour.tour-next{opacity:.8}
+.league-mini{padding:14px}
+.league-mini div{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.league-mini b{font-family:var(--fm);color:var(--accent)}
+
+/* phones: the points column must stay visible, long team names are cut with an ellipsis */
+.league-table td.l{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.league-table td.l strong{display:inline}
+@media (max-width:640px){
+  .league-table th,.league-table td{padding:9px 4px;font-size:13px}
+  .league-table th{font-size:9.5px;letter-spacing:.04em}
+  .league-table td.l{max-width:30vw}
+  .league-table th:nth-child(8),.league-table td:nth-child(8),
+  .league-table th:nth-child(11),.league-table td:nth-child(11){display:none}
+}
+
+/* D2 broadcast layer */
+.league-tabs.cqc-tabs{display:inline-flex;gap:2px;margin:0 0 18px;flex-wrap:nowrap;overflow-x:auto}
+.league-tabs a.cqc-tab{border:0;padding:0 14px;color:var(--cqc-muted)}
+.league-tabs a.cqc-tab[aria-current]{color:var(--cqc-accent-ink);background:var(--cqc-accent)}
+.league-table-wrap{border-color:var(--cqc-border);background:var(--cqc-surface)}
+.league-table{border-collapse:separate;border-spacing:0}
+.league-table th{border-bottom:1px solid var(--cqc-border-strong);text-transform:uppercase}
+.league-table td{border-bottom:1px solid var(--cqc-border)}
+.league-table td:first-child{width:44px;font-family:var(--cqc-font-mono);color:var(--cqc-muted)}
+.league-table tbody tr:hover td{background:rgba(255,255,255,.03)}
+.lt-team{display:inline-flex;align-items:center;gap:8px;max-width:100%}
+.lt-team strong{overflow:hidden;text-overflow:ellipsis}
+.league-table tr.zone-up td:first-child{box-shadow:inset 4px 0 var(--cqc-accent);color:var(--cqc-accent)}
+.league-table tr.zone-playoff td:first-child{box-shadow:inset 4px 0 var(--cqc-warn);color:var(--cqc-warn)}
+.league-table tr.zone-down td:first-child{box-shadow:inset 4px 0 var(--cqc-danger);color:var(--cqc-danger)}
+.zone-dot.zone-down{background:var(--cqc-danger)}
+.league-table .pts{font-size:15px}
+.league-tour{border-color:var(--cqc-border)}
+.lt-matches{display:grid;gap:8px;margin:12px 0}
+.lt-matches .cqc-match{padding:10px 12px 10px 16px}
+.lt-matches .cqc-match-name{white-space:nowrap}
+@media (max-width:640px){.lt-matches .cqc-match .cqc-crest{display:none}}

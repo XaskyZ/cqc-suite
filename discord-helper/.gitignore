@@ -1,0 +1,7 @@
+node_modules/
+.env
+bottoken.env
+claudetoken.env
+ctok.env
+data/
+netlify.env

@@ -1,0 +1,141 @@
+/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
+/* CQC D1: Broadcast Hub home + Tournament Arena. Loaded after cqc-system.css. Content layer only. */
+
+/* ---------- home ---------- */
+
+.hud-matches{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.hud-match{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);background:rgba(14,19,16,.88)}
+.hud-match-meta{grid-column:1/-1;margin:0;padding-top:8px;border-top:1px solid var(--cqc-border);text-align:center;white-space:normal}
+.hud-match .cqc-match-center{min-width:56px}
+.hud-portals{margin-top:48px}
+.hud-portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.hud-portal-grid .cqc-portal{min-height:48px;background-color:rgba(14,19,16,.9)}
+.hud-portal-grid .cqc-portal p{margin:0}
+@media(max-width:560px){.hud-matches{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- captain: readiness tracker, slots, CTA ---------- */
+.hud-steps{margin:0 0 18px}
+.hud-steps--5{--cqc-steps:5}
+.hud-slot{border-radius:var(--cqc-radius);background:var(--cqc-surface);border-color:var(--cqc-border);padding:16px 18px}
+.hud-slot::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;border-radius:var(--cqc-radius) 0 0 var(--cqc-radius);background:var(--cqc-accent)}
+.hud-slot.is-reserve::before{background:var(--cqc-faint)}
+.hud-slot .player-number{border-radius:var(--cqc-radius-sm);border-color:rgba(var(--cqc-accent-rgb),.4);color:var(--cqc-accent);background:rgba(var(--cqc-accent-rgb),.06);font-variant-numeric:tabular-nums}
+.hud-lane{display:inline-block;margin:0 0 4px;padding:3px 8px;border:1px solid rgba(var(--cqc-accent-rgb),.4);border-radius:2px;color:var(--cqc-accent);font:500 10.5px/1 var(--cqc-font-mono);letter-spacing:.12em;text-transform:uppercase}
+.hud-cta-panel{border-color:rgba(var(--cqc-accent-rgb),.4)}
+.hud-cta-panel>.button,.hud-cta-panel form>.button{background:var(--cqc-accent);border-color:var(--cqc-accent);color:var(--cqc-accent-ink);min-height:48px}
+.hud-cta-panel form>.button:disabled{opacity:.45}
+.hud-cta-panel .submission-checklist{margin:12px 0}
+
+/* ---------- bracket + match: gold duel cards ---------- */
+.hud-heading .eyebrow{color:var(--cqc-accent);font-family:var(--cqc-font-mono);letter-spacing:.18em}
+.hud-duel{position:relative;padding:14px 14px 12px 16px;border-radius:var(--cqc-radius);background:var(--cqc-surface);border:1px solid var(--cqc-border)}
+.hud-duel::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:3px;border-radius:var(--cqc-radius) 0 0 var(--cqc-radius);background:var(--cqc-accent)}
+.hud-duel .match-meta{font-family:var(--cqc-font-mono);color:var(--cqc-muted);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.hud-duel .match-team{border-radius:var(--cqc-radius-sm);background:var(--cqc-surface-2);border:1px solid transparent}
+.hud-duel .match-team strong{font-family:var(--cqc-font-mono);font-variant-numeric:tabular-nums}
+.hud-duel .match-winner{background:rgba(var(--cqc-accent-rgb),.12);border-color:rgba(var(--cqc-accent-rgb),.45);color:var(--cqc-text)}
+.hud-duel .match-winner strong{color:var(--cqc-accent)}
+.hud-duel .match-card-link{min-height:44px}
+.stream-badge.cqc-pill{padding:3px 9px;border-radius:999px;background:rgba(255,59,92,.16);color:#fff;border:1px solid rgba(255,59,92,.6);font-size:11px}
+.stream-banner .stream-badge.cqc-pill{animation:none}
+.hud-scoreboard{max-width:none;padding:26px 22px;margin-top:10px;border:1px solid rgba(var(--cqc-accent-rgb),.3);border-radius:var(--cqc-radius);background:linear-gradient(180deg,rgba(var(--cqc-accent-rgb),.07),var(--cqc-surface))}
+.hud-scoreboard .eyebrow{color:var(--cqc-accent);font-family:var(--cqc-font-mono);letter-spacing:.18em}
+.hud-scoreboard h1{font-size:clamp(26px,4vw,44px);margin-bottom:12px}
+.hud-scoreboard>p{font-variant-numeric:tabular-nums;font-family:var(--cqc-font-mono);font-size:13px}
+.hud-scoreboard .stream-line{margin-top:10px}
+
+/* ---------- auth: centered tactical container ---------- */
+.hud-auth{grid-template-columns:minmax(0,1fr);max-width:520px;gap:22px;padding:34px 0 40px}
+.hud-auth .auth-intro{padding-top:0;text-align:center}
+.hud-auth .auth-intro h1{font-size:clamp(30px,6vw,40px)}
+.hud-auth .auth-intro .eyebrow{color:var(--cqc-accent);font-family:var(--cqc-font-mono);letter-spacing:.18em}
+.hud-auth .auth-intro>p{margin-left:auto;margin-right:auto}
+.hud-auth .auth-note{display:none}
+.hud-auth .auth-panel{border-radius:var(--cqc-radius);border-color:var(--cqc-border-strong);background:var(--cqc-surface);position:relative}
+.hud-auth .auth-panel::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--cqc-accent)}
+.hud-auth .auth-panel .button,.hud-auth .auth-panel input{min-height:48px}
+.hud-auth .auth-divider{margin:20px 0}
+.hud-auth-solo{max-width:560px;margin-left:auto;margin-right:auto}
+.hud-auth-solo .page-heading{text-align:center;margin-left:auto;margin-right:auto}
+.hud-auth-solo .eyebrow{color:var(--cqc-accent);font-family:var(--cqc-font-mono);letter-spacing:.18em}
+.hud-auth-solo .panel{border-radius:var(--cqc-radius);border-color:var(--cqc-border-strong)}
+.hud-auth-solo .button{min-height:48px}
+/* design v2 review: wider broadcast cards so team names fit; no orphan KPI tile on phones */
+.cards-grid.hud-matches{grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}
+@media(max-width:560px){
+  .cards-grid.hud-matches{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- home: «Визор арены CQC» — 3D scene, hero, camera badge and the pulse dock as one broadcast screen ---------- */
+.vx-visor{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100vh - 77px);min-height:calc(100svh - 77px);padding-bottom:22px}
+/* light + depth: soft underlay behind the copy, the floor dissolves into obsidian over the lower third */
+.vx-visor::before{content:"";position:absolute;z-index:-1;top:-16px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);pointer-events:none;
+  background:
+    radial-gradient(ellipse 52% 58% at 14% 60%,rgba(7,10,8,.82) 0%,rgba(7,10,8,.56) 38%,rgba(7,10,8,.2) 64%,rgba(7,10,8,0) 80%),
+    linear-gradient(180deg,rgba(7,10,8,.34) 0%,rgba(7,10,8,0) 13%,rgba(7,10,8,0) 64%,rgba(7,10,8,.36) 74%,rgba(7,10,8,.72) 84%,rgba(7,10,8,.93) 93%,#070A08 100%)}
+/* corner sights of the visor */
+.vx-visor::after{content:"";position:absolute;inset:8px -22px 6px;pointer-events:none;--c:rgba(200,255,46,.18);--l:22px;
+  background:
+    linear-gradient(var(--c),var(--c)) top left/var(--l) 1px no-repeat,linear-gradient(var(--c),var(--c)) top left/1px var(--l) no-repeat,
+    linear-gradient(var(--c),var(--c)) top right/var(--l) 1px no-repeat,linear-gradient(var(--c),var(--c)) top right/1px var(--l) no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom left/var(--l) 1px no-repeat,linear-gradient(var(--c),var(--c)) bottom left/1px var(--l) no-repeat,
+    linear-gradient(var(--c),var(--c)) bottom right/var(--l) 1px no-repeat,linear-gradient(var(--c),var(--c)) bottom right/1px var(--l) no-repeat}
+.vx-visor .hero{min-height:0;flex:1 0 auto;padding:120px 0 0}
+.vx-visor .hero::before{display:none}
+
+/* camera badge: top right of the visor, clickable < CAM 01/08 > */
+.vx-cam{position:absolute;top:22px;right:0;z-index:3;display:grid;justify-items:end;gap:5px;color:rgba(222,238,214,.82);font:500 10.5px/1 var(--cqc-font-mono);letter-spacing:.12em;text-shadow:none}
+.vx-cam[hidden]{display:none}
+.vx-cam-row{display:inline-flex;align-items:center;gap:1px;padding:2px;border:1px solid rgba(200,255,46,.24);border-radius:3px;background:rgba(7,10,8,.74)}
+.vx-cam-dot{flex:none;width:6px;height:6px;margin:0 5px 0 8px;border-radius:50%;background:var(--cqc-lime);animation:vx-cam-pulse 2.2s infinite}
+.vx-cam-btn,.vx-cam-label{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 9px;border:0;border-radius:2px;background:transparent;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;transition:background .15s,color .15s}
+.vx-cam-btn{min-width:30px;padding:0;color:var(--cqc-lime);font-size:16px;letter-spacing:0}
+.vx-cam-btn:hover,.vx-cam-label:hover{background:rgba(200,255,46,.1);color:#fff}
+.vx-cam-btn:focus-visible,.vx-cam-label:focus-visible{outline:1px solid var(--cqc-lime);outline-offset:1px}
+.vx-cam-meta{padding-right:3px;color:rgba(200,216,194,.5);font-size:9.5px;letter-spacing:.1em;font-variant-numeric:tabular-nums;white-space:nowrap}
+@keyframes vx-cam-pulse{0%{box-shadow:0 0 0 0 rgba(200,255,46,.55)}70%{box-shadow:0 0 0 6px rgba(200,255,46,0)}100%{box-shadow:0 0 0 0 rgba(200,255,46,0)}}
+@media(pointer:coarse){.vx-cam-btn{min-width:40px}.vx-cam-btn,.vx-cam-label{min-height:40px}}
+
+/* the pulse dock: one architectural panel that closes the visor */
+.vx-dock{position:relative;margin-top:30px}
+.vx-dock::before{content:"";position:absolute;top:0;left:50%;width:100vw;height:1px;transform:translateX(-50%);pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1) 12%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.1) 88%,transparent)}
+.vx-dock-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 10px}
+.vx-dock-head .cqc-kicker{margin:0}
+.vx-dock-live{display:inline-flex;align-items:center;gap:8px;color:var(--cqc-muted);font:500 10.5px/1 var(--cqc-font-mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.vx-dock-live .cqc-live-dot{width:6px;height:6px;background:var(--cqc-lime);animation-name:vx-cam-pulse}
+.vx-dock-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--cqc-border);border-top-color:rgba(255,255,255,.15);border-radius:4px;background:linear-gradient(180deg,rgba(13,18,15,.76),rgba(8,12,10,.93))}
+.vx-dock-grid::before{content:"";position:absolute;left:-1px;top:-1px;width:88px;height:2px;border-radius:4px 0 0 0;background:var(--cqc-lime);box-shadow:0 0 14px rgba(200,255,46,.45)}
+.vx-metric{display:grid;align-content:start;gap:7px;min-width:0;padding:16px 22px 18px}
+.vx-metric+.vx-metric{border-left:1px solid var(--cqc-border)}
+.vx-metric-label{color:var(--cqc-muted);font:500 10.5px/1.2 var(--cqc-font-mono);letter-spacing:.16em;text-transform:uppercase}
+.vx-metric-value{color:var(--cqc-text);font:600 clamp(26px,2.8vw,34px)/1 var(--cqc-font-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.vx-metric-text{font-size:clamp(20px,2.2vw,28px)}
+.vx-metric-note{color:var(--cqc-muted);font-size:12.5px}
+
+/* below the visor the page stands on solid obsidian: the 3D world never shows between cards */
+.vx-below{position:relative;isolation:isolate;display:flow-root}
+.vx-below::before{content:"";position:absolute;z-index:-1;top:0;bottom:-40px;left:50%;width:100vw;transform:translateX(-50%);background:#070A08;pointer-events:none}
+.vx-below>.section:first-child{margin-top:44px}
+html[data-scene=home] .site-footer{background:#070A08}
+
+@media(max-width:900px){.vx-visor{min-height:calc(100vh - 116px);min-height:calc(100svh - 116px)}}
+@media(max-width:760px){
+  .vx-visor{padding-bottom:14px}
+  .vx-visor::before{background:linear-gradient(180deg,rgba(7,10,8,.3) 0%,rgba(7,10,8,0) 12%,rgba(7,10,8,0) 32%,rgba(7,10,8,.5) 48%,rgba(7,10,8,.84) 66%,rgba(7,10,8,.95) 86%,#070A08 100%)}
+  .vx-visor::after{inset:6px -8px 4px;--l:16px}
+  .vx-visor .hero{padding-top:72px}
+  .vx-cam{top:12px}
+  .vx-cam-meta{display:none}
+  .vx-dock{margin-top:22px}
+  .vx-dock-head{padding:12px 0 8px}
+  .vx-below::before{bottom:-28px}
+}
+@media(max-width:560px){
+  .vx-dock-live{display:none}
+  .vx-metric{gap:5px;padding:12px 10px 13px}
+  .vx-metric-label{font-size:9px;letter-spacing:.08em}
+  .vx-metric-value{font-size:24px}
+  .vx-metric-text{font-size:17px}
+  .vx-metric-note{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.vx-cam-dot,.vx-dock-live .cqc-live-dot{animation:none}}

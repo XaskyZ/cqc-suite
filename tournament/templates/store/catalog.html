@@ -1,0 +1,53 @@
+{% extends 'store/base.html' %}{% load static %}{% block store_title %}Каталог{% endblock %}
+{% block store_head %}<script src="{% static 'store/catalog.js' %}?v=1" defer></script>{% endblock %}
+{% block store %}
+<section class="shop-hero panel cqc-frame">
+  <img class="shop-hero-gem" src="{% static 'store/gem.svg' %}" alt="" width="96" height="96">
+  <div><p class="shop-eyebrow cqc-kicker">Mobile Legends: Bang Bang</p><h1>CQC Store</h1><p class="shop-lead">Пополнение алмазов по ID и серверу. Оплата через Kaspi, выдача после проверки.</p></div>
+</section>
+
+<form class="shop-filter" method="get" action="{% url 'store_home' %}" data-catalog-form>
+  <div class="shop-tabs cqc-scroll">{% for t in tabs %}<a class="shop-tab{% if t.active %} is-active{% endif %}" href="?{% if t.key %}kind={{ t.key }}{% endif %}{% if q %}{% if t.key %}&amp;{% endif %}q={{ q|urlencode }}{% endif %}" data-kind="{{ t.key }}">{{ t.title }}</a>{% endfor %}</div>
+  {% if kind %}<input type="hidden" name="kind" value="{{ kind }}">{% endif %}
+  <input class="shop-search" type="search" name="q" value="{{ q }}" placeholder="Поиск: 86, пропуск…" aria-label="Поиск" data-catalog-search>
+  <button class="shop-search-btn" type="submit">Найти</button>
+</form>
+
+{% if products %}
+<div class="shop-grid" data-catalog-grid>
+{% for p in products %}
+  <article class="shop-card{% if p.kind == 'passes' %} is-pass{% elif p.total_diamonds >= 1000 %} is-xl{% elif p.total_diamonds >= 300 %} is-big{% endif %}{% if p.bonus %} has-bonus{% endif %}" data-kind="{{ p.kind }}" data-text="{{ p.display_title|lower }} {{ p.total_diamonds }} {{ p.tag|lower }} {{ p.price_kzt }}">
+    {% if p.tag %}<span class="shop-tag">{{ p.tag }}</span>{% endif %}
+    {% if p.kind == 'passes' %}<svg class="shop-gem" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M24 4l6 13 14 2-10 10 3 14-13-7-13 7 3-14L4 19l14-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>{% else %}<svg class="shop-gem" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" focusable="false"><path d="M12 6h24l9 12-21 24L3 18z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 18h42M17 6l-5 12 12 24 12-24-5-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" opacity=".6"/></svg>{% endif %}
+    <h3>{{ p.display_title }}</h3>
+    {% if p.kind != 'passes' %}<p class="shop-amount"><b>{{ p.total_diamonds }}</b> алм.{% if p.bonus %} <span class="shop-split">({{ p.base }} + {{ p.bonus }} бонус)</span>{% endif %}</p>{% endif %}
+    {% if p.detail %}<p class="shop-detail">{{ p.detail }}</p>{% endif %}
+    <div class="shop-buy"><strong class="shop-price">{{ p.price_kzt }} ₸</strong><a class="button" href="{% url 'store_checkout' %}?product={{ p.code }}">Купить</a></div>
+  </article>
+{% endfor %}
+</div>
+<p class="shop-empty" data-catalog-empty hidden>Ничего не найдено.</p>
+{% elif has_products %}
+<div class="empty-state shop-empty-box"><strong>Ничего не найдено</strong><span>Измените запрос или <a href="{% url 'store_home' %}">сбросьте фильтр</a>.</span></div>
+{% else %}
+<div class="empty-state shop-empty-box"><strong>Каталог пока пуст</strong><span>Товары скоро появятся.</span></div>
+{% endif %}
+
+<section class="panel shop-info cqc-panel">
+  <h2>Двойные алмазы</h2>
+  <p>В пакетах «Двойные алмазы» бонус равен базовому количеству: например 50 + 50. {{ bonus_note }} Бонус считается отдельно для каждого такого пакета.</p>
+</section>
+
+{% include "store/_trust.html" %}
+
+<section class="shop-steps">
+  <h2>Как это работает</h2>
+  <ol class="cqc-steps shop-steps-list">
+    <li><b>1</b><span>Оплата</span><small>Переводите сумму через Kaspi.</small></li>
+    <li><b>2</b><span>Проверка</span><small>Администратор проверяет платёж.</small></li>
+    <li><b>3</b><span>Закупка</span><small>Закупаем пакет у поставщика.</small></li>
+    <li><b>4</b><span>Выдача</span><small>Алмазы приходят в игру.</small></li>
+  </ol>
+</section>
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

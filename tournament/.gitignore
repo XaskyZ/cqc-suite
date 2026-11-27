@@ -1,0 +1,22 @@
+.env*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+*.sqlite3-*
+artifacts/
+output/
+.playwright-cli/
+.playwright-mcp/
+.secrets/
+*.log
+*.bak
+*.tar.gz
+.local/
+staticfiles/
+
+.vercel
+
+# local audit polygon, reports and screenshots (kept on disk, never deployed)
+audit/

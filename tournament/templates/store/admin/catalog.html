@@ -1,0 +1,46 @@
+{% extends 'store/admin/base.html' %}{% load store_coins %}
+{% block admin_actions %}{% if request.user.is_superuser %}<a class="button button-quiet button-small" href="{% url 'store_admin_smileone_products' %}">Загрузить список товаров Smile One</a>{% endif %}<a class="button button-small" href="{% url 'store_admin_product_new' %}">Новый товар</a>{% endblock %}
+{% block admin %}
+{% for m in messages %}<p class="notice">{{ m }}</p>{% endfor %}
+{% if preview %}
+<div class="panel c-stack">
+<h2>Изменить цены на {{ pct }}%</h2>
+<div class="c-table-wrap"><table class="c-table"><thead><tr><th>Товар</th><th>Было, ₸</th><th>Станет, ₸</th></tr></thead><tbody>
+{% for p, old, new in preview %}<tr><td>{{ p.display_title }}</td><td>{{ old }}</td><td>{{ new }}</td></tr>{% endfor %}
+</tbody></table></div>
+<form method="post" action="{% url 'store_admin_catalog_bulk' %}" class="c-row">{% csrf_token %}
+<input type="hidden" name="action" value="percent"><input type="hidden" name="pct" value="{{ pct }}"><input type="hidden" name="confirm" value="1">
+{% for i in ids %}<input type="hidden" name="ids" value="{{ i }}">{% endfor %}
+<button class="button" type="submit">Применить</button><a class="button button-quiet" href="{% url 'store_admin_catalog' %}">Отмена</a>
+</form></div>
+{% else %}
+<form method="get" class="c-toolbar">
+<select class="c-input" name="kind" aria-label="Тип"><option value="">Все типы</option>{% for v, l in kinds %}<option value="{{ v }}"{% if v == f_kind %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<select class="c-input" name="state" aria-label="Статус"><option value="">Любой статус</option><option value="active"{% if f_state == 'active' %} selected{% endif %}>Продаётся</option><option value="inactive"{% if f_state == 'inactive' %} selected{% endif %}>Снят</option></select>
+<input class="c-input" name="q" value="{{ f_q }}" placeholder="Код или название" aria-label="Поиск">
+<button class="button button-quiet button-small" type="submit">Фильтр</button>
+</form>
+<form id="bulk" method="post" action="{% url 'store_admin_catalog_bulk' %}" class="c-toolbar">{% csrf_token %}
+<select class="c-input" name="action" aria-label="Действие"><option value="activate">Включить</option><option value="deactivate">Снять с продажи</option><option value="percent">Цена на %</option><option value="sort">Задать порядок</option></select>
+<input class="c-input" name="pct" placeholder="% (например 5 или -10)" aria-label="Процент">
+<input class="c-input" name="sort" placeholder="Порядок" aria-label="Порядок">
+<button class="button button-small" type="submit">Применить к выбранным</button>
+</form>
+{% if products %}
+<div class="c-table-wrap"><table class="c-table"><thead><tr><th></th><th>Тип</th><th>Название</th><th>Алмазы</th><th>Цена, ₸</th><th>Закупка, SC</th><th>Маржа, ₸</th><th>Макс.</th><th>Заказов</th><th>Порядок</th><th>Продаётся</th></tr></thead><tbody>
+{% for p in products %}<tr>
+<td><input type="checkbox" form="bulk" name="ids" value="{{ p.pk }}" aria-label="Выбрать {{ p.code }}"></td>
+<td>{{ p.get_kind_display }}</td>
+<td><a href="{% url 'store_admin_product_edit' p.pk %}">{{ p.display_title }}</a> <span class="c-mono c-muted">{{ p.code }}</span></td>
+<td>{{ p.base }}{% if p.bonus %} + {{ p.bonus }}{% endif %}</td>
+<td>{{ p.price_kzt }}</td>
+<td>{% if p.cost_coins is not None %}{{ p.cost_coins|coins }} SC{% if p.cost_tenge is not None %} (≈ {{ p.cost_tenge }} ₸){% endif %}{% else %}-{% endif %}</td>
+<td>{% if p.margin is not None %}{{ p.margin }} ₸ ({{ p.margin_pct }}%){% elif p.needs_rate %}<span class="c-small c-muted">{{ rate_hint }}</span>{% else %}-{% endif %}</td>
+<td>{{ p.max_qty }}</td><td>{{ p.orders_count }}</td><td>{{ p.sort }}</td>
+<td><form method="post" action="{% url 'store_admin_catalog_bulk' %}">{% csrf_token %}<input type="hidden" name="action" value="toggle"><input type="hidden" name="ids" value="{{ p.pk }}"><button class="button button-quiet button-small" type="submit">{% if p.active %}Да{% else %}Нет{% endif %}</button></form></td>
+</tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state"><h2>Товаров нет</h2><p>Создайте товар или выполните store_seed.</p></div>{% endif %}
+{% endif %}
+{% endblock %}
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

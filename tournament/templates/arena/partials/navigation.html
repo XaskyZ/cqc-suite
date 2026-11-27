@@ -1,0 +1,27 @@
+<header class="tournament-header">
+  <div class="navigation-bar">
+    <a class="navigation-brand" href="{% url 'home' %}" aria-label="CQC League — главная">
+      <svg class="navigation-glyph" viewBox="0 0 17 7" width="51" height="21" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M0 0h5v1h-5zM6 0h5v1h-5zM12 0h5v1h-5zM0 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM0 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM0 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM12 5h1v1h-1zM16 5h1v1h-1zM0 6h5v1h-5zM6 6h5v1h-5zM12 6h5v1h-5z"/></svg>
+      <span class="navigation-wordmark">League<span>Сезон 1</span></span>
+    </a>
+    <nav class="navigation-sections" aria-label="Основная навигация">
+      <a class="navigation-link" href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>{% include 'arena/partials/navigation_icon.html' with icon='home' %}<span>Обзор</span></a>
+      <a class="navigation-link" href="{% url 'league_home' %}" {% if request.resolver_match.url_name == 'league_home' %}aria-current="page"{% endif %}>{% include 'arena/partials/navigation_icon.html' with icon='bracket' %}<span>Лига</span></a>
+      <a class="navigation-link" href="{% url 'league_teams' %}" {% if request.resolver_match.url_name == 'league_teams' %}aria-current="page"{% endif %}>{% include 'arena/partials/navigation_icon.html' with icon='teams' %}<span>Команды</span></a>
+      <a class="navigation-link" href="{% url 'league_board' %}" {% if request.resolver_match.url_name == 'league_board' %}aria-current="page"{% endif %}>{% include 'arena/partials/navigation_icon.html' with icon='teams' %}<span>Составы</span></a>
+      {% with n=request.resolver_match.url_name|default:'' %}<a class="navigation-link" href="{% url 'bracket' %}" {% if n == 'bracket' or n == 'teams' or n == 'schedule' or n == 'captain' or n == 'match_detail' %}aria-current="page"{% endif %}>{% include 'arena/partials/navigation_icon.html' with icon='calendar' %}<span>Турнир</span></a>
+      {% if store_nav %}<a class="navigation-link navigation-link-store" href="{% url 'store_home' %}" {% if n|slice:':6' == 'store_' and n|slice:':11' != 'store_admin' %}aria-current="page"{% endif %}><span>Магазин</span><span class="cqc-store-tag" aria-hidden="true">◆</span></a>{% endif %}{% endwith %}
+    </nav>
+    <div class="navigation-account">
+      {% if user.is_authenticated %}
+      <a class="navigation-profile navigation-notifications" href="{% url 'notifications' %}" aria-label="Уведомления" title="Уведомления" {% if request.resolver_match.url_name == 'notifications' %}aria-current="page"{% endif %}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span>Уведомления</span></a>
+      {% if user.is_staff %}<a class="navigation-profile" href="{% url 'console' %}" {% if request.resolver_match.url_name|slice:':8' == 'console_' %}aria-current="page"{% endif %}>{% include 'arena/partials/navigation_icon.html' with icon='home' %}<span>Админка</span></a>{% elif can_manage_matches %}<a class="navigation-profile" href="{% url 'console_league' %}">{% include 'arena/partials/navigation_icon.html' with icon='home' %}<span>Судейская</span></a>{% elif store_desk %}<a class="navigation-profile" href="{% url 'store_admin' %}">{% include 'arena/partials/navigation_icon.html' with icon='home' %}<span>Магазин</span></a>{% endif %}
+      <a class="navigation-profile" href="{% url 'league_my' %}" {% if request.resolver_match.url_name == 'league_my' %}aria-current="page"{% endif %}>{% include 'arena/partials/navigation_icon.html' with icon='user' %}<span>Кабинет</span></a>
+      <form method="post" action="{% url 'logout' %}" class="navigation-logout-form">{% csrf_token %}<button class="navigation-logout" type="submit" aria-label="Выйти из аккаунта">{% include 'arena/partials/navigation_icon.html' with icon='logout' %}<span>Выйти</span></button></form>
+      {% else %}
+      <a class="navigation-login" href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' %}aria-current="page"{% endif %}><span>Войти</span>{% include 'arena/partials/navigation_icon.html' with icon='arrow' %}</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

@@ -1,0 +1,26 @@
+{% load store_coins %}<article class="panel desk-card">
+<header class="desk-card-head"><span class="eyebrow">{{ o.code }}</span><span class="c-badge{% if o.wait_hot %} is-warn{% endif %}">ждёт {{ o.wait_minutes }} мин</span>{% if working %}<span class="c-small c-muted">взял: {{ o.purchased_by|default:"—" }}{% if o.purchased_at %}, {{ o.purchased_at|date:"H:i" }}{% endif %}</span>{% endif %}</header>
+<div class="desk-pkg"><strong>{{ o.pkg_full }}</strong><button type="button" class="button button-quiet button-small" data-copy="{{ o.pkg }}">Копировать пакет</button></div>
+<dl class="desk-fields">
+<div><dt>Game ID</dt><dd><code class="desk-val">{{ o.game_id }}</code><button type="button" class="button button-quiet button-small" data-copy="{{ o.game_id }}">Копировать</button></dd></div>
+<div><dt>Zone ID</dt><dd><code class="desk-val">{{ o.zone_id }}</code><button type="button" class="button button-quiet button-small" data-copy="{{ o.zone_id }}">Копировать</button></dd></div>
+{% if o.nickname %}<div><dt>Ник</dt><dd><span class="desk-val">{{ o.nickname }}</span></dd></div>{% endif %}
+</dl>
+<div class="desk-actions">
+{% if not working %}<form method="post" action="{% url 'store_admin_purchase_step' o.id %}">{% csrf_token %}<input type="hidden" name="action" value="claim"><button class="button button-small">Взять в работу</button></form>{% if smileone_on %}<form method="post" action="{% url 'store_admin_purchase_step' o.id %}">{% csrf_token %}<input type="hidden" name="action" value="robot"><button class="button button-small">Купить роботом</button></form>{% endif %}{% endif %}
+<a class="button button-quiet button-small" href="{{ supplier_url }}" target="_blank" rel="noopener noreferrer">Открыть Smile One</a>
+</div>
+{% if working %}
+{% if o.quantity > 1 %}<p class="c-small"><strong>Куплено {{ o.bought }} из {{ o.quantity }}</strong></p>
+<form method="post" action="{% url 'store_admin_purchase_step' o.id %}" class="desk-form">{% csrf_token %}<input type="hidden" name="action" value="unit"><input class="c-input" name="ref" placeholder="Номер заказа Smile One (1 шт.)" required maxlength="120"><button class="button button-quiet button-small">Куплена 1 шт.</button></form>{% endif %}
+<form method="post" action="{% url 'store_admin_purchase_step' o.id %}" class="desk-form">{% csrf_token %}<input type="hidden" name="action" value="deliver">
+<textarea class="c-input" name="supplier_reference" placeholder="Номер(а) заказа Smile One" required maxlength="120" rows="2">{{ o.refs_text }}</textarea>
+{% if o.quantity > 1 and o.bought < o.quantity %}<input class="c-input" name="note" placeholder="Комментарий (куплено не всё)" maxlength="300">{% endif %}
+<input class="c-input" name="supplier_cost_coins" inputmode="decimal" placeholder="Стоимость, Smile Coins" aria-label="Стоимость закупки, Smile Coins"{% if o.expected_cost is not None %} value="{{ o.expected_cost|coins }}"{% endif %}>
+<button class="button button-small">Куплено и выдано</button></form>
+<form method="post" action="{% url 'store_admin_purchase_step' o.id %}" class="desk-form">{% csrf_token %}<input type="hidden" name="action" value="fail">
+<input class="c-input" name="note" placeholder="Причина" required maxlength="300"><button class="button button-quiet button-small">Не удалось</button></form>
+<form method="post" action="{% url 'store_admin_purchase_step' o.id %}" class="desk-form">{% csrf_token %}<input type="hidden" name="action" value="release"><button class="button button-quiet button-small">Вернуть в очередь</button></form>
+{% endif %}
+</article>
+{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}
