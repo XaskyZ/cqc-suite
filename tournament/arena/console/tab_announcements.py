@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'announcements' — broadcasts via site notifications."""
 import uuid
 from datetime import timedelta

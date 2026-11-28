@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 import base64
 import hashlib
 import hmac

@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // CQC icon animation generator: "Charge & Strike".
 // Usage: node generate.mjs  ->  cqc-icon-anim.gif, preview-frames.png, frames/*.png
 import fs from 'node:fs';

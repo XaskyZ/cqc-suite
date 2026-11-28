@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'matches' — match-day board built on match_services and bracket."""
 import hashlib
 from datetime import datetime, timedelta

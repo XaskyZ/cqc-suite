@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -34,6 +33,7 @@ function getToken() {
  * system[0] — статичный промпт (кэшируется), остальные блоки — динамический контекст.
  */
 export async function callClaude({ system, messages, tools }) {
+  if (!config.claudeEnabled) throw new Error('Claude отключён (CLAUDE_ENABLED=0)');
   const systemBlocks = [
     { type: 'text', text: PREAMBLE },
     ...system.map((text, i) => ({

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from django.urls import path
 from . import game_accounts
 

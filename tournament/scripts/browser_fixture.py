@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Explicitly synthetic UI fixture; refuses the real tournament database."""
 import os
 import sys

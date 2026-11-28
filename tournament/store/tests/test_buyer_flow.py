@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """First-time buyer path on the site, in the bot and in the Mini App: what the buyer is told and when."""
 import json
 from datetime import timedelta

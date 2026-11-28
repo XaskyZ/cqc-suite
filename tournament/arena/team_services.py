@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Self-service team assembly; joining never confirms a payment or admission."""
 
 import re

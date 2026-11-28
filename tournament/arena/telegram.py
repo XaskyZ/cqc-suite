@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Private cashier workflow; Telegram delivery is deliberately at least once."""
 
 import json

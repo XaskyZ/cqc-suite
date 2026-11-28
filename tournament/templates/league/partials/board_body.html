@@ -10,4 +10,3 @@
 {% if t.editable and t.can_add_sub %}<details class="rbt-add"><summary>Добавить игрока не из списка</summary><form data-board-add><input type="hidden" name="team" value="{{ t.team.pk }}"><label><span>Ник</span><input name="nick" maxlength="100" required autocomplete="off"></label><label><span>Discord ID, если известен</span><input name="discord_id" inputmode="numeric" maxlength="24" pattern="\d{5,24}" autocomplete="off"></label><button class="button button-small" type="submit">Добавить в замены</button></form></details>{% endif %}
 </article>{% empty %}<p class="muted">Команд пока нет: их передаст бот Discord.</p>{% endfor %}</section>
 </div>
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

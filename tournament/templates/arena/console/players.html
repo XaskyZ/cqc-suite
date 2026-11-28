@@ -18,4 +18,3 @@
 {% empty %}<tr><td colspan="7" class="c-muted">Игроков не найдено.</td></tr>{% endfor %}</tbody></table></div>
 {% if page.has_other_pages %}<div class="c-pager">{% if page.has_previous %}<a class="button button-quiet button-small" href="?{{ query }}{% if query %}&amp;{% endif %}page={{ page.previous_page_number }}">←</a>{% endif %}<span class="c-muted c-small">{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="button button-quiet button-small" href="?{{ query }}{% if query %}&amp;{% endif %}page={{ page.next_page_number }}">→</a>{% endif %}</div>{% endif %}
 </div>{% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

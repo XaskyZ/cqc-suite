@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 import uuid
 from datetime import date
 from urllib.parse import urlsplit
@@ -35,7 +34,7 @@ class Tournament(models.Model):
     best_of = models.PositiveIntegerField(null=True, blank=True)
     final_best_of = models.PositiveIntegerField(null=True, blank=True)
     grand_final_reset = models.BooleanField(null=True, blank=True)
-    kaspi_url = models.URLField(default="https://pay.kaspi.kz/pay/example")
+    kaspi_url = models.URLField(default="https://pay.kaspi.kz/pay/xd308jri")
     stream_url = models.URLField(blank=True, max_length=300)  # broadcast channel shown on matches marked for the stream
     registration_open = models.BooleanField(default=False)
     checkin_opens_at = models.DateTimeField("Начало чек-ина", null=True, blank=True)

@@ -34,4 +34,3 @@
 {% for e in events %}<tr><td class="c-small">{{ e.created_at|date:"d.m.Y H:i:s" }}</td><td>{{ e.actor.username|default:"система" }}</td><td>{{ e.action }}</td><td class="c-small">{% if e.from_status != e.to_status %}{{ e.from_status|default:"—" }} → {{ e.to_status }}{% else %}{{ e.to_status }}{% endif %}</td><td>{{ e.note }}</td></tr>{% endfor %}
 </tbody></table></div></div>
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

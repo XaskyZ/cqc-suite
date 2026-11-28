@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 import os
 from pathlib import Path
 from .database import database_config
@@ -66,6 +65,11 @@ DISCORD_CLIENT_SECRET = os.environ.get('DISCORD_CLIENT_SECRET', '').strip()
 # Discord IDs that become match managers (league judges) when they sign in with Discord; comma-separated
 DISCORD_JUDGE_IDS = frozenset(v.strip() for v in os.environ.get('DISCORD_JUDGE_IDS', '').split(',') if v.strip())
 STORE_BOT_TOKEN = os.environ.get('STORE_BOT_TOKEN', '').strip()  # separate diamond-store bot; empty = store lives in the tournament bot
+# Username for shop deep links (referrals, mini app); defaults to the bot that actually runs the shop.
+STORE_BOT_USERNAME = (os.environ.get('STORE_BOT_USERNAME', '').strip().lstrip('@')
+                      or ('cqcstore_bot' if STORE_BOT_TOKEN else TELEGRAM_BOT_USERNAME))
+# Fixed X-CQC-Cron value for /store/cron/tick/ (the Supabase pg_cron job sends it); empty = derived from the bot token.
+STORE_CRON_SECRET = os.environ.get('STORE_CRON_SECRET', '').strip()
 _cashier = os.environ.get('TELEGRAM_CASHIER_IDS', '').strip()
 if _cashier and (not _cashier.isascii() or not _cashier.isdecimal() or int(_cashier) <= 0):
     raise RuntimeError('Exactly one positive TELEGRAM_CASHIER_IDS value is required')

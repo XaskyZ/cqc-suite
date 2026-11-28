@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 'use strict';
 // Match forms preserve their own position without retaining entered private data.
 const matchScrollKey = 'cqc.match.scroll';

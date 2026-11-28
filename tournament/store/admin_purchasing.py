@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Admin: Smile One purchasing desk (semi-automatic: staff buy manually on the supplier site) and supplier ledger."""
 from collections import OrderedDict
 

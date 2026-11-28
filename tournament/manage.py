@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 import os
 import sys
 

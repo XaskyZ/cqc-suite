@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 'use strict';
 /* CQC UI v2: team crests, one-tap copy, smart scroll hints. No dependencies, progressive (pages work without it). */
 (function () {

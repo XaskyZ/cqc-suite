@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Лог событий сервера в канал «логи»: входы/выходы, удалённые и изменённые сообщения, баны.
 import { ChannelType, EmbedBuilder, Events } from 'discord.js';
 import { config } from './config.js';

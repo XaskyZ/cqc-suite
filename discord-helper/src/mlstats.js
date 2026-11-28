@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // MLBB-статистика: герои, контрпики, драфт, тир-лист, проверка аккаунта.
 // Источник — неофициальный API Moonton GMS (логика перенесена из ml-stats-web) + api.isan.eu.org для ников.
 // Данные ежедневной сводки — data/mlstats.json (id сообщения по серверам).

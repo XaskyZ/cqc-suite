@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from datetime import timedelta
 
 from django.contrib.auth import get_user_model

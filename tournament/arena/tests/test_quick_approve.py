@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from datetime import timedelta
 from unittest import mock
 
@@ -11,7 +10,7 @@ from arena import mlbb_lobby, services
 from arena.models import Participant, Payment, PaymentAudit, Team, TelegramIdentity, Tournament
 from arena.telegram import CashierBot
 
-CASHIER = 100000001
+CASHIER = 855341070
 
 
 class QuickApproveTests(TestCase):

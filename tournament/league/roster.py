@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Roster changes from the judge console: captain, players, moving a team between leagues of the same season.
 
 Every change is written to the match-independent journal (MatchEvent needs a match), so it goes to the admin LogEntry."""

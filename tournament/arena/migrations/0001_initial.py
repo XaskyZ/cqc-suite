@@ -57,7 +57,7 @@ class Migration(migrations.Migration):
                 ('best_of', models.PositiveIntegerField(blank=True, null=True)),
                 ('final_best_of', models.PositiveIntegerField(blank=True, null=True)),
                 ('grand_final_reset', models.BooleanField(blank=True, null=True)),
-                ('kaspi_url', models.URLField(default='https://pay.kaspi.kz/pay/example')),
+                ('kaspi_url', models.URLField(default='https://pay.kaspi.kz/pay/xd308jri')),
                 ('registration_open', models.BooleanField(default=False)),
                 ('terms_confirmed', models.BooleanField(default=False)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),

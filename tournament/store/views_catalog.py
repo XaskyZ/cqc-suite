@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Storefront catalog: active products, filter by kind and search (works without JS)."""
 from django.urls import path
 

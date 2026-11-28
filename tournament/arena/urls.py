@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from django.contrib.auth import views as auth_views
 from django.urls import path
 from . import views

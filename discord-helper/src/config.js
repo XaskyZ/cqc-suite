@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,6 +40,8 @@ export const config = {
   ticketLogChannelIds: channelIds('TICKET_LOG_CHANNEL_IDS'),
   model: get('CLAUDE_MODEL') ?? 'claude-sonnet-5-5',
   oauthToken: get('CLAUDE_CODE_OAUTH_TOKEN'),
+  // CLAUDE_ENABLED=0 — выключает все вызовы Claude (ответы на упоминания, патчи, Telegram).
+  claudeEnabled: get('CLAUDE_ENABLED') !== '0',
   // Обёртка над входом Moonton по коду из игры (анкеты фри агентов).
   mlAccountApi: (get('ML_ACCOUNT_API') ?? 'https://arena.rone.dev/api').replace(/\/+$/, ''),
   // Прямой вход по коду — тот же API, что у официального сайта mobilelegends.com (основной путь;

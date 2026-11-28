@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Audit wave 2, W2-2: store admin - unpaid by operator, order card groups, soft balance captions, wallet debit."""
 from django.contrib.auth import get_user_model
 from django.test import TestCase

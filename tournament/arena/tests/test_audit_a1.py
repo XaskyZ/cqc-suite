@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Audit wave 1, block A1 (arena side): role separation, honest 403 texts, visible payment-review errors,
 no 500 on the participant page without a valid Kaspi link."""
 from datetime import timedelta

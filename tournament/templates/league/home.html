@@ -13,4 +13,3 @@
 {% endif %}
 {% if archive %}<section class="section"><div class="section-heading"><h2>Архив сезонов</h2></div><ul class="plain-list">{% for s in archive %}<li><a href="?season={{ s.pk }}">{{ s.name }}</a> · завершён {{ s.closed_at|date:'d.m.Y' }}</li>{% endfor %}</ul>{% if not season.is_active %}<p><a class="link-arrow" href="{% url 'league_home' %}">К текущему сезону ↗</a></p>{% endif %}</section>{% endif %}
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from io import StringIO

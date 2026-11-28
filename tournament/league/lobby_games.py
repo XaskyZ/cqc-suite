@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Keeps the data of every MLBB lobby game of league matches (owner, 21.11.2026: collect the data after the matches)."""
 from datetime import timedelta
 

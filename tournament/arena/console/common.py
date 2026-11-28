@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Shared helpers for console tabs. Tabs must use console_view + render_tab."""
 from functools import wraps
 

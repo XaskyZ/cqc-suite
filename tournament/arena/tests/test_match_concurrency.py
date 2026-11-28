@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Real row-lock checks. Run against the isolated PostgreSQL QA database."""
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier

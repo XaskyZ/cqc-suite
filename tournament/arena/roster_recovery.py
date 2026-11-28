@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Organizer-assisted replacement. Historical participants and payments stay intact."""
 from django import forms
 from django.contrib import messages

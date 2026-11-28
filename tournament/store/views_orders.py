@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Customer orders: list, detail with timeline, cancel/repeat, saved game accounts."""
 from urllib.parse import urlencode
 

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 # (slug, title, superuser_only). Order = order in the tab bar.
 TABS = [
     ("overview", "Обзор", False),

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 import json
 
 from django.contrib.auth import get_user_model
@@ -208,3 +207,51 @@ class BoardDiscordRosterTests(TestCase):
         self.assertEqual(self.put("rize", {"slots": {"top": "100001"}}).status_code, 400)
         self.assertEqual(self.put("rize", {"slots": {"jungle": "100001"}, "subs": ["100001"]}).status_code, 400)
         self.assertEqual(self.client.put(reverse("league_api_team_roster", args=["rize"]), "{}", content_type="application/json").status_code, 401)
+
+
+class LeagueFollowsBoardTests(TestCase):
+    """Команды лиги с board_key повторяют доску (а доска — Discord)."""
+
+    def setUp(self):
+        from league.models import League, Season
+        self.season = Season.objects.create(name="S1", is_active=True)
+        self.a = League.objects.create(season=self.season, tier="A")
+        self.b = League.objects.create(season=self.season, tier="B")
+        board.sync_players(PLAYERS)
+        board.import_teams(ROSTER)
+
+    def team(self, key):
+        from league.models import LeagueTeam
+        return LeagueTeam.objects.get(board_key=key)
+
+    def test_new_discord_team_joins_league_b_with_roster_and_mythic_stars(self):
+        rize = self.team("rize")
+        self.assertEqual(rize.league, self.b)
+        self.assertEqual((rize.name, rize.emoji, rize.captain_discord_id, rize.captain_name), ("Rize", "😠", "100001", "Cap"))
+        players = list(rize.players.order_by("order").values_list("nickname", "role", "stars"))
+        self.assertEqual(players, [("Cap", "jungle", 64), ("Roamer", "roam", 14), ("Sub", "sub", None)])
+
+    def test_roster_and_name_changes_follow_and_existing_team_stays_in_its_league(self):
+        from league.models import LeagueTeam
+        LeagueTeam.objects.filter(board_key="rize").update(league=self.a)
+        board.import_teams([{**ROSTER[0], "name": "Rize Т3"}])
+        board.set_roster("rize", {"captain_discord_id": "100002", "slots": {"jungle": "300001", "roam": "100002"}, "subs": []})
+        rize = self.team("rize")
+        self.assertEqual((rize.league, rize.name, rize.captain_name), (self.a, "Rize Т3", "Roamer"))
+        self.assertEqual(list(rize.players.values_list("nickname", flat=True)), ["Free", "Roamer"])
+
+    def test_disbanded_team_leaves_league_or_is_archived_after_playing(self):
+        from league.models import LeagueMatch
+        rize, nova = self.team("rize"), self.team("nova")
+        LeagueMatch.objects.create(league=self.b, tour=1, home=rize, away=nova)
+        board.import_teams([{"key": "nova", "deleted": True}, {"key": "rize", "deleted": True}])
+        rize.refresh_from_db()
+        self.assertIsNotNone(rize.withdrawn_at)  # played: stays in the season archive
+        nova.refresh_from_db()
+        self.assertIsNotNone(nova.withdrawn_at)
+
+    def test_unlinked_and_placeholder_teams_are_left_alone(self):
+        from league.models import LeagueTeam
+        LeagueTeam.objects.create(league=self.a, name="Команда 4")
+        board.import_teams([{**ROSTER[0], "name": "Rize 2"}])
+        self.assertTrue(LeagueTeam.objects.filter(name="Команда 4", board_key="").exists())

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Delete a team from the organizer console (superuser only).
 
 Simple case: the team is not in the bracket and no fee has payment history - the team, its players and their

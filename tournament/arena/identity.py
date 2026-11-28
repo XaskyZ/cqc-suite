@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Verified sign-in identity of a site user: Telegram or Discord (either one is enough)."""
 from .models import DiscordIdentity, TelegramIdentity
 

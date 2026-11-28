@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Roster board: the teams of the CQC Discord server and the pool of players, edited by drag and drop.
 
 Rules (owner, 23.11.2026): the board is separate from the league seasons; organizers and judges edit every team, a
@@ -9,11 +8,13 @@ import re
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.db.models import Max
+from django.db.models import Max, Q
+from django.utils import timezone
 
 from arena.roles import can_manage_matches
 
-from .models import BoardLog, BoardPlayer, BoardSlot, BoardTeam
+from . import services
+from .models import BoardLog, BoardPlayer, BoardSlot, BoardTeam, DecidingMap, League, LeagueMatch, LeaguePlayer, LeagueTeam, Season
 
 LANES = ("jungle", "roam", "mid", "exp", "gold")
 ROLES = LANES + ("sub",)
@@ -170,7 +171,7 @@ def add_player(actor, team_id, nick, discord_id=""):
     _require(actor, team)
     nick, discord_id = (nick or "").strip()[:100], (discord_id or "").strip()
     if discord_id and not ID_RE.match(discord_id):
-        raise ValidationError("Discord ID — только цифры, например 123456789012345678.")
+        raise ValidationError("Discord ID — только цифры, например 662988651550081024.")
     player = BoardPlayer.objects.select_for_update().filter(discord_id=discord_id).first() if discord_id else None
     if player:
         busy = BoardSlot.objects.filter(player=player).select_related("team").first()
@@ -229,7 +230,7 @@ def snapshot(user):
     for s in BoardSlot.objects.select_related("player"):
         slots.setdefault(s.team_id, []).append(s)
     teams = []
-    for team in BoardTeam.objects.select_related("captain"):
+    for team in sorted(BoardTeam.objects.select_related("captain"), key=lambda t: services.team_order(t.name)):
         mine = sorted(slots.get(team.pk, []), key=lambda s: (s.order, s.pk))
         by_lane = {s.role: s.player for s in mine if s.role != "sub"}
         ranks = [s.player.rank for s in mine if s.player.rank]
@@ -329,6 +330,7 @@ def import_teams(items):
             team.save(update_fields=["captain"])
     if created or deleted:
         BoardLog.objects.create(text=f"Бот: команды {', '.join(created + deleted)}"[:300])
+    sync_league(created)
     return {"created": created, "updated": updated, "deleted": deleted}
 
 
@@ -387,6 +389,7 @@ def set_roster(key, data):
     team.captain = _player_for(captain_id) if captain_id else None
     team.save(update_fields=["captain"])
     BoardLog.objects.create(text=(f"Discord: состав {team.name} обновлён" + (f"; из {', '.join(left)}" if left else ""))[:300])
+    sync_league()
     return roster(team.pk)[0]
 
 
@@ -413,3 +416,78 @@ def roster(team_id=None):
 def version():
     last = BoardLog.objects.order_by("-created_at", "-pk").values_list("created_at", flat=True).first()
     return last
+
+
+# ---------- лига ← доска ----------
+# Команды лиги текущего сезона с board_key повторяют доску (а доска — Discord): имя, эмодзи, капитан, состав.
+# Новая команда с доски попадает в лигу B; расформированная уходит из лиги (сыгравшая — в архив сезона).
+ROLE_ORDER = {role: n for n, role in enumerate(ROLES)}
+
+
+def stars_of(level):
+    """Звёзды мифического ранга из rank_level Moonton; ниже мифа звёзд нет."""
+    return level - MYTHIC_START if level and level >= MYTHIC_START else None
+
+
+def _apply_board(team, bt, slots):
+    """Переносит в команду лиги имя, эмодзи, капитана и состав с доски. True — если что-то изменилось."""
+    changed = False
+    fields = {"emoji": bt.emoji, "captain_discord_id": (bt.captain.discord_id or "") if bt.captain else "",
+              "captain_name": bt.captain.shown_nick[:100] if bt.captain else ""}
+    if bt.name != team.name and not LeagueTeam.objects.filter(league_id=team.league_id, name=bt.name).exclude(pk=team.pk).exists():
+        fields["name"] = bt.name
+    for key, value in fields.items():
+        if getattr(team, key) != value:
+            setattr(team, key, value)
+            changed = True
+    if changed:
+        team.save(update_fields=list(fields))
+    ordered = sorted(slots, key=lambda s: (ROLE_ORDER.get(s.role, 9), s.order, s.pk))
+    want = [(s.player.shown_nick[:100], s.role, s.player.discord_id or "", stars_of(s.player.rank)) for s in ordered]
+    have = list(team.players.order_by("order", "pk"))
+    if [(p.nickname, p.role, p.discord_id, p.stars) for p in have] != want:
+        users = {p.discord_id: p.user_id for p in have if p.discord_id and p.user_id}
+        team.players.all().delete()
+        LeaguePlayer.objects.bulk_create([LeaguePlayer(team=team, nickname=n, role=r, discord_id=d, stars=st, order=i,
+                                                       user_id=users.get(d)) for i, (n, r, d, st) in enumerate(want)])
+        changed = True
+    return changed
+
+
+@transaction.atomic
+def sync_league(created_keys=()):
+    season = Season.objects.filter(is_active=True).first()
+    if not season:
+        return {}
+    board_teams = {t.key: t for t in BoardTeam.objects.select_related("captain")}
+    slots = {}
+    for s in BoardSlot.objects.select_related("player"):
+        slots.setdefault(s.team_id, []).append(s)
+    result = {"updated": [], "added": [], "removed": []}
+    linked = set()
+    for team in LeagueTeam.objects.select_for_update().filter(league__season=season).exclude(board_key=""):
+        linked.add(team.board_key)
+        bt = board_teams.get(team.board_key)
+        if bt:
+            if not team.withdrawn_at and _apply_board(team, bt, slots.get(bt.pk, [])):
+                result["updated"].append(team.name)
+            continue
+        if team.withdrawn_at:
+            continue
+        played = (LeagueMatch.objects.filter(Q(home=team) | Q(away=team)).exists()
+                  or DecidingMap.objects.filter(Q(winner=team) | Q(loser=team)).exists())
+        if played:
+            team.withdrawn_at = timezone.now()
+            team.save(update_fields=["withdrawn_at"])
+        else:
+            team.delete()
+        result["removed"].append(team.name)
+    entry = League.objects.filter(season=season, tier=League.Tier.B).first()
+    for key in created_keys:
+        bt = board_teams.get(key)
+        if not bt or key in linked or not entry or LeagueTeam.objects.filter(league=entry, name=bt.name).exists():
+            continue
+        team = LeagueTeam.objects.create(league=entry, name=bt.name, board_key=key)
+        _apply_board(team, bt, slots.get(bt.pk, []))
+        result["added"].append(team.name)
+    return result

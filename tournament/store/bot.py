@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Store commands/callbacks for the shared Telegram bot (staff only during closed preview).
 
 handle_update(update, client) -> True if the update was a store update and was handled.

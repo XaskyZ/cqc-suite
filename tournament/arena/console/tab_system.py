@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'system' — health and maintenance (no secrets are ever rendered)."""
 import json
 import platform

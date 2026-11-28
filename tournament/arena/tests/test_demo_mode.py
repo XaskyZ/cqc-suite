@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from unittest.mock import MagicMock, patch
 from django.test import SimpleTestCase, override_settings
 from arena.forms import PaymentReviewForm
@@ -6,7 +5,7 @@ from arena.providers import ManualKaspiProvider
 from arena.telegram import CashierBot
 
 
-@override_settings(DEMO_MODE=True, TELEGRAM_CASHIER_ID=100000001)
+@override_settings(DEMO_MODE=True, TELEGRAM_CASHIER_ID=855341070)
 class DemoModeTests(SimpleTestCase):
     def test_demo_cannot_create_real_kaspi_checkout(self):
         self.assertIsNone(ManualKaspiProvider().create_checkout(object()))

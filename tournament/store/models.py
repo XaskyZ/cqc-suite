@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """CQC Store (MLBB top-up). Closed preview: visible to staff only while StoreSettings.public_enabled is False.
 
 Purchasing from the supplier (Smile One) is semi-automatic: staff open the supplier page from the

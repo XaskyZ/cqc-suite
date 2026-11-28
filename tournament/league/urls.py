@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from django.urls import path
 
 from . import api, views_board, views_captain, views_public

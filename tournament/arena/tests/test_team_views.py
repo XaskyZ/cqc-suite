@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """HTTP contracts for team invitations; isolated DB, mock external providers."""
 from datetime import timedelta
 from unittest.mock import MagicMock, patch

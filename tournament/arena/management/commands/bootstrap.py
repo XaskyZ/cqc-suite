@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 import secrets
 from pathlib import Path
 from django.conf import settings

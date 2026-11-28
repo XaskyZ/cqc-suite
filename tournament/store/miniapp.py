@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Telegram Mini App. The page shell is public and shows nothing sensitive; data comes from JSON
 endpoints authenticated by Telegram WebApp initData (header X-Telegram-Init-Data)."""
 import hashlib
@@ -123,7 +122,7 @@ def session(request):
     c = loyalty.best_coupon(u)
     spent, nxt, pct = loyalty.next_tier(u)
     count, earned = loyalty.referrals(u)
-    bot = getattr(settings, "STORE_BOT_USERNAME", "") or "cqcstore_bot"
+    bot = settings.STORE_BOT_USERNAME
     accounts = [{"id": a.pk, "game_id": a.game_id, "zone_id": a.zone_id, "nickname": a.nickname}
                 for a in StoreAccount.objects.filter(user=u).order_by("-pk")[:10]]
     return JsonResponse({"ok": True, "user": {"name": u.get_full_name() or u.get_username()},

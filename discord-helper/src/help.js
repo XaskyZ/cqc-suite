@@ -1,5 +1,4 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
-// /help (/помощь) — справка по возможностям Робофеникса. Ответ виден только вызвавшему.
+// /help (/помощь) — справка по возможностям Sentinel. Ответ виден только вызвавшему.
 import { EmbedBuilder, Events, MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
 
 const CH = {
@@ -11,7 +10,7 @@ const ch = (id) => `<#${id}>`;
 export function helpEmbed({ admin = false } = {}) {
   const embed = new EmbedBuilder()
     .setColor(0xe8b341)
-    .setTitle('🤖 Робофеникс — что я умею')
+    .setTitle('🤖 Sentinel — что я умею')
     .setDescription(`Навигация по серверу — ${ch(CH.nav)}. Команды пиши через «/».`)
     .addFields(
       { name: '✅ Профиль и ранг', value: [
@@ -36,7 +35,7 @@ export function helpEmbed({ admin = false } = {}) {
       { name: '📨 Помощь', value: `${ch(CH.tickets)} — вопрос, предложение, жалоба или заявка в штаб (приватный тикет).\nНе получается верификация — кнопка «🆘 Не получается» в ${ch(CH.verify)}.` },
       { name: '🛰️ Работаю сам', value: `Живой баннер сервера · мета в ${ch(CH.meta)} · новости и патчи MLBB · тир-листы · журнал событий для штаба.` },
     )
-    .setFooter({ text: 'CQC · Робофеникс' });
+    .setFooter({ text: 'CQC · Sentinel' });
   if (admin) {
     embed.addFields({ name: '🛠️ Для админов', value: '`/приглашения` — кто приводит людей · `/статистика-сервера обзор|неактивные|составы` — графики и учёт активности · `/итоги-недели` — опубликовать итоги сейчас ·`/объявление канал [пинг] [всем] [картинка]` — объявление от имени бота ·`/опыт выдать|забрать|сбросить` — управление XP · «Пустить вручную» в обращениях 🆘 · `/снять-верификацию` / `/вернуть-верификацию игрок` — снять или вернуть проверку · `/исключение-верификации добавить|убрать|список` — кому не снимать «✅ Проверен» по дедлайну · панели менеджера и капитанов.' });
   }
@@ -46,8 +45,8 @@ export function helpEmbed({ admin = false } = {}) {
 export const helpCommands = [
   new SlashCommandBuilder()
     .setName('help').setNameLocalizations({ ru: 'помощь' })
-    .setDescription('Что умеет Робофеникс: команды и возможности сервера')
-    .setDescriptionLocalizations({ ru: 'Что умеет Робофеникс: команды и возможности сервера' }),
+    .setDescription('Что умеет Sentinel: команды и возможности сервера')
+    .setDescriptionLocalizations({ ru: 'Что умеет Sentinel: команды и возможности сервера' }),
 ];
 
 export function registerHelp(client) {

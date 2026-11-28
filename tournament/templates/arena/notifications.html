@@ -12,4 +12,3 @@
 {% empty %}<div class="panel"><h2>Пока нет уведомлений</h2><p class="muted">Здесь появятся изменения заявки и сообщения о ваших матчах.</p></div>{% endfor %}
 {% if notification_page.has_other_pages %}<nav class="actions" aria-label="Страницы уведомлений">{% if notification_page.has_previous %}<a class="button button-secondary" href="?page={{ notification_page.previous_page_number }}">Назад</a>{% endif %}<span>{{ notification_page.number }} / {{ notification_page.paginator.num_pages }}</span>{% if notification_page.has_next %}<a class="button button-secondary" href="?page={{ notification_page.next_page_number }}">Далее</a>{% endif %}</nav>{% endif %}
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

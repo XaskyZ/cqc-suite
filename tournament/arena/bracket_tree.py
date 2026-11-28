@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Tree layout of a bracket: boxes and connector lines computed on the server and drawn as one inline SVG
 (attributes only, so the page's content security policy is not touched)."""
 from .models import Match

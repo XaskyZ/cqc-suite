@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'tournament' — settings without Django admin."""
 from zoneinfo import ZoneInfo
 

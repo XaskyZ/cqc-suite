@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from contextlib import closing
 from io import BytesIO, StringIO, TextIOWrapper
 from pathlib import Path

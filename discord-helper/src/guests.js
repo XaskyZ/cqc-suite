@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Роль «Гость»: у участника нет ни командной, ни штабной роли. Бот держит её актуальной сам.
 import { Events } from 'discord.js';
 import { loadRoster } from './roster.js';

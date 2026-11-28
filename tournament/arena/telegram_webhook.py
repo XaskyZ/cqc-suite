@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Authenticated Telegram ingress, with durable receipts and a short DB lease.
 
 Set the webhook separately with allowed_updates=[message, callback_query] and

@@ -56,7 +56,7 @@
 <p class="c-small c-muted">{% if has_results or has_events %}В лиге уже есть результаты или действия по матчам, расписание не пересоздаётся.{% else %}Создание заменяет текущие матчи лиги круговым расписанием. После первого результата пересоздать его нельзя.{% endif %}</p>
 {% if not has_results and not has_events %}<form method="post" class="c-toolbar">{% csrf_token %}<input type="hidden" name="action" value="schedule"><input type="hidden" name="league_id" value="{{ league.pk }}">
 <input class="c-input" type="date" name="first_day" required aria-label="Первый день">
-{% for n, label in weekdays %}<label class="c-row c-small"><input type="checkbox" name="weekdays" value="{{ n }}"> {{ label }}</label>{% endfor %}
+{% for n, label in weekdays %}<label class="c-row c-small"><input type="checkbox" name="weekdays" value="{{ n }}"{% if n in league_days %} checked{% endif %}> {{ label }}</label>{% endfor %}
 <input class="c-input" type="time" name="at" value="20:00" required aria-label="Время">
 <button class="button button-small" type="submit">Создать расписание</button></form>{% endif %}</section>
 
@@ -118,4 +118,3 @@
 </details>{% endfor %}</section>
 {% endif %}
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

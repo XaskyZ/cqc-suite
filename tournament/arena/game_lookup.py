@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Read-only MLBB nickname lookup with explicit, verified provider configuration.
 
 No provider is enabled by default. A nickname lookup never proves ownership.

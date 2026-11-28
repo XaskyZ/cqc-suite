@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Configurable entry fee and per-round BO plan (8-team double elimination from the organizers' scheme)."""
 from datetime import timedelta
 

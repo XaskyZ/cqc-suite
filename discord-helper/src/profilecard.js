@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Карточка игрока: PNG из подтверждённого профиля (data/profiles.json) — команда /profile (/профиль).
 // Только ранкед-статистика (см. RANKED_BATTLE_TYPE в mlaccount.js). Эмблема справа: значок ранга,
 // с 200★ — наши престиж-драконы. Шрифты вшиты (assets/fonts), чтобы рендер не зависел от системы.

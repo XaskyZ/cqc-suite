@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Supplier side is Smile Coins (decimal); customer side stays tenge. Coins -> tenge only via the rate."""
 from decimal import Decimal
 from unittest import mock

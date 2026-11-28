@@ -2,4 +2,3 @@
   <a class="button" href="{% url 'register' %}">Создать команду <span aria-hidden="true">↗</span></a>
   {% if not registration_ready %}<p class="microcopy">Собирать состав можно уже сейчас. Готовую команду капитан подаст на турнир отдельно.</p>{% endif %}
 </div>{% else %}<p class="microcopy team-registration-hint">Чтобы создать команду, подтвердите аккаунт: привяжите Telegram или Discord на странице <a href="{% url 'login' %}">входа</a>.</p>{% endif %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

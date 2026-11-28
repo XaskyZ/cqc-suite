@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from datetime import datetime, timedelta, timezone as dt_timezone
 from types import SimpleNamespace
 

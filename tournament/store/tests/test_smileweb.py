@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Robot (web-flow) Smile One client: HTTP is mocked, nothing leaves the test."""
 import json
 from decimal import Decimal

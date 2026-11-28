@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Template filters for Smile Coins amounts (supplier side of the store)."""
 from django import template
 

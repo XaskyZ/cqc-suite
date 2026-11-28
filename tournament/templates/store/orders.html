@@ -5,4 +5,3 @@
 {% empty %}<div class="empty-state"><h2>Заказов нет</h2><p><a href="{% url 'store_home' %}">Перейти в каталог</a></p></div>{% endfor %}
 {% if page.has_other_pages %}<nav class="store-pager">{% if page.has_previous %}<a href="?f={{ flt }}&amp;page={{ page.previous_page_number }}">Назад</a>{% endif %} <span>{{ page.number }} / {{ page.paginator.num_pages }}</span> {% if page.has_next %}<a href="?f={{ flt }}&amp;page={{ page.next_page_number }}">Вперёд</a>{% endif %}</nav>{% endif %}
 </section>{% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

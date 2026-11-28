@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Captain revision preserves identity and financial history."""
 from datetime import timedelta
 

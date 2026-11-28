@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Database settings shared by local SQLite and hosted PostgreSQL."""
 from pathlib import Path
 

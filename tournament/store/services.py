@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Order state machine. All status changes go through `transition()` (row-locked, journaled).
 
 Flow: awaiting -> review (customer presses «I paid»; the Kaspi receipt number is optional) -> paid (staff confirms) -> purchasing.

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Automatic purchase on Smile One right after payment confirmation (manual desk stays as the fallback).
 
 Runs synchronously via transaction.on_commit. Idempotency: PAID->PURCHASING happens exactly once (row lock),

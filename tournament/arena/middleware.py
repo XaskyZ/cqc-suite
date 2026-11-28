@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from django.db import DatabaseError
 from django.http import HttpResponse

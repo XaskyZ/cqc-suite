@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Buyer-facing wording and lazy order expiry, shared by the site, the bot and the Mini App.
 
 Presentation only: every status change still goes through services.transition().

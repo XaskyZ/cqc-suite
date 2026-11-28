@@ -13,4 +13,3 @@
 <section class="panel section"><h2>Регламент</h2><div class="break-word">{{ tournament.rules|linebreaks }}</div></section>
 <section class="panel section">{% if rules_accepted %}<p>Вы уже приняли эту версию. Дата и текст сохранены в журнале согласий.</p><a class="button" href="{{ return_to }}">Вернуться в кабинет</a>{% elif user.is_authenticated %}<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ return_to }}">{% include 'arena/partials/fields.html' %}<button class="button" type="submit">Принять эту версию</button></form>{% else %}<a class="button" href="{% url 'login' %}?next={% url 'rules' %}">Войти и подтвердить</a>{% endif %}</section>
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Durable event inbox and optional, at-least-once Telegram delivery.
 
 Queue events inside the business transaction. Telegram is never called there.

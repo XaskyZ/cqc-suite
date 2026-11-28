@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Explicit destinations override name-based discovery, allowing a feed to move
 // to another guild without deleting the original channel and its history.
 import { config } from './config.js';

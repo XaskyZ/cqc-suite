@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Approximate start times, recomputed on every page view from what has actually happened.
 
 A match cannot start before both matches that feed it (winner or loser) are over. Finished matches

@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Учёт активности: дневная статистика, стрики, титулы, достижения, тиммейты по войсу.
 // Чистая логика без Discord — её вызывает levels.js при начислении опыта. Карточки — activitycard.js,
 // еженедельные итоги и статистика штаба — activityjobs.js.

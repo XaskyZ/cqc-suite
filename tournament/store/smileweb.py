@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Smile One "robot": buys with the shop's Smile Coin balance by repeating the site's own purchase requests.
 
 Used when there is no reseller API key (SMILEONE_MODE=web). Smile One support told the owner to automate this

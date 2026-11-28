@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Admin: store settings, public toggle (superuser) and manual expiry."""
 from urllib.parse import urlsplit
 

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Starter catalog (from cqcstore/lib/shop.mjs). supplier_label values are GUESSES - verify against Smile One."""
 D, B, P = "diamonds", "bonus", "passes"
 

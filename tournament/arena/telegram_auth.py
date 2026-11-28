@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Session-bound Telegram device login. Identity is accepted only from bot updates.
 
 The deep link alone cannot authorize login: a separate browser-only code, a bot

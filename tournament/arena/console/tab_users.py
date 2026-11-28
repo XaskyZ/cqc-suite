@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'users' — user list, detail and role management."""
 from django.contrib import messages
 from django.contrib.auth import get_user_model

@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 'use strict';
 // Organizer bracket editing: drag a team onto another one and they swap places.
 // The swap is sent in the background and the bracket is redrawn from the server — no page reload.

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Shop bot wording, Russian and Kazakh. `t(lang, key, **kw)`; a missing Kazakh line falls back to Russian."""
 
 RU = {

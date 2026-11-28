@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from datetime import timedelta
 from unittest.mock import MagicMock
 
@@ -14,7 +13,7 @@ from arena.telegram import CashierBot, TelegramError
 from arena.telegram_auth import SESSION_KEY
 
 
-@override_settings(TELEGRAM_BOT_TOKEN="test-token", TELEGRAM_BOT_USERNAME="test_tournament_bot", TELEGRAM_CASHIER_ID=100000001)
+@override_settings(TELEGRAM_BOT_TOKEN="test-token", TELEGRAM_BOT_USERNAME="test_tournament_bot", TELEGRAM_CASHIER_ID=855341070)
 class TelegramAuthTests(TransactionTestCase):
     def setUp(self):
         cache.clear()
@@ -181,15 +180,15 @@ class TelegramAuthTests(TransactionTestCase):
     def test_existing_telegram_login_does_not_match_username_or_promote_cashier(self):
         collision = get_user_model().objects.create_user("telegram_101", is_staff=True)
         saved, challenge = self.begin()
-        self.prove(saved, challenge, user=100000001)
-        self.assertEqual(self.finish(user=100000001).status_code, 302)
-        identity = TelegramIdentity.objects.get(telegram_id=100000001)
+        self.prove(saved, challenge, user=855341070)
+        self.assertEqual(self.finish(user=855341070).status_code, 302)
+        identity = TelegramIdentity.objects.get(telegram_id=855341070)
         self.assertNotEqual(identity.user_id, collision.pk)
         self.assertFalse(identity.user.is_staff)
         self.client.logout()
         saved, challenge = self.begin()
-        self.prove(saved, challenge, user=100000001)
-        self.assertEqual(self.finish(user=100000001).status_code, 302)
+        self.prove(saved, challenge, user=855341070)
+        self.assertEqual(self.finish(user=855341070).status_code, 302)
         self.assertEqual(str(identity.user_id), self.client.session["_auth_user_id"])
         self.assertEqual(TelegramIdentity.objects.count(), 1)
 

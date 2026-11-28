@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Admin: customers (users with orders or saved accounts)."""
 from django.contrib import messages
 from django.contrib.auth import get_user_model

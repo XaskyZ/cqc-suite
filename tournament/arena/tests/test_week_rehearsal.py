@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Rehearsal of the 10–15.11 tech-test week through the organizer console:
 open registration -> 8 admitted teams -> check-in -> export all -> draw -> 7 single-elimination results."""
 from arena.console.tab_matches import revision

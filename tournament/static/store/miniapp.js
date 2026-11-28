@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 (function () {
   'use strict';
   var tg = window.Telegram && window.Telegram.WebApp;

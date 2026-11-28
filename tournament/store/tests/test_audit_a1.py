@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Audit wave 1, block A1 (store side): the shop is run by the store_operator group or a superuser, never by the
 tournament is_staff flag; an unpaid order is marked paid only by a superuser."""
 from django.contrib.auth import get_user_model

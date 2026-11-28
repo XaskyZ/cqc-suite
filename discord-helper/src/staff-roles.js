@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {

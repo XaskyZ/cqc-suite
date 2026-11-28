@@ -23,4 +23,3 @@
 <div class="c-row">{% if has_prev %}<a class="button button-quiet button-small" href="?{{ base_qs }}page={{ page|add:'-1' }}">← Назад</a>{% endif %}<span class="c-muted c-small">Страница {{ page }}</span>{% if has_next %}<a class="button button-quiet button-small" href="?{{ base_qs }}page={{ page|add:'1' }}">Далее →</a>{% endif %}</div>
 {% else %}<div class="empty-state">Записей нет.</div>{% endif %}
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

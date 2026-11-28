@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Admin: global order journal with filters and CSV export."""
 import csv
 from datetime import datetime, time, timedelta

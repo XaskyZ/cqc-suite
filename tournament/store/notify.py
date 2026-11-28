@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Order notifications (staff Telegram + customer). Best effort, never raises."""
 import logging
 

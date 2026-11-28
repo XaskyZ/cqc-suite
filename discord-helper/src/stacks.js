@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Тестовые стаки из свободных агентов — для праков/просмотра. Это НЕ составы команд: ролей и ростера не трогают.
 // Хранение — data/stacks.json: [{ id, slots: {jungle,roam,mid,exp,gold} }].
 import fs from 'node:fs';

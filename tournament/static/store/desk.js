@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 (function () {
   function fallback(text) {
     var t = document.createElement("textarea");

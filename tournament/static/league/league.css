@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 .league-tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
 .league-tabs a{padding:8px 14px;border:1px solid var(--line-2);border-radius:2px;color:var(--muted);text-decoration:none;font-family:var(--fm)}
 .league-tabs a span{opacity:.7}

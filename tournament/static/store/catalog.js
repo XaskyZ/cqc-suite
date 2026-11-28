@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 (function () {
   var form = document.querySelector('[data-catalog-form]');
   var grid = document.querySelector('[data-catalog-grid]');

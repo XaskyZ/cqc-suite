@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Integration checks use an isolated test database; no live Telegram calls."""
 from datetime import timedelta
 from django.contrib.auth import get_user_model
@@ -74,7 +73,7 @@ class WebFlowTests(TestCase):
     def test_participant_cannot_forge_amount_or_confirm_payment(self):
         self.client.force_login(self.owner)
         self.client.post(reverse('participant_confirm', args=[self.player.token]), {'accept_identity': 'on'})
-        self.client.post(reverse('payment_submit', args=[self.player.token]), {'amount': 1, 'status': 'confirmed', 'reviewed_by_telegram': 100000001})
+        self.client.post(reverse('payment_submit', args=[self.player.token]), {'amount': 1, 'status': 'confirmed', 'reviewed_by_telegram': 855341070})
         self.payment.refresh_from_db()
         self.assertEqual(self.payment.amount, 2200)
         self.assertEqual(self.payment.status, Payment.Status.REVIEW)
@@ -190,7 +189,7 @@ class WebFlowTests(TestCase):
         parent.refresh_from_db()
         self.assertIsNone(parent.scheduled_at)
 
-    @override_settings(TELEGRAM_CASHIER_ID=100000001)
+    @override_settings(TELEGRAM_CASHIER_ID=855341070)
     def test_website_submission_bot_decision_and_live_status_share_database(self):
         state_url = reverse('participant_state', args=[self.player.token])
         original = self.client.get(state_url).json()['version']
@@ -202,11 +201,11 @@ class WebFlowTests(TestCase):
         bot = CashierBot(fake)
         bot.flush_outbox()
         session = TelegramReviewSession.objects.get(payment=self.payment, action='approve')
-        callback = {'callback_query': {'id': 'TEST-QUERY', 'from': {'id': 100000001}, 'message': {'chat': {'id': 100000001, 'type': 'private'}}, 'data': 'pr:a:' + session.pk.hex}}
+        callback = {'callback_query': {'id': 'TEST-QUERY', 'from': {'id': 855341070}, 'message': {'chat': {'id': 855341070, 'type': 'private'}}, 'data': 'pr:a:' + session.pk.hex}}
         bot.handle_update(callback)
         self.payment.refresh_from_db()
         self.assertEqual(self.payment.status, 'confirmed')
-        self.assertEqual(self.payment.reviewed_by_telegram, 100000001)
+        self.assertEqual(self.payment.reviewed_by_telegram, 855341070)
         self.assertNotEqual(self.client.get(state_url).json()['version'], original)
         response = self.client.get(reverse('participant', args=[self.player.token]))
         self.assertContains(response, 'Оплата подтверждена')

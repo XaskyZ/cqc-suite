@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 import {
   ActionRowBuilder,
   AuditLogEvent,
@@ -220,7 +219,7 @@ client.on(Events.GuildCreate, async (guild) => {
   await registerCommands(guild);
   const [owner, adder] = await Promise.all([guild.fetchOwner().catch(() => null), whoAdded(guild)]);
   await notifyOwners([
-    `➕ **Робофеникса добавили на сервер «${guild.name}»**`,
+    `➕ **Sentinel добавили на сервер «${guild.name}»**`,
     `• Участников: ${guild.memberCount} · id \`${guild.id}\``,
     `• Владелец сервера: ${owner ? `${owner.user.username} (\`${owner.id}\`)` : 'неизвестно'}`,
     `• Добавил: ${adder ? `${adder.username} (\`${adder.id}\`)` : 'не видно (нет доступа к журналу аудита)'}`,
@@ -231,7 +230,7 @@ client.on(Events.GuildCreate, async (guild) => {
 client.on(Events.GuildDelete, async (guild) => {
   if (!guild.available) return; // сбой Discord, а не удаление
   console.log(`➖ Удалён с сервера ${guild.name} (${guild.id})`);
-  await notifyOwners(`➖ **Робофеникса убрали с сервера «${guild.name ?? guild.id}»** (\`${guild.id}\`)`);
+  await notifyOwners(`➖ **Sentinel убрали с сервера «${guild.name ?? guild.id}»** (\`${guild.id}\`)`);
 });
 
 client.once(Events.ClientReady, async () => {
@@ -253,6 +252,7 @@ home.on(Events.MessageCreate, async (message) => {
   if (message.author.bot) return;
   const isDM = !message.guild;
   if (!shouldHandle({ isDM, content: message.content, botId: client.user.id, replyToId: message.reference?.messageId })) return;
+  if (!config.claudeEnabled) return;
 
   if (!owners.has(message.author.id)) {
     if (isDM) {

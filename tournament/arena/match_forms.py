@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Forms for the match workspace; authorization lives in views and services."""
 from urllib.parse import urlsplit
 

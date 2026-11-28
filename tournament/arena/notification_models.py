@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Participant inbox. Financial/cashier notifications have a separate outbox."""
 
 from django.conf import settings

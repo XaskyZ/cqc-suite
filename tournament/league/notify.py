@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """League notifications. Telegram goes through the site's Notification queue (delivered when
 EVENT_TELEGRAM_ENABLED is on); Discord goes to the league channel webhook (LEAGUE_DISCORD_WEBHOOK_URL).
 Best effort: a failed notification never breaks a match action."""

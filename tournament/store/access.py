@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Access guards + render helpers for the store. Closed preview: staff only unless StoreSettings.public_enabled."""
 from functools import wraps
 

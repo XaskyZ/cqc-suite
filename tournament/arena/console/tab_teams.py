@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'teams': filters, row/bulk actions, CSV export, team detail."""
 import csv
 

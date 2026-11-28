@@ -15,4 +15,3 @@
 {% if working %}<h2 class="desk-h">В работе</h2><div class="desk-list">{% for o in working %}{% include 'store/admin/_desk_card.html' with working=True %}{% endfor %}</div>{% endif %}
 {% if paid %}<h2 class="desk-h">Ждут закупки</h2><div class="desk-list">{% for o in paid %}{% include 'store/admin/_desk_card.html' with working=False %}{% endfor %}</div>{% endif %}
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

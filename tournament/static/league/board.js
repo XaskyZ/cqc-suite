@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 (function () {
   var root = document.querySelector('[data-board]');
   if (!root) return;

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Customer shop inside Telegram (store bot @cqcstore_bot, and the shop part of the tournament bot).
 
 One message is edited in place (menu -> catalog -> checkout ...). Server-side session per Telegram user in
@@ -518,7 +517,7 @@ def wallet_screen(client, ctx):
 
 
 def _ref_link(ctx):
-    username = getattr(settings, "STORE_BOT_USERNAME", "") or "cqcstore_bot"
+    username = settings.STORE_BOT_USERNAME
     return f"https://t.me/{username}?start={loyalty.ref_code(ctx.user)}"
 
 
@@ -689,7 +688,7 @@ def _message(message, client):
     cmd = parts[0].split("@")[0].lower() if text.startswith("/") else ""
     payload = parts[1] if len(parts) > 1 else ""
     if cmd == "/start":
-        if not store_bot and payload != "shop":
+        if not store_bot and payload != "shop" and not loyalty.is_ref_payload(payload):
             return False  # the tournament bot's own /start (login, cashier)
         ctx, created = _ctx(tg, chat)
         inviter = loyalty.attach_referral(ctx.user, payload, created)

@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 import { Events } from 'discord.js';
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Audit wave 1, block A3: store money, checkout and catalog."""
 import re
 from unittest import mock

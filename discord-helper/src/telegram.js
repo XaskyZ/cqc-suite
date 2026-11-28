@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Трансляция постов публичных Telegram-каналов (t.me/s/<канал>) в канал «новости-mlbb» через webhook.
 // Раз в 3 минуты бот разбирает веб-превью канала и публикует новые посты (id > lastId из data/telegram.json).
 import { callClaude } from './claude.js';

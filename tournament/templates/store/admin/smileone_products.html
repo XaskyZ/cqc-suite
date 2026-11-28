@@ -7,4 +7,3 @@
 <div class="c-table-wrap"><table class="c-table"><thead><tr><th>ID</th><th>Название</th><th>Цена (как отдаёт Smile One)</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.id }}</td><td>{{ r.name }}</td><td>{{ r.price }}</td></tr>{% endfor %}</tbody></table></div>
 {% else %}<p class="c-muted">Список пуст.</p>{% endif %}</div>
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

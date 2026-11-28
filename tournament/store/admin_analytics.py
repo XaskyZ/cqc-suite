@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Admin: analytics (revenue = delivered orders). Charts are pure HTML/CSS bars using c-w-NN classes.
 
 Revenue is tenge, supplier cost is Smile Coins: margin exists only when the coin rate is set.

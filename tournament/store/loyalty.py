@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Buyer side extras: Telegram-only accounts, profile, wallet (spend-only credit), referrals, one-time discounts.
 
 Rules (rates live in StoreSettings, defaults copy the market: 1% cashback, 3% one-time discount both ways,
@@ -65,6 +64,10 @@ def profile(user, lock=False):
 
 def ref_code(user):
     return f"{REF_PREFIX}{user.pk}"
+
+
+def is_ref_payload(payload):
+    return bool(_ref_re.match(payload or ""))
 
 
 def attach_referral(user, payload, is_new):

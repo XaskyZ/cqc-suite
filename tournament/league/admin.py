@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from django.contrib import admin
 
 from .models import BoardPlayer, BotIdentity, DecidingMap, League, LeagueMatch, LeaguePlayer, LeagueTeam, MatchEvent, RescheduleRequest, Season

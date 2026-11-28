@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """League API for the CQC Discord bot: read-only state and changes, the bot reports a confirmed game account, and a
 judge on Discord records results and technical losses from the bot panel.
 

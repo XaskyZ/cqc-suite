@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.test import TestCase
@@ -195,6 +194,13 @@ class ShopTests(TestCase):
         self.assertFalse(TelegramIdentity.objects.filter(telegram_id=4242).exists())
         self.assertFalse(self.send(self.msg(4242, "просто текст"), plain))
         self.assertFalse(TelegramIdentity.objects.filter(telegram_id=4242).exists())
+
+    def test_merged_bot_routes_referral_start_to_shop(self):
+        plain = FakeClient()
+        self.assertTrue(self.send(self.msg(778, f"/start ref_{self.buyer.pk}"), plain))
+        friend = TelegramIdentity.objects.get(telegram_id=778).user
+        self.assertEqual(loyalty.profile(friend).referred_by_id, self.buyer.pk)
+        self.assertFalse(self.send(self.msg(222, "/start login_abc"), plain))
 
     def test_old_buttons_answer_outdated(self):
         self.send(self.cb(222, "sh:p:1"))

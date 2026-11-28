@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from unittest import mock
 
 from django.test import SimpleTestCase, override_settings

@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 'use strict';
 const demoBanner = document.querySelector('[data-demo-banner]');
 if (demoBanner) {

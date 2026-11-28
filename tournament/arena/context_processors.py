@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from .models import GameAccount, TelegramIdentity, Tournament
 from django.conf import settings
 from .services import registration_errors

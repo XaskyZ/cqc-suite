@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Private, reviewed recovery for unused MLBB profiles, never tournament money."""
 import unicodedata
 

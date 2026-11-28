@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'league': judges run the league season. All rules live in league.services; views only call them."""
 from datetime import datetime, timedelta
 
@@ -154,7 +153,7 @@ def _do_schedule(request):
         at = datetime.strptime(request.POST.get("at", ""), "%H:%M").time()
     except ValueError:
         raise ValidationError("Укажите первый игровой день и время.")
-    weekdays = [int(v) for v in request.POST.getlist("weekdays") if v.isdigit() and int(v) < 7]
+    weekdays = [int(v) for v in request.POST.getlist("weekdays") if v.isdigit() and int(v) < 7] or list(League.TIER_DAYS.get(league.tier, ()))
     if not weekdays:
         raise ValidationError("Отметьте хотя бы один игровой день недели.")
     count = services.generate_schedule(league, request.user, first_day=day, weekdays=weekdays, at=at)
@@ -224,7 +223,7 @@ def index(request):
     tz = services.league_tz()
     season_state = season_svc.state(season) if season and not season.closed_at else None
     next_moves = season_svc.suggestions(season) if season and season.closed_at and not Season.objects.filter(is_active=True).exists() else None
-    ctx = {"season": season, "leagues": leagues, "league": league, "weekdays": list(enumerate(services.WEEKDAYS)),
+    ctx = {"season": season, "leagues": leagues, "league": league, "weekdays": list(enumerate(services.WEEKDAYS)), "league_days": League.TIER_DAYS.get(league.tier, ()) if league else (),
            "season_state": season_state, "next_moves": next_moves, "tier_choices": season_svc.TIERS,
            "decider_teams": [r.team for r in services.standings(league, use_deciders=False) if r.needs_decider]
                              if league and (season_state or {}).get("ties", {}).get(league.tier) else [],

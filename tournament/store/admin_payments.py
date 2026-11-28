@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Admin: payments queue (orders in review), decisions, history of decisions, CSV export."""
 import csv
 from datetime import timedelta

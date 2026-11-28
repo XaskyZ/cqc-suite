@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Minute tick for the store, called by the VPS crontab (Vercel has no per-minute scheduler on this plan).
 
 POST /store/cron/tick/ with header X-CQC-Cron: store_cron_secret(). Idempotent: reminders are journaled
@@ -28,6 +27,8 @@ REMIND_MINUTES = 5
 
 
 def store_cron_secret():
+    if settings.STORE_CRON_SECRET:
+        return settings.STORE_CRON_SECRET
     key = settings.STORE_BOT_TOKEN or settings.SECRET_KEY
     return hmac.new(key.encode(), b"cqc-store-cron", hashlib.sha256).hexdigest()[:48]
 
@@ -77,6 +78,10 @@ def tick(now=None):
         return {"confirmed": league_services.auto_confirm(now), "forfeits": league_services.auto_forfeit(now),
                 "reminders": league_notify.reminders(now)}
     result = {"league": _part("league", league)}
+    def roster():
+        from league.board import sync_league
+        return sync_league()  # правки доски на сайте → команды лиги
+    result["roster"] = _part("roster", roster)
 
     def lobbies():
         from league.lobby_games import refresh

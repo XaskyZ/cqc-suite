@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'journal' — unified read-only audit trail."""
 import csv
 from datetime import datetime, time, timedelta

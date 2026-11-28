@@ -6,4 +6,3 @@
 {% if a.cost %}<input class="c-input" name="supplier_cost_coins" inputmode="decimal" placeholder="Себестоимость, Smile Coins">{% endif %}
 <input class="c-input" name="note" placeholder="{% if a.reason %}Причина (обязательно){% else %}Комментарий{% endif %}"{% if a.reason %} required{% endif %}>
 <button class="button button-small{% if a.danger %} button-danger{% endif %}" type="submit">{{ a.label }}</button></form>
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

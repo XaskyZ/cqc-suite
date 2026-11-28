@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Payment integration boundary. No undocumented Kaspi API or screen scraping.
 
 A future official adapter must authenticate bank events and reconcile amount,

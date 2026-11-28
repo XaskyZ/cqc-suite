@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Create a checked SQLite snapshot without opening the source for writing."""
 
 import math

@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 import { callClaude } from './claude.js';
 import { isDestructive, READ_ONLY_TOOLS, runTool, toolDefinitions, toolLabel } from './tools.js';
 

@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // MCP-сервер: те же инструменты управления сервером, но для Claude Code.
 // stdout занят протоколом MCP — логировать только в stderr.
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';

@@ -13,4 +13,3 @@
 <h2>Заметки из событий</h2>
 {% if notes %}<ul class="c-list">{% for e in notes %}<li><span class="c-mono">{{ e.order.code }}</span> <span class="c-muted c-small">{{ e.created_at|date:"d.m.Y H:i" }}{% if e.actor %} · {{ e.actor.username }}{% endif %}</span><div>{{ e.note }}</div></li>{% endfor %}</ul>{% else %}<p class="c-muted">Нет.</p>{% endif %}
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

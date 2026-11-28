@@ -3,4 +3,3 @@
 <nav class="console-tabs" aria-label="Разделы админки">{% for tab in console_tabs %}<a href="{% url 'console_'|add:tab.slug %}" class="console-tab"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.title }}</a>{% endfor %}</nav>
 <section class="console-body">{% block console %}{% endblock %}</section>
 </div>{% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

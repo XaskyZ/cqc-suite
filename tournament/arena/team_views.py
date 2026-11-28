@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Create a team, share an invitation, then submit the assembled roster."""
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required

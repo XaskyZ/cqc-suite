@@ -96,4 +96,3 @@
 <div class="c-row"><form method="post">{% csrf_token %}<input type="hidden" name="action" value="lobby_test"><button class="button button-small" type="submit">{% if lobby_test %}Создать новое тестовое лобби{% else %}Создать тестовое лобби{% endif %}</button></form>
 {% if lobby_test.joinable %}<a class="button button-quiet button-small" href="{% url 'console_matches_lobby_test' %}">Войти в тестовое лобби ↗</a>{% endif %}</div>{% if lobby_test.joinable %}<p class="c-small">Ссылка для второго организатора (откройте с его телефона, нужен вход на сайт с правами организатора):</p><input class="c-input" readonly value="{{ lobby_test.share }}" aria-label="Ссылка на тестовое лобби для второго организатора">{% endif %}</section>
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

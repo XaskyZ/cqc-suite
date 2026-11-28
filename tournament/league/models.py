@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """League seasons ("праки"): tiers S/A/B, round-robin BO2 matches, 1 point per map won.
 
 Rules approved by the owner on 19.11.2026:
@@ -45,9 +44,11 @@ class League(models.Model):
 
     TIER_INFO = {
         "S": "Турнирный уровень. Вход — топ-2 лиги A с полностью верифицированным составом.",
-        "A": "Средние команды.",
-        "B": "Любители. Новые команды начинают здесь.",
+        "A": "Средние команды. Матчи по воскресеньям.",
+        "B": "Любители. Новые команды начинают здесь. Матчи по субботам и воскресеньям.",
     }
+    # игровые дни недели по умолчанию (0 = пн … 6 = вс): подставляются в форму расписания
+    TIER_DAYS = {"A": (6,), "B": (5, 6)}
 
     season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="leagues")
     tier = models.CharField(max_length=1, choices=Tier.choices)
@@ -83,6 +84,8 @@ class LeagueTeam(models.Model):
     captain_name = models.CharField(max_length=100, blank=True)
     claim_token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     withdrawn_at = models.DateTimeField(null=True, blank=True)  # left the season: played results stay, team is archived
+    board_key = models.CharField(max_length=60, blank=True, db_index=True,
+                                 help_text="Ключ команды на доске составов (из Discord): имя, капитан и состав берутся оттуда")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

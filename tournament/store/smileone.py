@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Smile One partner (reseller) API client.
 
 !!! VERIFY WITH OFFICIAL DOCS !!!

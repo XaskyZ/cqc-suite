@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Database-backed rate limits shared by separate serverless invocations."""
 import ipaddress
 import math

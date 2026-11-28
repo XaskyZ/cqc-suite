@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Stickers at key moments of the store bot. Best effort: never raises, private chats only.
 
 file_ids are bot-specific, so they are resolved at runtime via getStickerSet and cached in BotState

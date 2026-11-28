@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'payments' — read/organize view; decisions go through review_payment."""
 import csv
 from datetime import datetime, timedelta

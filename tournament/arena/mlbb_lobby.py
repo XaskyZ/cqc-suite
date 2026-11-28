@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """In-game lobby through the official MLBB Tournament Tool (play.mobilelegends.com/match/).
 
 The tool is the public web page Moonton gives organizers. We call the same

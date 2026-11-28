@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Telegram-linked, self-declared MLBB profiles. Lookup is not proof of ownership."""
 import uuid
 from django import forms

@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from django.db import connection
 from django.test import TestCase
 from django.test.utils import CaptureQueriesContext

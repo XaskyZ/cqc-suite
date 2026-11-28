@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from datetime import timedelta
 from pathlib import Path
 from unittest.mock import Mock

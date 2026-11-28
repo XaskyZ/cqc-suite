@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from types import SimpleNamespace
 
 from django.test import SimpleTestCase

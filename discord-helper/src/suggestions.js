@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Канал «предложения»: сообщение участника превращается в embed с голосованием 👍/👎 и веткой для обсуждения.
 import { EmbedBuilder, Events } from 'discord.js';
 

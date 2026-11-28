@@ -29,4 +29,3 @@
 {% if last %}<ul class="c-list">{% for m in last %}<li class="c-spread"><a href="{% url 'match_detail' m.id %}">{{ m.team_a_label|default:"—" }} {{ m.score_a|default_if_none:"" }}:{{ m.score_b|default_if_none:"" }} {{ m.team_b_label|default:"—" }}</a><span class="c-small c-muted">{{ m.winner_label|default:"" }}</span></li>{% endfor %}</ul>{% else %}<p class="c-muted">Результатов пока нет.</p>{% endif %}</section>
 </div>
 {% endif %}{% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

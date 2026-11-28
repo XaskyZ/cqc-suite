@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Audit A2: lock order, rules gate for pay-all, captain counters and toasts."""
 from unittest import mock
 

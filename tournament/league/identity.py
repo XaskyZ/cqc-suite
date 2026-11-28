@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Link league captains and players to site accounts by their Discord ID (DiscordIdentity), or by a captain link.
 
 The team's captain Discord ID is authoritative: whoever signs in with that Discord account is the captain, even if

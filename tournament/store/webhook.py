@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Separate Telegram bot for the diamond store (STORE_BOT_TOKEN).
 
 Same handlers as the store part of the tournament bot (store.bot / store.bot_shop), its own webhook:

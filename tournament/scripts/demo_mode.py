@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Switch the local site between a separate test database and the real draft.
 
 Stop the website and bot with stop.ps1 before running; then run start.ps1.

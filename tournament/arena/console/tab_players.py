@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'players': participant search, filters, duplicate detection, CSV export."""
 import csv
 from collections import defaultdict

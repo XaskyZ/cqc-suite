@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { onProfileCommand, profileCommands, renderProfileCard } from '../src/profilecard.js';

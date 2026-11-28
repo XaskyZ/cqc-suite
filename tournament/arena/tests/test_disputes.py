@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Dispute recovery changes profiles only; all external lookup calls are mocks."""
 from unittest.mock import patch
 

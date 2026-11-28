@@ -22,4 +22,3 @@
 
 {% if not participant_token and not team_invite_token %}{% include "arena/partials/team_registration_entry.html" %}{% endif %}
 {% if telegram_linked %}<p class="microcopy account-return">Аккаунт занят или нужна проверка привязки? <a href="{% url 'account_disputes' %}">Обратиться к организатору</a>.</p>{% endif %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

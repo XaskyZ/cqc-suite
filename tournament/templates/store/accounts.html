@@ -5,4 +5,3 @@
 {% empty %}<p>Сохранённых аккаунтов нет.</p>{% endfor %}
 <h2>Добавить</h2><form method="post">{% csrf_token %}<input type="hidden" name="action" value="add"><input name="game_id" placeholder="Game ID" required inputmode="numeric"><input name="zone_id" placeholder="Zone ID" required inputmode="numeric"><input name="label" placeholder="Название" maxlength="60"><button type="submit">Добавить</button></form>
 </section>{% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

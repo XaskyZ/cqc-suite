@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Console tab 'overview' — match-day mission control."""
 from django.db.models import Count, Sum
 from django.urls import path, reverse

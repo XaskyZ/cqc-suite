@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Per-path response headers for the Telegram Mini App (/store/app/): allow framing by Telegram clients."""
 import re
 

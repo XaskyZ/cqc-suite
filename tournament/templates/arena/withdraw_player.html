@@ -4,4 +4,3 @@
 <dl class="detail-list"><div><dt>Статус прежнего взноса</dt><dd>{{ player.payment.get_status_display }}</dd></div><div><dt>Сумма</dt><dd>{{ player.payment.amount }} ₸</dd></div></dl>
 {% if player.active %}<form method="post">{% csrf_token %}{% include 'arena/partials/fields.html' %}<button class="button button-danger" type="submit">Вывести из состава</button></form>{% else %}<div class="notice">Участник уже выведен {{ player.withdrawn_at|date:'d.m.Y H:i' }}. {{ player.withdrawal_reason }}</div>{% endif %}
 <a class="link-arrow" href="{% url 'organizer' %}">Вернуться к командам ↗</a></section>{% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

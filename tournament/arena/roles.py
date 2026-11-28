@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Match manager: a helper who runs match day (scores, technical losses, start, lobby, reports)
 without the organizer's access to payments, teams, users or the bracket structure."""
 from functools import wraps

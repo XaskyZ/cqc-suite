@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Tester feedback: any signed-in user describes what went wrong; organizers read it in the console."""
 from datetime import timedelta
 

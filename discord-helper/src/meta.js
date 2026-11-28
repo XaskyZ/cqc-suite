@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // «Реальная мета» про-сцены MLBB: MPL Philippines (главное) и MPL Indonesia по данным Liquipedia.
 // Мета = что чаще пикают/банят у лидеров лиг (по силе команд в сезоне) на текущем патче; прошлый патч — только для трендов.
 // Источники: MPL PH/ID/MY Season_18 и MCC Season_8 (только Team Spirit и Team Yandex).

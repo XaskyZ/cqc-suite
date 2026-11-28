@@ -22,4 +22,3 @@
 <span class="c-row">{% if page.has_previous %}<a class="button button-quiet button-small" href="?{{ qs }}&page={{ page.previous_page_number }}">Назад</a>{% endif %}{% if page.has_next %}<a class="button button-quiet button-small" href="?{{ qs }}&page={{ page.next_page_number }}">Вперёд</a>{% endif %}</span></div>
 {% else %}<div class="empty-state">Заказов не найдено.</div>{% endif %}
 {% endblock %}
-{# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. #}

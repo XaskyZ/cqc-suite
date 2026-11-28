@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Explicit, versioned acceptance; no acceptance inferred from viewing a page."""
 import hashlib
 import json

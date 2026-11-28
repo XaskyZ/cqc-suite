@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Telegram setup and private-chat onboarding. Never logs bot credentials.
 
 Payment decisions are deliberately unavailable until the website's payment

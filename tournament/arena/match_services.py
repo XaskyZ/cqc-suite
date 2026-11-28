@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Serialized match-day actions. Claims never become official results automatically."""
 from datetime import datetime
 from urllib.parse import urlsplit

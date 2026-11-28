@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from collections import Counter
 from datetime import timedelta
 
@@ -12,7 +11,7 @@ from arena.models import Match, Outbox, Participant, Payment, PaymentAudit, Team
 from arena.services import check_roster, confirm_registration, confirm_team, generate_bracket, record_result, register_team, review_payment, submit_payment
 
 
-@override_settings(TELEGRAM_CASHIER_ID=100000001)
+@override_settings(TELEGRAM_CASHIER_ID=855341070)
 class DomainTests(TestCase):
     def setUp(self):
         self.staff = get_user_model().objects.create(username="organizer", is_staff=True)
@@ -111,14 +110,14 @@ class DomainTests(TestCase):
             submit_payment(participant)
         payment = first.payment
         with self.assertRaises(ValidationError):
-            review_payment(payment.pk, False, actor_telegram=100000001)
-        review_payment(payment.pk, False, reason="Выписка не содержит платёж", actor_telegram=100000001)
+            review_payment(payment.pk, False, actor_telegram=855341070)
+        review_payment(payment.pk, False, reason="Выписка не содержит платёж", actor_telegram=855341070)
         resubmitted = submit_payment(first)
         self.assertIsNone(resubmitted.reviewed_at)
         self.assertIsNone(resubmitted.reviewed_by_telegram)
-        confirmed = review_payment(payment.pk, True, " receipt-001 ", actor_telegram=100000001)
+        confirmed = review_payment(payment.pk, True, " receipt-001 ", actor_telegram=855341070)
         self.assertEqual(confirmed.bank_reference, "RECEIPT-001")
-        self.assertEqual(confirmed.reviewed_by_telegram, 100000001)
+        self.assertEqual(confirmed.reviewed_by_telegram, 855341070)
         self.assertIsNotNone(confirmed.reviewed_at)
         with self.assertRaises(ValidationError):
             submit_payment(first)

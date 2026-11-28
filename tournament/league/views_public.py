@@ -1,8 +1,8 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from django.db.models import Count, Prefetch, Q
 from django.shortcuts import render
 
 from .models import League, LeagueMatch, LeaguePlayer, LeagueTeam, Season
+from . import services
 from .services import WEEKDAYS, league_tz, standings
 
 TIERS = ("S", "A", "B")
@@ -126,6 +126,7 @@ def league_teams(request):
     if season:
         players = Prefetch("players", queryset=LeaguePlayer.objects.order_by("order", "pk"))
         for league in League.objects.filter(season=season).order_by("tier"):
-            teams = list(league.teams.filter(withdrawn_at__isnull=True).prefetch_related(players).order_by("name"))
+            teams = sorted(league.teams.filter(withdrawn_at__isnull=True).prefetch_related(players).order_by("name"),
+                           key=lambda t: services.team_order(t.name))
             groups.append({"league": league, "teams": teams})
     return render(request, "league/teams.html", {"season": season, "groups": groups})

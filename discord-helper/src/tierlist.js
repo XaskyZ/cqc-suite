@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Тир-лист игроков из сайта phoenix-tierlist.netlify.app → одно сообщение в канале «тир-лист».
 // Бот раз в 30 минут проверяет последний релиз и, если он новый, перерисовывает сообщение со стрелками ▲▼.
 import fs from 'node:fs';

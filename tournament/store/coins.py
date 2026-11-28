@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Smile Coins: the unit of everything on the supplier side.
 
 The shop's Smile One account is the Brazilian one and its balance is kept in Smile Coins, so product

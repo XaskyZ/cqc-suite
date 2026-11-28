@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Season lifecycle: deciding maps for unbreakable ties, closing a season (final tables, champions) and starting the
 next one with teams moved between leagues S/A/B by the organizers' decision."""
 from django.contrib.admin.models import ADDITION, CHANGE, LogEntry
@@ -145,7 +144,8 @@ def start_season(previous, actor, name, moves):
             moved.append(f"{team.name}: выбывает")
             continue
         copy = LeagueTeam.objects.create(league=leagues[target], name=team.name, emoji=team.emoji, logo=team.logo,
-                                         captain=team.captain, captain_discord_id=team.captain_discord_id, captain_name=team.captain_name)
+                                         captain=team.captain, captain_discord_id=team.captain_discord_id, captain_name=team.captain_name,
+                                         board_key=team.board_key)
         LeaguePlayer.objects.bulk_create([LeaguePlayer(team=copy, nickname=p.nickname, role=p.role, discord_id=p.discord_id,
                                                        user=p.user, stars=p.stars, order=p.order) for p in team.players.all()])
         if target != team.league.tier:

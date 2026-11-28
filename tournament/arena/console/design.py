@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Design mockups for the owners to compare on any device. Staff only; static demo pages, no site data."""
 from pathlib import Path
 

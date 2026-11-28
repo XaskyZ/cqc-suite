@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Audit wave 2, store buyer side: soft notice about an open unpaid order (B4), Mini App opened outside Telegram (B6),
 honest catalog and pass checkout texts (B20)."""
 from datetime import timedelta

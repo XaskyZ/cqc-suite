@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Автопубликация патчноутов Mobile Legends (Liquipedia) в канал «патчи».
 // Состояние — data/patches.json { lastPublished }. Выжимку (JSON) на русском делает Claude,
 // дальше она раскладывается по embed'ам: шапка, реворки по героям, баффы/нерфы/изменения, прочее.

@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 (function () {
   var game = document.querySelector('[data-game-id]');
   var zone = document.querySelector('[data-zone-id]');

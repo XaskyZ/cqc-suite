@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Roster board page: anyone sees it; organizers, judges and captains change rosters by drag and drop (league/board.py)."""
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.http import JsonResponse

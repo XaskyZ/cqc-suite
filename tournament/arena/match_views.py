@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Public match results and a private workspace for the assigned teams."""
 import hashlib
 import json

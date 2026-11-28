@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Sign in with Discord (OAuth2 authorization code, scope `identify`) - an alternative to the Telegram login.
 
 begin (POST, CSRF) stores a random `state` in the server-side session and redirects to Discord; the callback

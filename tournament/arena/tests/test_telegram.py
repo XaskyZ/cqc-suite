@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 from datetime import timedelta
 from unittest.mock import MagicMock, patch
 from urllib.error import URLError
@@ -12,9 +11,9 @@ from arena.models import BotState, Outbox, Participant, Payment, PaymentAudit, T
 from arena.telegram import CashierBot, TelegramClient, TelegramError
 
 
-@override_settings(TELEGRAM_CASHIER_ID=100000001, TELEGRAM_BOT_TOKEN="test-secret")
+@override_settings(TELEGRAM_CASHIER_ID=855341070, TELEGRAM_BOT_TOKEN="test-secret")
 class TelegramTests(TransactionTestCase):
-    cashier = 100000001
+    cashier = 855341070
 
     def setUp(self):
         captain = get_user_model().objects.create_user(username="captain")
@@ -335,7 +334,7 @@ from arena.services import submit_payment
 from arena.telegram import deliver_pending_outbox
 
 
-@override_settings(DEMO_MODE=False, TELEGRAM_BOT_TOKEN="t", TELEGRAM_CASHIER_ID=100000001)
+@override_settings(DEMO_MODE=False, TELEGRAM_BOT_TOKEN="t", TELEGRAM_CASHIER_ID=855341070)
 class OutboxDeliveryTests(TransactionTestCase):
     def setUp(self):
         captain = get_user_model().objects.create_user(username="cap2")
@@ -388,7 +387,7 @@ class OutboxDeliveryTests(TransactionTestCase):
                 with transaction.atomic():
                     submit_payment(self.participant)
         self.assertTrue(Outbox.objects.get(kind="review").sent_at)
-        self.assertEqual(self.api.call.call_args.kwargs["chat_id"], 100000001)
+        self.assertEqual(self.api.call.call_args.kwargs["chat_id"], 855341070)
         Outbox.objects.all().delete()
         self.payment.refresh_from_db()
         self.payment.status = Payment.Status.AWAITING

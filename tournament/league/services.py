@@ -1,5 +1,5 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """League rules. Every state change runs in a transaction with the match row locked."""
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, time as dtime, timedelta
 from zoneinfo import ZoneInfo
@@ -19,6 +19,21 @@ REPORT_EARLY = timedelta(minutes=10)
 READY_OPENS = timedelta(hours=4)  # readiness can be confirmed from 4 h before the match (admins, 19.11.2026)
 WEEKDAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"]
 
+
+
+_TEST_NAME = re.compile(r"(?:(?:^|\s)Т|тест\s*)(\d+)\s*$", re.IGNORECASE)
+
+
+def test_number(name):
+    """Номер тестовой команды («CCG Т3», «Revise Тест 5» → 3, 5) или None для настоящей."""
+    m = _TEST_NAME.search(name or "")
+    return int(m.group(1)) if m else None
+
+
+def team_order(name):
+    """Порядок в списках: настоящие команды по имени, затем тестовые по номеру."""
+    n = test_number(name)
+    return (n is not None, n or 0, (name or "").lower())
 
 def league_tz():
     from arena.models import Tournament
@@ -206,6 +221,8 @@ def standings(league, use_deciders=True):
     result = []
     for group in split(ordered, lambda r: (r.points, r.diff)):
         result.extend(rank_tied(group))
+    # при равных очках и разнице: настоящие команды выше тестовых, тестовые по номеру (sort устойчивый)
+    result.sort(key=lambda r: (-r.points, -r.diff, test_number(r.team.name) is not None, test_number(r.team.name) or 0))
     for r in result:
         r.form = r.form[-5:]
     return result

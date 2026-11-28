@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Общие шрифты и текст для картинок бота (карточка профиля, герои, баннер).
 // DejaVu вшит в assets/fonts; для иероглифов в никах (花吹雪, 亗, やは…) — системный Noto CJK, если установлен
 // (на VPS: apt install fonts-noto-cjk). Декоративные «буквы» (ＨＵＭＡＮ, 𝐔𝐌𝐁𝐑𝐄𝐋𝐋𝐀) приводим NFKC к обычным.

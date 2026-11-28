@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 import uuid
 from datetime import timedelta
 from unittest.mock import MagicMock

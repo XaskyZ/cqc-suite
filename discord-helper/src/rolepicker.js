@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 // Самостоятельный выбор ролей выпадающими меню: линии (несколько) и цвет ника (один).
 // Роли ищутся по имени, поэтому переименование/пересоздание ролей не ломает меню.
 import { ActionRowBuilder, EmbedBuilder, Events, MessageFlags, StringSelectMenuBuilder } from 'discord.js';

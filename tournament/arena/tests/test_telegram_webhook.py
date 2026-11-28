@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 import json
 from datetime import timedelta
 from threading import Event, Thread
@@ -22,7 +21,7 @@ from arena.telegram_webhook import (
 
 @override_settings(DEMO_MODE=True, TELEGRAM_WEBHOOK_SECRET="test_webhook_secret",
                    TELEGRAM_BOT_TOKEN="test-token", TELEGRAM_BOT_USERNAME="test_bot",
-                   TELEGRAM_CASHIER_ID=100000001)
+                   TELEGRAM_CASHIER_ID=855341070)
 class TelegramWebhookTests(TransactionTestCase):
     def setUp(self):
         cache.clear()
@@ -235,7 +234,7 @@ class TelegramWebhookTests(TransactionTestCase):
 
 
 @override_settings(DEMO_MODE=False, TELEGRAM_WEBHOOK_SECRET="test_webhook_secret",
-                   TELEGRAM_BOT_TOKEN="test-token", TELEGRAM_CASHIER_ID=100000001)
+                   TELEGRAM_BOT_TOKEN="test-token", TELEGRAM_CASHIER_ID=855341070)
 class WebhookOutboxRetryTests(TransactionTestCase):
     def test_processed_update_retries_outbox(self):
         with patch("arena.telegram_webhook.CashierBot"), patch("arena.telegram_webhook.LeasedTelegramClient"), \

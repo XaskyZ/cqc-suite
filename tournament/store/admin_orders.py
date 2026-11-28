@@ -1,4 +1,3 @@
-# © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved.
 """Admin: orders list, detail, actions, notes, manual issue (ручная выдача). All changes go through services."""
 import csv
 from datetime import datetime, timedelta

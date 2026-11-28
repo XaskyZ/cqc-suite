@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 /* Voxel arena theme: the site-wide 3D world behind every page (raw WebGL2 with a WebGL1 fallback, no dependencies),
    plus the small page behaviours of the visual layer: countdown, number count-up, reveal on scroll.
    The world map, camera keys and shader come from the approved mockup (templates/mockups/voxel.html).

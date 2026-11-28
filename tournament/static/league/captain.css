@@ -1,4 +1,3 @@
-/* © 2026 XaskyZ · github.com/XaskyZ/cqc-suite · All rights reserved. */
 .lc-narrow{max-width:520px}
 .lc-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
 @media(max-width:800px){.lc-grid{grid-template-columns:1fr}}
